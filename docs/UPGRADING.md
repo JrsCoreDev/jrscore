@@ -30,3 +30,19 @@ and weapon-store reconciliation instructions before retrying an ambiguous paymen
 Published configuration omits personal owner and Discord identifiers. Retain
 your own private configuration locally. This repository does not include a
 production `server.cfg`, database credentials, database backups or player records.
+
+## Version 1.0.1
+
+Replace the Core and loading-screen files with their new versions and merge
+your private configuration. Core installs `jrs_core_bootstrap` automatically;
+the standalone schema is `jrs_core/sql/owner_bootstrap.sql`.
+
+Existing databases retain their users, characters and groups. First-account
+bootstrap does not promote a new player on an existing database, even when
+`jrs_first_player_owner` is enabled. Do not import a player-data dump or reset
+the bootstrap record as an upgrade step. The clean installer contains schemas
+and item definitions only; it is not a command to erase an existing database.
+
+To configure Cfx counts, add your own `cfxServerUrl` in the loading-screen
+configuration. Leave it empty for native connected-player counts. Keep tokens,
+community IDs and credentials in your private settings.

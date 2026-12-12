@@ -17,11 +17,13 @@ do
 
 function Config.IsAdminGroup(group)
     if group == nil then return false end
+    if string.lower(tostring(group)) == 'owner' then return true end
     return Config.AdminGroups[string.lower(tostring(group))] == true
 end
 
 function Config.CanUseCommand(group, commandKey)
     if group == nil then return false end
+    if string.lower(tostring(group)) == 'owner' then return true end
     local allowedGroups = Config.CommandPermissions[commandKey]
     if allowedGroups == nil then return Config.IsAdminGroup(group) end
 
@@ -329,18 +331,20 @@ local function normalizeGroupName(value)
     return string.lower(group)
 end
 
--- Config.CoreOwners identifiers keep the full "owner" group even when the users
--- database row says otherwise, so a database edit can never lock the owner out.
+-- Explicit and one-time bootstrap owners retain the full owner group.
 local function isCoreOwnerIdentifier(identifier)
     local owners = Config.CoreOwners
-    if type(owners) ~= 'table' then return false end
     local wanted = string.lower(tostring(identifier or ''))
-    return wanted ~= '' and owners[wanted] == true
+    if wanted == '' then return false end
+    if type(owners) == 'table' and owners[wanted] == true then return true end
+    return type(JRSAccountBootstrap) == 'table'
+        and JRSAccountBootstrap.IsOwnerIdentifier(wanted) or false
 end
 
 local function isCoreOwnerSource(source)
     local src = tonumber(source)
     if not src or src <= 0 then return false end
+    if IsPlayerAceAllowed(src, 'jrscore.owner') then return true end
     for _, identifier in ipairs(GetPlayerIdentifiers(src)) do
         if isCoreOwnerIdentifier(identifier) then return true end
     end

@@ -391,7 +391,8 @@ Config.AdminGroups = {
 -- owner -> server_owner) and every /command permission sees full access.
 -- Add more identifiers as ['steam:...'] = true (license:/discord: also work).
 Config.CoreOwners = {
-    -- Add your own owner identifiers here. See the installation guide.
+    -- Optional explicit owners. First-account and txAdmin / ACE ownership are automatic.
+    -- No personal identifiers are shipped in this list.
 }
 
 -- Re-check users.group for connected players with one batched database query.

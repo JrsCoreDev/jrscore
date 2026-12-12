@@ -8,7 +8,7 @@ lua54 'yes'
 
 author 'jrs_core'
 description 'JRS unified core: core + native notifications + optional toast + inputs + menu + character services + bounded RPC'
-version '2.6.0-groundguard'
+version '2.6.1'
 
 -- Compatibility aliases for resources that only declare legacy dependencies.
 provide 'jrs_inputs'
@@ -136,6 +136,7 @@ client_scripts {
 server_scripts {
     '@oxmysql/lib/MySQL.lua',
     'config/config.lua',
+    'server/account_bootstrap.lua',
     'server/server_core_permissions.lua',
     'server/server_characters_hud.lua',
     'server/server_progression_rewards.lua',

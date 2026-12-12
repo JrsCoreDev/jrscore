@@ -359,8 +359,17 @@ local function OnPlayerConnecting(name, setKickReason, deferrals)
         end
     end
 
+    if not JRSAccountBootstrap.Initialize() then
+        print('^1[jrs_core] Account storage is unavailable; connection was not accepted.^0')
+        deferrals.done(_UConn('account_setup_failed'))
+        return
+    end
+
     local coreOwner = type(jrsCore.IsCoreOwnerIdentifier) == 'function'
         and jrsCore.IsCoreOwnerIdentifier(identifiers) or false
+    if not coreOwner and type(jrsCore.IsCoreOwnerSource) == 'function' then
+        coreOwner = jrsCore.IsCoreOwnerSource(src) == true
+    end
 
     if Config.Whitelist or Config.WhitelistDiscord then
         deferrals.update(_UConn('checking_whitelist', name))
@@ -423,58 +432,27 @@ local function OnPlayerConnecting(name, setKickReason, deferrals)
         end
     end
 
-    local queryUserOk, userResult = pcall(MySQL.single.await,
-        'SELECT * FROM jrs_users WHERE identifier = ? LIMIT 1',
-        { identifiers }
-    )
-
-    if not queryUserOk or not userResult then
-        if coreOwner then
-            -- Core owners start with the owner group persisted from the very first connect.
-            pcall(MySQL.insert.await,
-                "INSERT INTO jrs_users (`identifier`, `chars`, `group`) VALUES (?, ?, 'owner')",
-                { identifiers, Config.Char_Count }
-            )
-        else
-            pcall(MySQL.insert.await,
-                "INSERT INTO jrs_users (`identifier`, `chars`) VALUES (?, ?)",
-                { identifiers, Config.Char_Count }
-            )
-        end
-        LoadedUsers[identifiers] = {
-            identifier = identifiers,
-            group = coreOwner and "owner" or "user",
-            chars = Config.Char_Count,
-            warnings = 0,
-            banned = 0,
-            setUsedCharacter = User.setUsedCharacter,
-            addCharacter = jrsCore.addCharacter,
-            setGroup = User.setGroup,
-        }
-    elseif not LoadedUsers[identifiers] then
-        local dbGroup = userResult.group or "user"
-        if coreOwner and dbGroup ~= "owner" then
-            -- Repair an outdated database row for a core owner.
-            pcall(MySQL.update.await,
-                "UPDATE jrs_users SET `group` = 'owner' WHERE identifier = ? AND (`group` IS NULL OR `group` <> 'owner')",
-                { identifiers }
-            )
-            dbGroup = "owner"
-        end
-
-        LoadedUsers[identifiers] = {
-            identifier = userResult.identifier,
-            group = dbGroup,
-            chars = tonumber(userResult.chars_override) or tonumber(userResult.chars) or Config.Char_Count,
-            warnings = userResult.warnings or 0,
-            banned = userResult.banned or 0,
-            setUsedCharacter = User.setUsedCharacter,
-            addCharacter = jrsCore.addCharacter,
-            setGroup = User.setGroup,
-        }
-    elseif coreOwner then
-        LoadedUsers[identifiers].group = "owner"
+    local userResult = JRSAccountBootstrap.EnsureAccount(identifiers, Config.Char_Count, coreOwner)
+    if type(userResult) ~= 'table' then
+        print('^1[jrs_core] Account registration failed; connection was not accepted. Check database availability.^0')
+        deferrals.done(_UConn('account_setup_failed'))
+        return
     end
+    if userResult.banned == true or tonumber(userResult.banned) == 1 then
+        deferrals.done(_UConn('banned_account'))
+        return
+    end
+
+    local loaded = LoadedUsers[identifiers] or {}
+    loaded.identifier = userResult.identifier
+    loaded.group = userResult.group or 'user'
+    loaded.chars = tonumber(userResult.chars_override) or tonumber(userResult.chars) or Config.Char_Count
+    loaded.warnings = userResult.warnings or 0
+    loaded.banned = userResult.banned or 0
+    loaded.setUsedCharacter = User.setUsedCharacter
+    loaded.addCharacter = jrsCore.addCharacter
+    loaded.setGroup = User.setGroup
+    LoadedUsers[identifiers] = loaded
 
     -- Do not let the client start character loading until its user object exists.
     deferrals.done()

@@ -14,6 +14,7 @@ Locales["en"] = {
     ['not_whitelisted'] = "You are not on the whitelist. Please apply on our official Discord server:\nhttps://discord.gg/juXXDnUfar",
     ['no_steam_license'] = "Steam or Rockstar license not found! Make sure you have Steam and Rockstar open.",
     ['already_connected'] = "You are already connected to the server!",
+    ['account_setup_failed'] = "Your account could not be loaded. Please reconnect or contact the server owner.",
     ['player_dropped'] = "Player disconnected: %s",
     ['connected_players'] = "Connected players:",
     ['player_info'] = "Player ID: %s, Steam: %s, License: %s, Last Active: %s",

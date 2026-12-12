@@ -64,9 +64,9 @@ Config.Discord = {
 -- includeBots = false -> every count (loading screen, admin panel + Live Map +
 -- blips, pause menu, Discord rich presence) shows REAL connected players only.
 -- includeBots = true  -> server-list number (real players + bots).
--- holdSeconds: if txAdmin's number can't be read for a while, the last known
--- bot count is kept (added to the live real count) for this long, so the
--- number never suddenly drops back to real players only. Default 6 h.
+-- holdSeconds keeps the normal bot-count smoothing while Cfx data is healthy.
+-- Missing, invalid, failed or expired Cfx data uses #GetPlayers() immediately,
+-- with sv_maxclients as capacity; cached/synthetic counts are ignored then.
 --
 -- The main source is the Cfx server list itself (the same number the server
 -- browser shows, e.g. 11/80), read by the join code below. /dynamic.json is a
@@ -79,11 +79,15 @@ Config.PlayerCount = {
     includeBots = true,
     holdSeconds = 21600,
 
-    -- Cfx server list (cfx.re/join/<code>). Empty = read it from the CONNECT
-    -- button in jrs_core/config/config.lua. "set jrs_cfx_join_id" overrides.
+    -- Paste this server's full Cfx join link below.
+    -- Empty/invalid/unreachable = use real connected players automatically.
+    -- No link is taken from jrs_core when this option is empty.
+    -- "set jrs_cfx_join_id" in server.cfg takes priority over both options.
     useServerListCount = true,
-    cfxJoinId = '', -- 'fsdfd5hh'
+    cfxServerUrl = '',
+    cfxJoinId = '', -- Legacy code: used only if cfxServerUrl is omitted.
     listRefreshMs = 60000,
+    requestTimeoutMs = 10000, -- A stalled Cfx request also switches to real players.
 
     -- Local /dynamic.json (second source).
     useDynamicJson = true,

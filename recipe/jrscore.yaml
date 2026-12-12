@@ -3,14 +3,14 @@ $engine: 3
 $onesync: 'on'
 $steamRequired: true
 name: JRS Core
-version: '1.0.0'
+version: '1.0.1'
 author: JRS Core
 description: Free RedM framework with 14 JRS resources, English and Arabic interfaces, shared inventory and character services. Installs the versioned JRS Core pack and prepares an empty database.
 variables:
   steam_webApiKey: 'none'
 tasks:
   - action: download_file
-    url: https://github.com/JrsCoreDev/jrscore/releases/download/v1.0.0/jrscore.zip
+    url: https://github.com/JrsCoreDev/jrscore/releases/download/v1.0.1/jrscore.zip
     path: ./tmp/jrscore.zip
     timeoutSeconds: 600
   - action: unzip

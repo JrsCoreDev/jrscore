@@ -1,16 +1,20 @@
 {
   "_comment": "Expected versions of the jrs_core resources shipped in this resources directory. Update entries when releasing a new resource version.",
   "resources": {
-    "jrs_barber": "4.1.0",
-    "jrs_character": "4.4.1-jrs-service",
-    "jrs_clothing": "4.1.0",
-    "jrs_chat": "1.0.0",
-    "jrs_core": "2.6.0-groundguard",
-    "jrs_inventory": "2.4.10",
-    "jrs_loadingscreen": "3.1.0",
-    "jrs_servertag": "1.1.0",
     "jrs_admin": "3.0.0",
     "jrs_banking": "3.0.0",
-    "jrs_metabolism": "1.2.0"
+    "jrs_barber": "4.1.0",
+    "jrs_character": "4.4.1-jrs-service",
+    "jrs_chat": "1.0.0",
+    "jrs_clothing": "4.1.0",
+    "jrs_core": "2.6.1",
+    "jrs_inventory": "2.4.10",
+    "jrs_loadingscreen": "3.1.1",
+    "jrs_lottery": "2.2.0",
+    "jrs_metabolism": "1.2.0",
+    "jrs_stables": "2.2.3",
+    "jrs_stores": "2.5.2",
+    "jrs_updater": "1.2.4",
+    "jrs_weapons": "2.0.3"
   }
 }

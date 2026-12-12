@@ -3,7 +3,7 @@
 [Pack overview](../../../README.md) · [Installation](../../../docs/INSTALLATION.md) · [Resource directory](../../../docs/RESOURCES.md)
 
 
-Operations and integration guide for **jrs_core**. Bundled version: `2.6.0-groundguard`.
+Operations and integration guide for **jrs_core**. Bundled version: `2.6.1`.
 
 Project maintenance, branding and contributions: **jrs_core**. Bundled component notices and licenses are preserved.
 
@@ -17,13 +17,40 @@ Project maintenance, branding and contributions: **jrs_core**. Bundled component
 4. Configure `config/config.lua` and `config/level_perks.lua`. Start `oxmysql` before core and start character/inventory consumers afterwards.
 5. Select a character before testing character APIs. A connected player does not necessarily have a ready character.
 
+## Automatic server ownership
+
+With `set jrs_first_player_owner 1` in `server.cfg`, the first accepted account
+on a new, empty database is saved as `owner` in `jrs_users.group`. No Steam,
+license or Discord account is preloaded into the installation SQL.
+
+The account registration and owner claim use one database transaction. The
+singleton `jrs_core_bootstrap` row ensures that simultaneous first connections
+cannot claim multiple bootstrap owners. The claim survives resource/server
+restarts and character deletion. Existing databases do not automatically grant
+ownership to a new account.
+
+The first-account path is independent of txAdmin ownership: a player with the
+server-side `jrscore.owner` ACE is also saved as `owner` when connecting.
+The template grants this ACE to `group.admin`, which txAdmin can assign to the
+deploying administrator. Owner has full JRS command permissions; unavailable
+resources and character-readiness requirements still apply.
+
+Join your fresh server before allowing public players when first-account
+bootstrap is enabled. Set `jrs_first_player_owner` to `0` to disable that path;
+txAdmin / explicit owner access remains available. `Config.CoreOwners` is an
+optional empty allowlist, not a requirement for automatic ownership.
+
+The bootstrap schema is installed automatically by Core and is also provided in
+`sql/owner_bootstrap.sql`. Account storage must succeed before the player is
+accepted; an unavailable database never creates a memory-only owner account.
+
 ## Configuration
 
 | Setting | Purpose |
 |---|---|
 | `Config.defaultlang` | Default language; translation catalogs are in language directories |
 | `RequireSteam`, `RequireDiscord`, `Whitelist`, `WhitelistDiscord` | Connection requirements and allowlists |
-| `CoreOwners`, `AdminGroups`, `CommandPermissions` | Owners, staff groups and per-command grants; customize owner identifiers before distribution |
+| `CoreOwners`, `AdminGroups`, `CommandPermissions` | Optional explicit owners, staff groups and per-command grants |
 | `Commands` | Actual command names; a permission key can differ from the chat command |
 | `StartMoney`, `StartGold`, `StartDirtyMoney`, `StartItems`, `StartWeapons` | Starting assets |
 | `Levels`, `JobXP`, `DoubleXP`, `PersonalXP` | General/job XP and multipliers |

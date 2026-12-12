@@ -3,7 +3,7 @@
 [Pack overview](../../../README.md) · [Installation](../../../docs/INSTALLATION.md) · [Resource directory](../../../docs/RESOURCES.md)
 
 
-Loading screen for RedM and JRS Core. Version **3.1.0**.
+Loading screen for RedM and JRS Core. Version **3.1.1**.
 
 The page includes video/slideshow backgrounds, audio controls, a player card,
 staff information and English/Arabic text. Character selection controls the
@@ -25,11 +25,28 @@ before `jrs_character`. The complete pack startup order is in
 | [web/config_staff.js](web/config_staff.js) | Team cards and information |
 | [web/locales/en.js](web/locales/en.js), [web/locales/ar.js](web/locales/ar.js) | Page translations |
 
-The displayed player count is configured in `Config.PlayerCount` in
-`config/server.lua`. `includeBots` selects whether supported server-list
-counts may include bots; `false` shows real connected players. The capacity
-comes from the server's maximum-player setting. The configured count sources
-include the Cfx server list and local `dynamic.json`.
+## Cfx player count and automatic fallback
+
+Set `Config.PlayerCount.cfxServerUrl` in `config/server.lua` to the server's
+complete join link, for example `https://cfx.re/join/YOUR_CODE`.
+The public default is empty, which displays real connected players.
+
+When the Cfx link returns valid data, the existing server-list counting and
+configured smoothing remain active. Empty/invalid links, request errors,
+malformed data, request timeouts and expired readings fall back to
+`GetPlayers()` and the local `sv_maxclients`. Old cached/synthetic counts and
+capacities are ignored during fallback. A later successful poll restores Cfx
+counting automatically.
+
+`listRefreshMs` controls the Cfx polling interval and `requestTimeoutMs` bounds
+each attempt. `includeBots` still controls the supported listed-count mode.
+The `jrs_cfx_join_id` server convar takes precedence when explicitly set.
+The legacy `cfxJoinId` option is used only if `cfxServerUrl` is omitted; the
+resource no longer copies a hidden join link from Core.
+
+After changing the link, restart `jrs_loadingscreen`. The loading page receives
+its initial count through connection handover; this update does not add a new
+browser-side live counter.
 
 Keep Steam API keys and Discord bot tokens in private server convars:
 

@@ -42,10 +42,10 @@ template keeps commented examples for older artifacts that still support them.
 
 ## What the recipe does
 
-The stable recipe downloads **v1.0.0** from this repository's Releases,
+The stable recipe downloads **v1.0.1** from this repository's Releases,
 extracts the pack, prepares the selected database, copies resources and guides,
 and fills the configuration using txAdmin's setup values. The SQL contains
-50 schemas and 2,069 item definitions, with no player records or balances.
+51 schemas and 2,069 item definitions, with no player records or balances.
 The database name is selected by txAdmin; the SQL never switches databases.
 
 The pack contains 14 main JRS resources, their dependencies and the optional
@@ -61,7 +61,10 @@ The identity-card requirement for assigning jobs is disabled until an ID-card
 issuing resource is installed. Core still requires Steam and a Discord
 identifier; players should have Steam and Discord running. Loading-screen guild
 membership checks remain optional and need your own community configuration.
-First-player ownership is disabled; configure owner access using txAdmin / ACE.
+First-account ownership is enabled for a fresh database: join before public players.
+The first accepted account is persisted as `owner`; later accounts are ordinary users.
+The claim is one-time and survives restarts. Existing databases do not auto-promote
+a new account. txAdmin / ACE owners are also persisted without hardcoded IDs.
 
 ## Common setup problems
 

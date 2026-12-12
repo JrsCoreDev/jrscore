@@ -1,10 +1,10 @@
--- JRS Core fresh installation schema and item catalog.
--- Select an empty UTF-8 database before importing.
--- Uses the selected database, including a name chosen by txAdmin.
--- Contains no player accounts, balances, inventories, bans or private settings.
--- For existing servers, apply resource migrations instead of this full installer.
+-- JRS Core clean installation schema.
+-- Import into an empty UTF-8 database selected by your installer or SQL client.
+-- No accounts, identifiers, characters, inventories, ownership or audit data.
+-- Shared item definitions are the only seed data.
+-- The first-account owner is assigned by Core at runtime, never by a fixed ID.
 SET NAMES utf8mb4;
-SET @JRS_ORIGINAL_SQL_MODE = @@SESSION.SQL_MODE;
+SET @JRS_INSTALL_SQL_MODE = @@SESSION.SQL_MODE;
 SET SESSION SQL_MODE = CONCAT_WS(',', NULLIF(@@SESSION.SQL_MODE, ''), 'NO_AUTO_VALUE_ON_ZERO');
 
 CREATE TABLE IF NOT EXISTS `bank_users` (
@@ -255,6 +255,15 @@ CREATE TABLE IF NOT EXISTS `jrs_clothing_wearables` (
   `outfit_id` varchar(50) NOT NULL,
   `skin` longtext NOT NULL,
   PRIMARY KEY (`charid`,`outfit_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `jrs_core_bootstrap` (
+  `id` TINYINT UNSIGNED NOT NULL,
+  `state` VARCHAR(16) NOT NULL DEFAULT 'available',
+  `owner_identifier` VARCHAR(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL DEFAULT NULL,
+  `claimed_at` TIMESTAMP NULL DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `jrs_core_hud_layouts` (
@@ -619,7 +628,7 @@ CREATE TABLE IF NOT EXISTS `jrs_characters` (
   CONSTRAINT `FK_characters_users` FOREIGN KEY (`identifier`) REFERENCES `jrs_users` (`identifier`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
--- Shared item catalog. Existing item customizations are preserved on re-import.
+-- Shared item catalog; keep existing catalog customizations on re-import.
 INSERT IGNORE INTO `jrs_items` (`item`, `label`, `label_ar`, `limit`, `can_remove`, `type`, `usable`, `descriptions`, `descriptions_ar`, `metadata`, `category`) VALUES
 	('absinthe', 'Absinthe', 'أفسنتين', 0.25, 1, 'item_standard', 1, 'An anise-flavoured spirit derived from several plants, including the flowers and leaves of Artemisia absinthium', 'مشروب روحي بنكهة اليانسون مستخلص من عدة نباتات، منها أزهار وأوراق نبتة الأفسنتين.', '{', 'drink'),
 	('aceflag', 'Ace Flag', 'علم الآس', 0.50, 1, 'item_standard', 1, 'Portable native RDR2 flag: Ace Flag', 'علم محمول أصلي بطراز RDR2: Ace.', '0', 'tools'),
@@ -2691,4 +2700,4 @@ INSERT IGNORE INTO `jrs_items` (`item`, `label`, `label_ar`, `limit`, `can_remov
 	('Yarrow', 'Yarrow', 'اليارو', 0.25, 1, 'item_standard', 1, 'A sprig of yarrow, a common wild herb with white flowers.', 'غصن من الألفية، عشبة برية شائعة بأزهار بيضاء.', '0', 'herbs'),
 	('Yarrow_Seed', 'Yarrow Seed', 'بذور اليارو', 0.10, 1, 'item_standard', 0, 'A seed that can be planted to grow yarrow.', 'بذرة يمكن زراعتها لتنمو الألفية.', '0', 'seeds');
 
-SET SESSION SQL_MODE = @JRS_ORIGINAL_SQL_MODE;
+SET SESSION SQL_MODE = @JRS_INSTALL_SQL_MODE;

@@ -761,7 +761,8 @@ end)
 
 -- Displayed player count = the Cfx server-list number (plus /dynamic.json as a
 -- second source), bots included. Polled in the background so deferrals never
--- wait on HTTP; never lower than the real connected count.
+-- wait on HTTP; never lower than the real connected count. If the configured
+-- Cfx source is unavailable, only real connected players are displayed.
 local listedPlayerCount = nil
 local listedMaxClients = nil
 
@@ -846,6 +847,7 @@ local lowSince = 0
 local lastLowAt = 0
 local resourceStartedAt = os.time()
 local sourceReads = {}   -- [name] = { clients = n, max = n, at = os.time() }
+local cfxSourceHealthy = false
 
 do
     local ok, saved = pcall(json.decode, GetResourceKvpString('held_bots') or '{}')
@@ -859,6 +861,13 @@ end
 
 local function countCfg()
     return type(Config.PlayerCount) == 'table' and Config.PlayerCount or {}
+end
+
+local function cfxCountAvailable()
+    if not cfxSourceHealthy then return false end
+    local reading = sourceReads.cfxlist
+    local fresh = math.max(60, tonumber(countCfg().freshSeconds) or 180)
+    return reading ~= nil and reading.at ~= nil and os.time() - reading.at <= fresh
 end
 
 local function holdSeconds()
@@ -927,7 +936,7 @@ end
 
 local function onSourceRead(name, clients, maxc)
     clients = tonumber(clients)
-    if not clients or clients < 0 or clients > 4096 then return end
+    if not clients or clients ~= clients or clients < 0 or clients > 4096 then return false end
     maxc = tonumber(maxc)
     if maxc and maxc > 0 and maxc <= 4096 then
         maxc = math.floor(maxc)
@@ -945,6 +954,7 @@ local function onSourceRead(name, clients, maxc)
     -- has answered, it may raise the bot count but never lower it.
     if name ~= 'cfxlist' and sourceReads.cfxlist and bots < heldBots then return end
     setHeldBots(bots)
+    return true
 end
 
 -- txAdmin bot list (if the monitor sends one) refreshes the held count too.
@@ -958,9 +968,9 @@ AddEventHandler('txsv:updateSyntheticPlayers', function()
 end)
 
 -- The server-list number: real players + held bots, never below a fresh
--- reading. nil only when bots are off or nothing was ever seen.
+-- reading. Unavailable Cfx data must not reuse old cached/synthetic counts.
 local function getListedPlayerCount()
-    if not botsIncluded() then return nil end
+    if not botsIncluded() or not cfxCountAvailable() then return nil end
     local real = #GetPlayers()
     local bots = heldBotCount()
     local fresh = freshListed()
@@ -972,21 +982,32 @@ end
 
 getDisplayPlayerCount = function()
     local real = #GetPlayers()
-    if not botsIncluded() then return real end
+    if not botsIncluded() or not cfxCountAvailable() then return real end
     local listed = getListedPlayerCount()
     if listed then return listed end
     return real + syntheticCount()
 end
 
--- Join code: convar first, then config, then the CONNECT button in jrs_core.
+-- Explicit source only: convar, configured Cfx URL, or an older config's code.
+-- An empty/invalid URL intentionally selects the real connected-player fallback.
 local function cfxJoinId()
+    local cfg = countCfg()
     local id = GetConvar('jrs_cfx_join_id', '')
-    if id == '' then id = tostring(countCfg().cfxJoinId or '') end
     if id == '' then
-        local raw = LoadResourceFile('jrs_core', 'config/config.lua') or ''
-        id = raw:match('cfx%.re/join/(%w+)') or ''
+        if cfg.cfxServerUrl ~= nil then
+            id = tostring(cfg.cfxServerUrl)
+        else
+            id = tostring(cfg.cfxJoinId or '')
+        end
     end
-    id = id:lower():gsub('^.*/join/', '')
+    id = id:lower():match('^%s*(.-)%s*$')
+    local fromUrl = id:match('^https?://cfx%.re/join/(.*)$') or id:match('^cfx%.re/join/(.*)$')
+    if fromUrl ~= nil then
+        id = fromUrl
+    elseif id:find('[/:]') then
+        return nil
+    end
+    id = id:gsub('[?#].*$', ''):gsub('/+$', '')
     if not id:match('^[a-z0-9]+$') or #id > 16 then return nil end
     return id
 end
@@ -997,7 +1018,7 @@ CreateThread(function()
     if cfg.useServerListCount == false or not botsIncluded() then return end
     local id = cfxJoinId()
     if not id then
-        print('^3[jrs_loadingscreen] no Cfx join code - set Config.PlayerCount.cfxJoinId or "set jrs_cfx_join_id"^0')
+        print('^3[jrs_loadingscreen] no valid Cfx link; using connected players and sv_maxclients.^0')
         return
     end
     local urls = type(cfg.listUrls) == 'table' and #cfg.listUrls > 0 and cfg.listUrls or {
@@ -1005,21 +1026,39 @@ CreateThread(function()
         'https://servers-frontend.fivem.net/api/servers/single/%s',
     }
     local refreshMs = math.max(30000, tonumber(cfg.listRefreshMs) or 60000)
+    local timeoutMs = math.min(refreshMs - 1000, math.max(1000, tonumber(cfg.requestTimeoutMs) or 10000))
     local headers = { ['Accept'] = 'application/json', ['User-Agent'] = 'Mozilla/5.0 (jrs_loadingscreen)' }
     local idx = 1
+    local requestGeneration = 0
     while true do
+        requestGeneration = requestGeneration + 1
+        local generation = requestGeneration
         local url = tostring(urls[idx] or urls[1]):format(id)
+        local finished = false
+        local function failRead()
+            if finished or generation ~= requestGeneration then return end
+            finished = true
+            cfxSourceHealthy = false
+            idx = (idx % #urls) + 1
+        end
+        SetTimeout(timeoutMs, failRead)
         PerformHttpRequest(url, function(code, body)
+            if finished or generation ~= requestGeneration then return end
             if code ~= 200 or type(body) ~= 'string' then
-                idx = (idx % #urls) + 1   -- try the other host next time
+                failRead()
                 return
             end
             local ok, decoded = pcall(json.decode, body)
             local data = ok and type(decoded) == 'table' and decoded.Data or nil
-            if type(data) ~= 'table' then return end
+            if type(data) ~= 'table' then failRead(); return end
             local clients = tonumber(data.clients)
             if not clients and type(data.players) == 'table' then clients = #data.players end
-            onSourceRead('cfxlist', clients, data.svMaxclients or data.sv_maxclients)
+            if onSourceRead('cfxlist', clients, data.svMaxclients or data.sv_maxclients) ~= true then
+                failRead()
+                return
+            end
+            finished = true
+            cfxSourceHealthy = true
         end, 'GET', '', headers)
         Wait(refreshMs)
     end
@@ -1048,7 +1087,7 @@ exports('GetListedPlayerCount', getListedPlayerCount)
 exports('IncludeBots', botsIncluded)
 -- Max slots as the server list reports it, or nil.
 getDisplayMaxClients = function()
-    if not botsIncluded() then return nil end
+    if not botsIncluded() or not cfxCountAvailable() then return nil end
     return listedMaxClients
 end
 exports('GetListedMaxClients', getDisplayMaxClients)
