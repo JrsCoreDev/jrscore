@@ -85,7 +85,7 @@ txAdmin recipe. Existing servers should follow [the upgrade notes](docs/UPGRADIN
 ## Interface previews
 
 <img src=".github/assets/weapons-en.png" alt="JRS weapon store in English" width="440">
-<img src=".github/assets/lottery-ar.png" alt="JRS lottery in Arabic" width="300">
+<img src=".github/assets/lottery-en.png" alt="JRS lottery in English" width="300">
 
 These previews show the interface artwork; the game world is rendered by RedM.
 
