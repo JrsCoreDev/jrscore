@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JRS Lottery</title><link rel="stylesheet" href="lottery.css?v=2.2.0"></head>
+<body>
+<main id="lottery" hidden aria-label="Lottery">
+  <header><div><span class="brand">JRS</span><h1 id="title">Lottery</h1><p id="station"></p></div><button id="close-icon" type="button" aria-label="Close">×</button></header>
+  <section id="stats" aria-live="polite"><div class="slot" id="jackpot"></div><div class="slot" id="timer"></div><div class="slot" id="tickets"></div><div class="slot" id="winnings"></div></section>
+  <nav id="actions" aria-label="Lottery actions"><button type="button" data-action="buy" disabled>Buy ticket</button><button type="button" data-action="claim" disabled>Collect winnings</button><button type="button" data-action="refresh">Refresh</button><button type="button" data-action="close">Close</button></nav>
+  <footer><span id="status" role="status"></span><span class="hint">ESC</span></footer>
+</main>
+<script src="lottery.js?v=2.2.0"></script>
+</body></html>

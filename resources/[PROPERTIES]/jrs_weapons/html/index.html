@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JRS Weapon Store</title><link rel="stylesheet" href="store.css?v=2.0.3"><link rel="stylesheet" href="theme.css?v=2.0.3"></head>
+<body><main id="store" hidden aria-label="Weapon store">
+  <header><div><span class="eyebrow">JRS</span><h1 id="title">Weapon Store</h1><p id="location"></p></div><button id="close" type="button" aria-label="Close">×</button></header>
+  <div class="toolbar"><nav><button id="weaponsTab" class="active" data-kind="weapon" type="button">Weapons</button><button id="ammoTab" data-kind="ammo" type="button">Ammunition</button></nav><div class="wallet"><span id="cashLabel">Cash</span><b id="cash">$0.00</b></div></div>
+  <input id="search" type="search" autocomplete="off" placeholder="Search products..." aria-label="Search products">
+  <section id="products" aria-live="polite"></section><p id="empty" hidden></p>
+  <footer><span id="status" role="status"></span><span class="hint">ESC</span></footer>
+</main><script src="store.js"></script></body></html>

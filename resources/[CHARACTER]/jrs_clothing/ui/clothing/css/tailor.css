@@ -1,0 +1,82 @@
+/* jrs_core Free Edition: ink artwork for the UI; text-only clothing selectors. */
+#app#app#app { justify-content: flex-start; padding: 2vh max(12px, 1.2vw); direction: ltr; }
+#app#app#app #shell {
+    --ob-accent: #e4d5bb; --ob-accent-ink: #211b15; --ob-slider-fill: #cfb58b;
+    width: min(36em, 40vw); height: 94vh; max-height: 94vh; min-height: 0;
+    padding: 1.4em 1.5em; gap: .6em; overflow: hidden;
+    background: var(--ob-art-panel) center/100% 100% no-repeat; border: 0; color: #ede5d8;
+}
+#app#app#app #shell .topbar { gap: .65em; padding-bottom: .6em; border-bottom: 1px solid #bda98740; }
+#app#app#app #shell .brand { gap: .2em; flex: 1 1 10em; }
+#app#app#app #shell .brand-title { font-size: 1.65em !important; color: #e4d5bb; }
+#app#app#app #shell .brand-sub, #app#app#app #shell .edition-label { color: #baab96; font-size: .78em; }
+#app#app#app #shell .search { width: 100%; flex: 1 0 100%; }
+#app#app#app #shell .search input { min-height: 2.2em; border: 0; background: var(--ob-art-slot) center/100% 100% no-repeat; }
+#app#app#app #shell .rail { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .25em; max-height: 7em; overflow: auto; flex: none; }
+#app#app#app #shell .rail .tab {
+    display: flex; align-items: center; justify-content: center; flex: 1 0 22%; min-width: 0;
+    height: auto !important; min-height: 2.6em !important; padding: .35em; font-size: max(12px,.78em) !important; grid-column: auto !important;
+    background: var(--ob-art-tab) center/100% 100% no-repeat !important; border: 0; box-shadow: none;
+}
+#app#app#app #shell .rail .tab > span { display: block; white-space: normal; line-height: 1.2; }
+#app#app#app #shell .rail .tab.is-on { color: #f1e1c5; background-image: var(--ob-art-tab-on) !important; background-color: transparent !important; }
+#app#app#app #shell .stage { flex: 1 1 auto; min-height: 8em; max-height: none; }
+#app#app#app #shell .stage-head { display: flex; justify-content: space-between; margin: .1em 0 .4em; }
+#app#app#app #shell .stage-head h2 { font-size: 1.08em !important; }
+#app#app#app #shell .catmode { display: flex; gap: .25em; margin-bottom: .35em; }
+#app#app#app #shell .catmode.hidden { display: none; }
+#app#app#app #shell .catmode .tab { flex: 1; min-height: 30px; }
+#app#app#app #shell .filters { display: flex; gap: .2em; margin-bottom: .35em; }
+#app#app#app #shell .filters .tab { flex: 1; min-height: 30px; padding: .25em; font-size: max(12px,.75em) !important; }
+#app#app#app #shell .filters .tab, #app#app#app #shell .catmode .tab { background: var(--ob-art-tab) center/100% 100% no-repeat !important; border: 0; box-shadow: none; }
+#app#app#app #shell .filters .is-on, #app#app#app #shell .catmode .is-on { background-image: var(--ob-art-tab-on) !important; color: #f5ead5; }
+#app#app#app #shell .stage .scroll { overflow: auto; padding-bottom: .3em; }
+#app#app#app #shell .cards { display: grid; grid-template-columns: 1fr; gap: .45em; align-content: start; }
+#app#app#app #shell .card {
+    position: relative; display: flex; flex-direction: column; gap: .25em; min-width: 0;
+    padding: .75em .9em; border: 0; border-radius: 0; background: var(--ob-art-card) center/100% 100% no-repeat; box-shadow: none;
+}
+#app#app#app #shell .card.is-on { background-image: var(--ob-art-card-on); }
+#app#app#app #shell .card:hover, #app#app#app #shell .card:focus-within { background-image: var(--ob-art-card-on); }
+#app#app#app #shell .c-name { display: flex; justify-content: space-between; align-items: center; gap: .4em; width: 100%; }
+#app#app#app #shell .c-name .t { font-size: max(12px,.9em); line-height: 1.3; }
+#app#app#app #shell .c-name .tag { font-size: .65em; padding: .1em .3em; }
+#app#app#app #shell .c-state { display: none; }
+#app#app#app #shell .c-price { font-size: max(12px,.78em); color: #cdb790; }
+#app#app#app #shell .garment-picker { width: 100%; }
+#app#app#app #shell .garment-count { display: block; text-align: center; direction: ltr; color: #bcb1a0; font-size: max(12px,.76em); }
+#app#app#app #shell .garment-track { display: flex; gap: .35em; align-items: center; direction: ltr; }
+#app#app#app #shell .garment-track button { display: grid; place-items: center; width: 34px; height: 34px; flex: none; background: var(--ob-art-slot) center/100% 100% no-repeat; border: 0; }
+#app#app#app #shell .garment-track button:hover:not(:disabled) { background-image: var(--ob-art-slot-on); color: #191713; }
+#app#app#app #shell .garment-range { appearance: none; -webkit-appearance: none; width: 100%; min-width: 0; height: 30px; margin: 0; padding: 0; background: transparent; border: 0; direction: ltr; touch-action: none; }
+#app#app#app #shell .garment-range::-webkit-slider-runnable-track { height: 4px !important; background: linear-gradient(to right,#d4bb90 var(--fill,0%),#ffffff24 var(--fill,0%)) !important; border: 0 !important; box-shadow: none !important; }
+#app#app#app #shell .garment-range::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 13px !important; height: 13px !important; margin-top: -4.5px !important; border-radius: 50%; background: #eee0c4 !important; border: 2px solid #2c241a !important; box-shadow: none !important; }
+#app#app#app #shell .garment-range:disabled { opacity: .3; }
+#app#app#app #shell .garment-range:focus-visible { outline: 1px solid #d4bb90; }
+#app#app#app #shell .card.row-action { grid-column: 1; }
+#app#app#app #shell .dockbox { flex: none; min-height: 0; border-top: 1px solid #bda98730; padding-top: .4em; }
+#app#app#app #shell .dock-tabs, #app#app#app #shell #foldDetail { display: none !important; }
+#app#app#app #shell #foldCam { display: block !important; }
+#app#app#app #shell .jcam-focus, #app#app#app #shell .jcam-pose, #app#app#app #shell .jcam-hint, #app#app#app #shell .jcam-auto { display: none; }
+#app#app#app #shell .jcam-icons { grid-template-columns: repeat(9,minmax(0,1fr)); }
+#app#app#app #shell .jcam-btn { background: var(--ob-art-tab) center/100% 100% no-repeat !important; border: 0; }
+#app#app#app #shell .summary { flex: none; border-top: 1px solid #bda98740; padding-top: .5em; gap: .4em; }
+#app#app#app #shell .sum-actions { display: flex; gap: .5em; width: 100%; }
+#app#app#app #shell .sum-actions .btn { flex: 1; min-height: 2.6em; background: var(--ob-art-tab) center/100% 100% no-repeat !important; border: 0; }
+#app#app#app #shell .sum-actions .primary { background-image: var(--ob-art-slot-on) !important; background-color: transparent !important; color: #191713 !important; text-shadow: none !important; box-shadow: none !important; }
+#app#app#app .cart-btn, #app#app#app #drawer { display: none !important; }
+@media (max-width: 1000px) { #app#app#app #shell { width: 48vw; padding: 1em; } }
+@media (max-height: 800px) { #app#app#app #shell { gap: .35em; padding: 1em; } #app#app#app #shell .card { padding: .4em .5em; } }
+
+/* Shared ink controls, including wardrobe/confirmation dialogs. No garment thumbnails. */
+#app#app#app #shell .icon-btn { background: var(--ob-art-tab) center/100% 100% no-repeat !important; border: 0; }
+#app#app#app #shell .jcam-btn:hover:not(:disabled),
+#app#app#app #shell .jcam-btn.is-held,
+#app#app#app #shell .icon-btn:hover:not(:disabled),
+#app#app#app #shell .sum-actions .btn:not(.primary):hover:not(:disabled) { background-image: var(--ob-art-tab-on) !important; }
+:root:not(#_):not(#_):not(#_):not(#_) .btn.primary,
+:root:not(#_):not(#_):not(#_):not(#_) .btn.primary:hover:not(:disabled) {
+    background-image: var(--ob-art-slot-on) !important;
+    background-color: transparent !important; color: #191713 !important;
+    text-shadow: none !important; box-shadow: none !important;
+}

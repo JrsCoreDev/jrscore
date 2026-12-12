@@ -1,0 +1,362 @@
+/* ==========================================================================
+   owner.css - owner feedback batch (loaded LAST, after responsive.css).
+   Every rule is prefixed with the same high-specificity root selector so it wins over the older layered rules.
+   1 tools row / key hints removed   2 step tabs   3 step 1 form + birth-date rows   4 take-clothes button
+   5 colour swatch pages             6 centred dialogs + language dialog            7 neutral (no red) states
+   ========================================================================== */
+
+/* ---- 1. removed UI must never paint (markup is gone; this only guards stale rules) ---- */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.cx-toolbar, .cx-tbtn, .cx-prompts, .cx-prompt, .cx-keystrip, .cx-keys, #cxTools, .jsel-keys, .cx-link#cxOptToggle) { display: none !important; }
+
+/* ---- 2. STEP TABS: equal brush tabs, plain numeral or check, clear active / hover / future / focus ---- */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-steps { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; margin: 8px 0 0; padding: 0; list-style: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-steps li:not(.cx-adv-li) {
+    flex: none; position: relative; display: flex; align-items: center; justify-content: center; gap: .5em; min-width: 0; min-height: calc(var(--z-hit) + 8px); padding: 0 .5em;
+    background: var(--ob-art-tab) center / 100% 100% no-repeat; border: 0; border-radius: 0; box-shadow: inset 0 0 0 1px transparent; opacity: 1; filter: none;
+    color: #a8a298; font: 700 var(--z-fs-body)/1.2 var(--ob-font-ui); letter-spacing: 0; text-transform: none; white-space: nowrap; cursor: not-allowed; user-select: none;
+    transition: filter 120ms, box-shadow 120ms, color 120ms;
+}
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-steps li:not(.cx-adv-li) > span { display: inline; white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; opacity: 1; max-width: 100%; color: inherit; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-steps li:not(.cx-adv-li) > b {
+    display: inline-block !important; width: auto; height: auto; min-width: 1.1em; padding: 0; border: 0 !important; background: none !important; box-shadow: none;
+    font: 700 var(--z-fs-small)/1 var(--ob-font-ui); color: inherit; text-align: center; opacity: .85;
+}
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-steps li.done:not(.active) { color: #f2eee7; cursor: pointer; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-steps li.done:not(.active) > b { font-size: 0 !important; color: transparent !important; text-shadow: none; overflow: hidden; width: 16px; height: 16px; opacity: 1; background: center / 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c4c0b8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-steps li.active { background-image: var(--ob-art-tab-on); box-shadow: inset 0 0 0 1px #c4c0b8; color: #f2eee7; cursor: default; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-steps li.done:not(.active):hover, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-steps li.done:not(.active):focus-visible { filter: brightness(1.08); box-shadow: inset 0 0 0 1px #4a4a4a; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-steps li:not(.cx-adv-li)[aria-disabled="true"]:hover { filter: none; box-shadow: inset 0 0 0 1px transparent; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-steps li:not(.cx-adv-li):focus-visible { outline: 2px solid #c4c0b8; outline-offset: 2px; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl) .cx-steps { direction: rtl; }
+
+/* ---- 3. STEP 1: one field grid, equal spacing, labels above every control ---- */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu.cx-simple .CharactersMenuElem { display: flex; flex-direction: column; justify-content: flex-start; gap: .9em; padding: .4em 0 .6em; overflow-y: auto; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: .8em; width: 100%; margin: 0; padding: 0; align-items: start; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "lab cnt" "ctl ctl" "msg msg"; column-gap: .6em; row-gap: .3em; min-width: 0; width: 100%; margin: 0; padding: 0; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-field > :is(.cx-flabel, .cx-date-title) { grid-area: lab; margin: 0; font: 700 var(--z-fs-small)/1.3 var(--ob-font-ui); letter-spacing: 0; text-transform: none; color: var(--ob-muted); text-align: start; unicode-bidi: plaintext; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-field > .cx-fcount { grid-area: cnt; font: 600 var(--z-fs-small)/1.3 var(--ob-font-ui); color: var(--ob-muted); text-align: end; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-field > :is(input, textarea, .cx-seg-row) { grid-area: ctl; width: 100%; min-width: 0; margin: 0; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-field > .cx-fmsg { grid-area: msg; margin: 0; min-height: 0; font: 400 var(--z-fs-small)/1.4 var(--ob-font-ui); color: #c4c0b8; text-align: start; unicode-bidi: plaintext; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-field > .cx-fmsg:empty { display: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-field > .cx-fmsg::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-inline-end: .5em; background: #8a867e; transform: rotate(45deg); vertical-align: .05em; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .inputText { min-height: 2.8em; padding: 0 .8em; font: 400 var(--z-fs-body)/1.2 var(--ob-font-ui); direction: ltr; text-align: left; background-image: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl) #CharactersMenu :is(.inputText, .inputTextarea) { direction: rtl; text-align: right; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .inputText:placeholder-shown, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .inputTextarea:placeholder-shown { text-overflow: ellipsis; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .inputText.cx-ok { background-image: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .inputTextarea { min-height: calc(4 * 1.45em + 1.4em); height: calc(4 * 1.45em + 1.4em); max-height: none; padding: .6em .8em; font: 400 var(--z-fs-body)/1.45 var(--ob-font-ui); resize: none; overflow-y: auto; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu :is(.inputText, .inputTextarea):is(.cx-bad, .creator-input-invalid, .cx-warn, .cx-valid) { border: 1px solid #292929 !important; background-color: #0b0a09; box-shadow: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu :is(.inputText, .inputTextarea):focus { border: 1px solid #c4c0b8 !important; outline: 0; box-shadow: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu #characterLore { display: block !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-seg-row { display: grid; grid-template-columns: 1fr 1fr; gap: .8em; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-seg { min-height: 2.8em; font: 700 var(--z-fs-body)/1.2 var(--ob-font-ui); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-hints, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-desc, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-simple-hint, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu #cxLoreCount { display: none !important; }
+
+/* birth date = three shared option rows (same .jrow component as every other creator picker) */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date { display: grid; gap: .3em; padding: 0; background: none; direction: ltr; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl) #CharactersMenu .cx-date { direction: rtl; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date > .cx-date-title { margin-bottom: .1em; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date .cx-daterow { margin: 0; padding: 0; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date .jrow.jrow { padding: 2px 10px; row-gap: 0; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-age-line { margin: .2em 0 0; font: 600 var(--z-fs-small)/1.3 var(--ob-font-ui); color: var(--ob-muted); text-align: start; unicode-bidi: plaintext; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-form-msg { margin: 0; padding: .5em .8em; border: 1px solid #292929; background: #121110; color: #f2eee7; font: 400 var(--z-fs-small)/1.4 var(--ob-font-ui); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-form-msg[hidden] { display: none; }
+
+/* Next: disabled until the form is complete (still focusable, click explains what is missing) */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #NextChar.is-disabled { opacity: .5; cursor: not-allowed; filter: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #NextChar.is-disabled:hover { filter: none; box-shadow: none; }
+
+/* ---- 4. take-clothes: a visible labelled brush button above the tab list on the Look root page ---- */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu .cx-simple-bar { display: flex !important; flex-direction: row !important; padding: 0 !important; margin: 0 0 6px; width: 100%; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu .cx-clothes { display: flex; align-items: center; justify-content: center; gap: .6em; flex: 1 1 100%; width: 100%; min-height: calc(var(--z-hit) + 6px); padding: 0 1em; text-decoration: none; background: var(--ob-art-tab) center / 100% 100% no-repeat; border: 0; color: #f2eee7; font: 700 var(--z-fs-body)/1.2 var(--ob-font-ui); cursor: pointer; box-shadow: inset 0 0 0 1px transparent; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu .cx-clothes:hover { filter: brightness(1.08); box-shadow: inset 0 0 0 1px #4a4a4a; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu .cx-clothes[aria-pressed="true"] { background-image: var(--ob-art-tab-on); box-shadow: inset 0 0 0 1px #c4c0b8; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu .cx-clothes:focus-visible { outline: 2px solid #c4c0b8; outline-offset: 2px; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu .cx-clothes svg { width: 1.3em; height: 1.3em; flex: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu .cx-sex { display: flex; align-items: center; justify-content: center; gap: .6em; flex: 1 1 100%; width: 100%; min-height: calc(var(--z-hit) + 6px); padding: 0 1em; background: var(--ob-art-tab) center / 100% 100% no-repeat; border: 0; color: #f2eee7; font: 700 var(--z-fs-body)/1.2 var(--ob-font-ui); cursor: pointer; box-shadow: inset 0 0 0 1px transparent; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu .cx-sex:hover { box-shadow: inset 0 0 0 1px #4a4a4a; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu .cx-sex[aria-pressed="true"] { box-shadow: inset 0 0 0 1px #8a867e; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu .cx-sex[hidden] { display: none !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu .cx-sex svg { width: 1.3em; height: 1.3em; flex: none; }
+
+/* ---- 5. COLOURS: swatch grids only (no slider / knob / arrows), equal 2.6em swatches, ring on the selected one ---- */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu.cx-pages :is(.cx-r-skin_tone, .cx-r-eye_colour) .jrow.jrow { grid-template-areas: "lab lab cap cap"; padding-bottom: 2px; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl) #GlobalCharacterMenu.cx-pages :is(.cx-r-skin_tone, .cx-r-eye_colour) .jrow.jrow { grid-template-areas: "cap cap lab lab"; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu.cx-pages :is(.cx-r-skin_tone, .cx-r-eye_colour) .jrow.jrow :is(a.arrow, input[type="range"], .jrow-track, .jrow-cap, .cx-row-tools) { display: none !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu.cx-pages :is(.cx-r-skin_tone, .cx-r-eye_colour) .styleElem > .cx-swcap, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu .cx-swhead .cx-swcap { display: block; grid-area: cap; justify-self: end; font: 600 var(--z-fs-small)/1.3 var(--ob-font-ui); color: var(--ob-muted); unicode-bidi: plaintext; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl) #GlobalCharacterMenu .styleElem > .cx-swcap { justify-self: start; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu :is(.cx-r-skin_tone, .cx-r-eye_colour, .cx-hairwrap) .coloursDiv {
+    display: grid !important; grid-template-columns: repeat(auto-fill, 2.6em); grid-auto-rows: 2.6em; gap: .5em; justify-content: start; align-content: start; width: 100%; height: auto; max-height: none; overflow: visible; margin: 0; padding: .5em 10px .6em;
+    background: none; direction: ltr;
+}
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl) #GlobalCharacterMenu :is(.cx-r-skin_tone, .cx-r-eye_colour, .cx-hairwrap) .coloursDiv { direction: ltr; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu :is(.cx-r-skin_tone, .cx-r-eye_colour, .cx-hairwrap) .coloursDiv > a { position: relative; display: block; width: 2.6em; height: 2.6em; min-width: 0; min-height: 0; margin: 0; padding: 0; line-height: 0; overflow: hidden; background: #0b0a09; border: 1px solid #292929; box-shadow: none; box-sizing: border-box; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu :is(.cx-r-skin_tone, .cx-r-eye_colour, .cx-hairwrap) .coloursDiv > a::after, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu :is(.cx-r-skin_tone, .cx-r-eye_colour, .cx-hairwrap) .coloursDiv > a::before { content: none !important; display: none !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu :is(.cx-r-skin_tone, .cx-r-eye_colour, .cx-hairwrap) .coloursDiv .Colour { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; border: 0; border-radius: 0; box-shadow: none; transform: none; filter: none; box-sizing: border-box; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu :is(.cx-r-skin_tone, .cx-r-eye_colour, .cx-hairwrap) .coloursDiv img.Colour { transform: scale(1.24); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu :is(.cx-r-skin_tone, .cx-r-eye_colour, .cx-hairwrap) .coloursDiv > a:hover { border-color: #4a4a4a; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu :is(.cx-r-skin_tone, .cx-r-eye_colour, .cx-hairwrap) .coloursDiv > a:hover .Colour { filter: brightness(1.08); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu :is(.cx-r-skin_tone, .cx-r-eye_colour, .cx-hairwrap) .coloursDiv > a:has(.Colour.selected) { border-color: #c4c0b8; box-shadow: 0 0 0 1px #c4c0b8; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu :is(.cx-r-skin_tone, .cx-r-eye_colour, .cx-hairwrap) .coloursDiv > a:focus-visible { outline: 2px solid #c4c0b8; outline-offset: 2px; }
+/* hair colour group label + "n / m" */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu .cx-swhead { display: flex; justify-content: space-between; align-items: baseline; gap: .6em; padding: .4em 10px 0; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl) #GlobalCharacterMenu .cx-swhead { direction: rtl; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu .cx-swhead .cx-swlabel { font: 700 var(--z-fs-body)/1.3 var(--ob-font-ui); color: var(--ob-text); }
+
+/* ---- 6. DIALOGS: warning / confirm and language are centred modals (the ped zone has an exception for modals) ---- */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #DeletionConfirmation:not(.hidden) { display: flex !important; align-items: center; justify-content: center; background: var(--ob-dim-modal); padding: 2em; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #DeletionConfirmation #DeletionConfirmationElem { margin: 0 !important; width: min(28em, 92vw) !important; max-width: 92vw !important; background: var(--ob-ink-panel) center / 100% 100% no-repeat, #0b0a09 !important; box-shadow: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageMenu { display: flex; align-items: center !important; justify-content: center !important; padding: 2em !important; background: var(--ob-dim-modal) !important; direction: ltr; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageMenu.hidden { display: none !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageMenuContent { position: relative; width: min(26em, 92vw) !important; max-width: 92vw !important; min-width: 0 !important; padding: 2.2em 1.6em 1.6em; box-sizing: border-box; text-align: center; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageMenuContent h1 { margin: 0 0 .4em; padding: 0 2em .5em; background: none; font-size: 1.5em; letter-spacing: 0 !important; text-transform: none; text-align: center; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageMenuContent .languageSubtitle { text-align: center; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageMenuContent #LanguageMenuActions { display: none !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageMenuContent > .cx-close { position: absolute; top: .7em; inset-inline-end: auto; right: .7em; left: auto; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageOptions { display: grid; grid-template-columns: 1fr; gap: .7em; width: 100%; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageOptions .languageOption { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2em; width: 100%; height: 4.4em; min-height: 4.4em; padding: .5em 1em; text-align: center; box-sizing: border-box; text-transform: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageOptions .languageOption .languageNative { text-transform: none; letter-spacing: 0; line-height: 1.1; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageOptions .languageOption .languageLabel { text-transform: none; letter-spacing: .04em; line-height: 1.1; min-height: 1.1em; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageMenuContent #LanguageOptions { margin-top: .4em; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageOptions .languageOption .languageNative { font-size: 1.25em; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageOptions .languageOption .languageLabel { font-size: .8em; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageOptions .languageOption.selected { box-shadow: inset 0 0 0 1px #c4c0b8; }
+
+/* ---- 7. neutral states: danger / cancel / invalid use the normal ink look, nothing red ---- */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.danger, .jsel-danger, .cx-btn.danger, .btn.danger)::before, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.danger, .jsel-danger)::after { content: none !important; display: none !important; }
+
+/* ---- short screens (<= 800px high): tighter form; the field list scrolls inside the panel with a thin visible bar, Next / Cancel stay pinned ---- */
+@media (max-height: 800px) {
+    :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu.cx-simple .CharactersMenuElem { gap: .5em; padding-block: .2em; }
+    :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .inputText { min-height: 2.4em; }
+    :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-seg { min-height: 2.4em; }
+    :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date .jrow.jrow { padding-block: 0; }
+    :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-age-line { display: none; }
+    :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .inputTextarea { min-height: calc(4 * 1.3em + 1em); height: calc(4 * 1.3em + 1em); line-height: 1.3; }
+    :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .separatorEditor { display: none !important; }
+}
+
+/* ==========================================================================
+   BATCH 2: wider panel, Step 1 grid, header row + close button, hidden native scrollbars + ink scroll, LTR sliders, one row component
+   ========================================================================== */
+:root { --z-panel-w: min(560px, calc(var(--ui-layout-w) * .285)); }
+
+/* ---- header plate: compact, kicker + title row, close button INSIDE the plate at the inline-end corner ---- */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#CharactersMenu, #GlobalCharacterMenu, #EditorMenu, #PedSelectionMenu, #OutfitMenu) :is(.title, #title) { display: flex; flex-direction: column; justify-content: center; gap: .3em; width: 100%; height: auto; min-height: 0; margin: 0; padding: .6em .9em .55em; box-sizing: border-box; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-headrow { display: flex; align-items: center; justify-content: space-between; gap: .6em; width: 100%; min-width: 0; margin: 0; padding: 0; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-headrow > h1 { flex: 1 1 auto; min-width: 0; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; width: auto !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-headrow > .cx-close { position: static !important; inset: auto !important; flex: none; width: var(--z-hit); height: var(--z-hit); min-width: 0; min-height: 0; margin: 0; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#DeletionConfirmationElem, #LanguageMenuContent, #cxConfirm) .cx-headrow { margin-bottom: .3em; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#DeletionConfirmationElem, #LanguageMenuContent, #cxConfirm) .cx-headrow > h1 { text-align: center; padding-inline-start: var(--z-hit) !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageMenuContent { padding: 1.1em .9em 1.4em; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #DeletionConfirmationElem #DeletionConfirmationTitle { gap: .4em; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageMenuContent > .cx-close, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #DeletionConfirmationContent > .cx-close { position: static !important; }
+
+/* ---- native scrollbars hidden everywhere; scroll_ink.js draws our own thin indicator ---- */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) * { scrollbar-width: none !important; -ms-overflow-style: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ink-sb { position: absolute; width: 10px; z-index: 9; opacity: 0; transition: opacity .25s ease; touch-action: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ink-sb.is-on { opacity: 1; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ink-sb::before { content: ""; position: absolute; top: 0; bottom: 0; right: 3px; width: 3px; border-radius: 2px; background: #1a1816; box-shadow: 0 0 0 1px #0b0a09; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ink-sb-thumb { position: absolute; top: 0; right: 2px; width: 5px; border-radius: 3px; background: #4a4a4a; cursor: grab; will-change: transform; transition: background-color 120ms; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ink-sb-thumb::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1px; height: 10px; margin: -5px 0 0 -.5px; background: #0b0a09; opacity: .75; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ink-sb-thumb:hover, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ink-sb-thumb.is-drag { background: #c4c0b8; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ink-sb-thumb.is-drag { cursor: grabbing; }
+
+/* ---- Step 1: names | nickname | story | sex | birth date (one compact row) ---- */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-field-row#CharacterProfileContainer { grid-template-columns: minmax(0, 1fr); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-field-lore .inputTextarea { min-height: calc(3 * 1.45em + 1.2em); height: calc(3 * 1.45em + 1.2em); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3em .5em; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date > :is(.cx-date-title, .cx-age-line) { grid-column: 1 / -1; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date .jrow.jrow, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl) #CharactersMenu .cx-date .jrow.jrow {
+    grid-template-columns: 28px minmax(0, 1fr) 28px; grid-template-areas: "lab lab lab" "cap cap cap" "pl trk pr"; column-gap: 2px; row-gap: 0; padding: 2px 4px 4px; min-width: 0;
+}
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date .jrow.jrow > .elemTitle { justify-self: start; text-align: start; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date .jrow.jrow > .jrow-cap { justify-self: start; text-align: start; font-size: var(--z-fs-small); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date .jrow.jrow a.arrow { width: 28px; min-width: 28px; height: 30px; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date .jrow-track { margin-inline: 9px; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date .jrow-knob { width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date .cx-age-line { margin-top: 0; }
+
+/* Birth date is an arrow selector, like the other in-game choices: Day /
+   Month name / Year. The range remains in the DOM only as the state carrier. */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date .jrow.jrow,
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl) #CharactersMenu .cx-date .jrow.jrow {
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    grid-template-areas: "lab lab lab" "pl cap pr";
+    align-items: center;
+    min-height: 70px;
+    padding: 5px 4px 6px;
+}
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date .jrow.jrow :is(input[type="range"], .jrow-track) { display: none !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date .jrow.jrow > .jrow-cap {
+    grid-area: cap;
+    justify-self: center;
+    text-align: center;
+    color: var(--ob-text);
+    font: 700 var(--z-fs-body)/1.25 var(--ob-font-ui);
+    white-space: nowrap;
+}
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu .cx-date .jrow.jrow a.arrow {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+}
+
+/* Date of birth: compact, in-page selectors (day / named month / year). */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu.cx-simple #BirthdayContainer.cx-date-dropdown {
+    display: block !important;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+}
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu.cx-simple #BirthdayContainer.cx-date-dropdown > label {
+    display: block;
+    margin: 0 0 .35em;
+    color: var(--ob-muted);
+    font: 700 var(--z-fs-small)/1.3 var(--ob-font-ui);
+    text-align: start;
+}
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu.cx-simple #BirthdayContainer.cx-date-dropdown .characterDateSelects {
+    display: grid;
+    grid-template-columns: .8fr 1.35fr 1fr;
+    gap: .5em;
+    width: 100%;
+}
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu.cx-simple #BirthdayContainer.cx-date-dropdown .customDropdown {
+    position: relative;
+    min-width: 0;
+}
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu.cx-simple #BirthdayContainer.cx-date-dropdown .customDropdownToggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 2.8em;
+    padding: 0 .7em;
+    background: #121110;
+    border: 1px solid #292929;
+    color: var(--ob-text);
+    font: 700 var(--z-fs-body)/1.2 var(--ob-font-ui);
+    text-align: start;
+}
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu.cx-simple #BirthdayContainer.cx-date-dropdown .customDropdownToggle::after {
+    content: "⌄";
+    flex: none;
+    margin-inline-start: .4em;
+    color: var(--ob-muted);
+    font-size: 1.1em;
+}
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CharactersMenu.cx-simple #BirthdayContainer.cx-date-dropdown .customDropdownList {
+    z-index: 80;
+    max-height: min(15em, 34vh);
+    overflow-y: auto;
+    background: #121110;
+    border: 1px solid #4a4a4a;
+}
+
+/* ---- sliders are ALWAYS LTR: left = minimum, right = maximum, in Arabic and English ---- */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) input[type="range"] { direction: ltr !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl) .jrow.jrow a.arrow:first-of-type { grid-area: pl; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl) .jrow.jrow a.arrow:last-of-type { grid-area: pr; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl) .jrow a.arrow:first-of-type::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c4c0b8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E"); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl) .jrow a.arrow:last-of-type::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c4c0b8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E"); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow-track { direction: ltr; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow-knob, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl) .jrow-knob { left: 0 !important; right: auto !important; margin: -11px 0 0 -11px; transform: translate3d(var(--jx, 0px), 0, 0); transition: transform 100ms ease-out; will-change: transform; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow.is-drag .jrow-knob { transition: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow input[type="range"]:focus, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow input[type="range"]:focus-visible { outline: 0 !important; box-shadow: none !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow:focus-within .jrow-knob { box-shadow: 0 0 0 1px #c4c0b8, 0 0 0 3px rgba(11, 10, 9, .85); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow.jrow > .jrow-ends { grid-row: 3; grid-column: 2 / 4; display: flex; justify-content: space-between; gap: .6em; direction: ltr; margin: -2px 0 0; padding: 0 11px; font: 600 var(--z-fs-small)/1.2 var(--ob-font-ui); color: var(--ob-muted); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow.jrow > .jrow-ends > span { min-width: 0; unicode-bidi: plaintext; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow.jrow > .elemTitle:empty { display: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow.jrow:has(> .elemTitle:empty) { grid-template-areas: "cap cap cap cap" "pl trk trk pr" "tools tools tools tools"; }
+
+/* ---- matrix (two-axis) expression = compact 2D pad, same ink style ---- */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .creator-matrix-replacement { flex-direction: column; align-items: stretch; width: 100%; margin: 0 0 6px; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .creator-matrix-replacement-inner.cx-has-pad { display: none !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-padwrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ttl ttl ttl" ". t ." "l pad r" ". b ."; gap: .3em .6em; align-items: center; width: 100%; padding: .4em 10px .6em; box-sizing: border-box; direction: ltr; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-padtitle { grid-area: ttl; margin: 0; text-align: start; unicode-bidi: plaintext; font: 700 var(--z-fs-body)/1.3 var(--ob-font-ui); color: var(--ob-text); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-padend { font: 600 var(--z-fs-small)/1.2 var(--ob-font-ui); color: var(--ob-muted); unicode-bidi: plaintext; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-pad-t { grid-area: t; justify-self: center; } :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-pad-b { grid-area: b; justify-self: center; } :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-pad-l { grid-area: l; } :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-pad-r { grid-area: r; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-pad { grid-area: pad; position: relative; justify-self: center; width: min(100%, 12em); aspect-ratio: 1; background: #0b0a09; border: 1px solid #292929; cursor: crosshair; touch-action: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-pad::before, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-pad::after { content: ""; position: absolute; background: #4a4a4a; pointer-events: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-pad::before { top: 0; bottom: 0; width: 1px; left: calc(var(--px, .5) * 100%); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-pad::after { left: 0; right: 0; height: 1px; top: calc(var(--py, .5) * 100%); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-pad:hover { border-color: #4a4a4a; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-pad:focus-visible { outline: 2px solid #c4c0b8; outline-offset: 2px; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-pad-knob { position: absolute; left: calc(var(--px, .5) * 100%); top: calc(var(--py, .5) * 100%); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #e8e4dc; box-shadow: 0 0 0 1px #0b0a09, 0 0 0 3px #4a4a4a; z-index: 1; pointer-events: none; will-change: left, top; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-pad:focus-visible .cx-pad-knob, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-pad.is-drag .cx-pad-knob { box-shadow: 0 0 0 1px #0b0a09, 0 0 0 3px #c4c0b8; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-padreadout { grid-column: 1 / -1; justify-self: center; min-width: 5.5em; padding: .2em .55em; box-sizing: border-box; background: #121110; border: 1px solid #4a4a4a; color: #e8e4dc; font: 700 var(--z-fs-small)/1.2 var(--ob-font-ui); text-align: center; direction: ltr; }
+
+/* Contextual eye picker: fixed equal cells with a wheel-friendly viewport.
+   The swatches never stretch, crop, or push the controls off the panel. */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #ColourListEye {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px;
+    max-height: min(28vh, 13rem); overflow-y: auto; overscroll-behavior: contain;
+    padding: 6px 8px 8px; margin: 0; box-sizing: border-box; scrollbar-gutter: stable;
+}
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #ColourListEye > a { width: 100%; height: auto; aspect-ratio: 1; min-width: 0; min-height: 0 !important; border: 1px solid #3e3e3e; border-radius: 2px; transform: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #ColourListEye > a img { border-radius: 1px; object-fit: cover; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #ColourListEye > a:hover { transform: none; border-color: #b8b8b8 !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #ColourListEye > a:has(.Colour.selected) { transform: none; border: 2px solid #d8d2c8; box-shadow: inset 0 0 0 1px #000, 0 0 0 1px #000; }
+
+/* ---- mouse-only ped / camera control layer (creator_view.js): invisible, under the panels, no artefacts ---- */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-viewlayer { position: fixed; inset: 0; z-index: 0; background: transparent; cursor: grab; touch-action: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-viewlayer.is-grab { cursor: grabbing; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-viewhint { display: flex; align-items: center; gap: .5em; margin: .35em 0 0; font: 600 var(--z-fs-small)/1.3 var(--ob-font-ui); color: var(--ob-muted); unicode-bidi: plaintext; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-viewhint svg { width: 1.2em; height: 1.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CreatorPlayerControls > #cxPoseRow { margin-top: .4em; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #CreatorPlayerControls > #cxPoseRow[hidden] { display: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl) #CharactersMenu .cx-field { direction: rtl; }
+
+/* ---- editor pages: compact division captions (no stray icon / separators / empty gaps), one row component under each ---- */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #EditorMenuElemList .EditorMenuElem { margin: 0; padding: 0; min-height: 0; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #EditorMenuElemList .EditorTitle { display: flex; align-items: center; gap: .5em; min-height: 0; margin: 0; padding: .5em 10px .1em; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #EditorMenuElemList .EditorTitle img, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #EditorMenuElemList .separatorEditor { display: none !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #EditorMenuElemList .EditorTitle h2 { margin: 0; font: 700 var(--z-fs-body)/1.3 var(--ob-font-ui); letter-spacing: 0; text-transform: none; color: var(--ob-text); text-align: start; unicode-bidi: plaintext; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #EditorMenuElemList :is(.sliderContainer, .creator-matrix-replacement) { margin: 0; padding: 0; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #EditorMenuElemList { gap: 2px; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-pad { width: min(100%, 9.5em); }
+
+/* ==========================================================================
+   SLIDER LOOK (owner): continuous track, left part up to the knob FILLED (--ob-slider-fill), rest dark grey, round white knob,
+   brush arrows at both ends, caption above (label start | "N / M" end). Left = min, right = max in every language.
+   The fill colour is ONE token; --ob-slider-fill-alt is the neutral alternative (change the token below to switch).
+   ========================================================================== */
+:root { --ob-slider-fill: #b3231c; --ob-slider-fill-alt: #c4c0b8; --ob-slider-rail: #2b2b2b; --ob-slider-knob: #f2eee7; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow.jrow input[type="range"] { background: none !important; background-image: none !important; box-shadow: none !important; border: 0 !important; outline: 0; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow.jrow input[type="range"]::-webkit-slider-runnable-track { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 5px; margin-top: -2.5px; border-radius: 99px; background: var(--ob-slider-rail); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow-fill { position: absolute; left: 0; right: 0; top: 50%; height: 5px; margin-top: -2.5px; border-radius: 99px; background: var(--ob-slider-fill); clip-path: inset(0 calc((1 - var(--jp, 0)) * 100%) 0 0 round 3px); transition: clip-path 100ms ease-out; will-change: clip-path; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow.is-drag .jrow-fill { transition: none; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow-knob { background: var(--ob-slider-knob); box-shadow: 0 0 0 1px #0b0a09, 0 0 0 2px rgba(11, 10, 9, .6); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow:hover .jrow-knob { background: var(--ob-slider-knob); box-shadow: 0 0 0 1px #0b0a09, 0 0 0 3px rgba(11, 10, 9, .85); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow:focus-within .jrow-knob { box-shadow: 0 0 0 1px #0b0a09, 0 0 0 3px #c4c0b8; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .cx-date .jrow-knob { width: 18px; height: 18px; }
+
+/* ==========================================================================
+   DESIGN CRITIQUE round 3: type scale, slider contrast, primary buttons, RTL rows, dialogs, selector
+   ========================================================================== */
+:root { --z-fs-body: max(15px, calc(15px / var(--ui-scale))); --z-fs-small: max(13px, calc(13px / var(--ui-scale))); --ob-slider-rail: #0b0a09; }
+/* slider: near-black rail with a 1px #4a4a4a outline, fill keeps the token, a light hairline at the fill end, knob ring 2px #0b0a09 */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow-track::before { background: #0b0a09; box-shadow: 0 0 0 1px #4a4a4a; height: 6px; margin-top: -3px; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow-fill { height: 6px; margin-top: -3px; box-shadow: inset -1px 0 0 rgba(242, 238, 231, .25); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow-knob, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow:hover .jrow-knob { box-shadow: 0 0 0 2px #0b0a09; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .jrow:focus-within .jrow-knob { box-shadow: 0 0 0 2px #0b0a09, 0 0 0 3px #c4c0b8; }
+/* primary buttons differ clearly from secondary ones; disabled Next loses its border */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#NextChar, #ContinueCreator, a.button.primary, #JselPlay, #cxConfirm .cx-btn.primary) { background-image: var(--ob-art-tab-on) !important; box-shadow: inset 0 0 0 1px #c4c0b8 !important; color: #f2eee7 !important; font-weight: 800; min-height: calc(var(--z-hit) + 10px); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #NextChar.is-disabled { opacity: .45; box-shadow: none !important; border-color: transparent !important; }
+/* Arabic: rows read from the right; chevrons point to the inline end */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl) :is(#cxRegions .cx-region-head, #cxRegions .cx-region-sub) { direction: rtl; text-align: right; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #cxRegions .cx-region-chev { border: 0; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); opacity: .9; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl) #cxRegions .cx-region-chev { border: 0; border-top: 1.5px solid currentColor; border-left: 1.5px solid currentColor; transform: rotate(-45deg); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #SpawnMenu .sf-counter { direction: ltr; unicode-bidi: isolate; }
+/* one dialog style: same width, same header size */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#DeletionConfirmationElem, #LanguageMenuContent) { width: min(28em, 92vw) !important; max-width: 92vw !important; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#DeletionConfirmationElem, #LanguageMenuContent) .cx-headrow > h1, :root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #DeletionConfirmationTitle h1 { font-size: 1.5em; }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #LanguageOptions .languageOption .languageLabel { color: #c4c0b8 !important; }
+/* selector: bigger avatar rows, neutral money */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #JrsSel { --jsel-row: clamp(3.4em, calc((80vh - 29em) / var(--jsel-n, 5)), 4.4em); }
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #JrsSel .jsel-card-cash { color: #f2eee7; }
+/* the take-off button lives on the Look root page only (separate row above the tab list); sub-pages show their own header */
+:root:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #GlobalCharacterMenu[data-page]:not([data-page=""]) .cx-simple-bar { display: none !important; }

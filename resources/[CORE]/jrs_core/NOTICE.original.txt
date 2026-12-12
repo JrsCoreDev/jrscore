@@ -1,0 +1,7 @@
+Pre-existing distribution notice
+
+This resource is part of the private REDEMPIRE framework. Do not redistribute, resell, or publish the source without permission from the author.
+
+This notice was present in README.md before the jrs_core documentation update.
+It has been retained verbatim; this documentation update does not grant new rights.
+The repository-level LICENSE and this existing condition need to be reconciled by the rights holder before public distribution.

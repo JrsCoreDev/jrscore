@@ -1,0 +1,474 @@
+/* ==========================================================================
+   components.css
+   COMPONENTS - widgets shared by more than one screen: ink panels, title plates, buttons, inputs, sliders, tabs, rows, cards, dropdowns.
+   ========================================================================== */
+
+.coloursDiv {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    width: 70%;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.coloursDiv a {
+    height: 34px;
+}
+
+.coloursDiv a img:hover {
+    cursor: pointer;
+    border: 1px solid var(--ob-accent);
+}
+
+
+
+
+
+.inputTextarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    background-color: transparent;
+    background-image: url(../img/bg_btn.png);
+    background-size: 100% 100%;
+    background-position: center;
+    color: white;
+    font-family: 'Hapna';
+    font-size: 16px;
+    padding-left: 18px;
+    border-radius: 5px;
+    height: 12vh;
+    resize: none;
+    border: 2px solid transparent;
+}
+
+.inputText {
+    width: 49%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    background-color: transparent;
+    background-image: url(../img/bg_btn.png);
+    background-size: 100% 100%;
+    background-position: center;
+    color: white;
+    font-family: 'Hapna';
+    font-size: 16px;
+    padding-left: 18px;
+    border-radius: 5px;
+    border: 2px solid transparent;
+}
+
+.inputTextGlob {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    background-color: transparent;
+    background-image: url(../img/bg_btn.png);
+    background-size: 100% 100%;
+    background-position: center;
+    color: white;
+    font-family: 'Hapna';
+    font-size: 16px;
+    padding-left: 18px;
+    border-radius: 5px;
+    border: 2px solid transparent;
+}
+
+.inputTextThree {
+    width: 32%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    background-color: transparent;
+    background-image: url(../img/bg_btn.png);
+    background-size: 100% 100%;
+    background-position: center;
+    color: white;
+    font-family: 'Hapna';
+    font-size: 16px;
+    padding-left: 18px;
+    border-radius: 5px;
+    border: 2px solid transparent;
+}
+
+.inputText:hover,
+.inputTextThree:hover,
+.inputTextarea:hover,
+.inputTextGlob:hover {
+    border: 1px solid var(--ob-accent);
+    cursor: pointer;
+}
+
+.title {
+    font-family: 'RDRLino';
+    background-image: url(../img/menu_header.png);
+    background-size: 100% 100%;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    width: 80%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.title h1 {
+    font-family: 'RDRLino';
+    font-size: 35px;
+    color: #E8E8E8;
+    font-weight: 500;
+    text-align: center;
+}
+
+#GlobalSettingsContainer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: var(--ob-gap-row);
+}
+
+#title {
+    font-family: 'RDRLino';
+    background-image: url(../img/menu_header.png);
+    background-size: 100% 100%;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    width: 80%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+}
+
+.separator {
+    width: 80%;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.sliderElemTypeTwo {
+    display: flex;
+    width: 190px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#right_arrow img {
+    transform: rotate(180deg);
+}
+
+.sliderValue {
+    text-align: center;
+}
+
+.button {
+    background-image: url('../img/bg_btn.png');
+    background-size: 100% 100%;
+    text-align: center;
+    width: 80%;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    font-size: 18px;
+    color: #E8E8E8;
+    text-decoration: none;
+    font-family: 'RDRLino';
+    border: 2px solid #BB000000;
+    border-radius: 5px;
+}
+
+.sliderValueTypeTwo {
+    margin: 0;
+    margin-bottom: 2px;
+    font-size: 20px !important;
+}
+
+.slider,
+input[type="range"].slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 130px;
+    height: 6px;
+    max-height: 6px;
+    min-height: 6px;
+    padding: 0;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 3px !important;
+    background: rgba(0, 0, 0, 0.65) !important;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8) !important;
+    outline: none;
+    box-sizing: border-box;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.slider::-webkit-slider-thumb,
+input[type="range"].slider::-webkit-slider-thumb {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin-top: -5px !important;
+    background: url('../img/slider/handler.png') no-repeat center center !important;
+    background-size: 100% 100% !important;
+    border: none !important;
+    border-radius: 50% !important;
+    opacity: 1 !important;
+    cursor: pointer !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.9) !important;
+}
+
+.slider::-webkit-slider-runnable-track,
+input[type="range"].slider::-webkit-slider-runnable-track {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    height: 6px !important;
+    max-height: 6px !important;
+    min-height: 6px !important;
+    border: none !important;
+    background: transparent !important;
+    border-radius: 3px !important;
+    cursor: pointer !important;
+}
+
+#CamTitle h2 {
+    color: #E1E1E1;
+    font-size: 20px;
+    font-family: 'RDRLino';
+    letter-spacing: 0.01em;
+    font-weight: 400;
+    margin-top: 2.5px;
+    margin-left: 20px;
+}
+
+#CamTitle img {
+    width: 22px;
+    height: 22px;
+}
+
+#left_arrow:hover,
+#right_arrow:hover {
+    cursor: pointer;
+}
+
+.characterDateField label {
+    padding-left: 10px;
+    color: rgba(255, 255, 255, 0.82);
+    font-family: 'Hapna';
+    font-size: 15px;
+}
+
+.customDropdown {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.ContextTitle h2 {
+    color: #E1E1E1;
+    font-size: 18px;
+    font-family: 'RDRLino';
+    letter-spacing: 0.01em;
+    font-weight: 400;
+    margin-top: 2.5px;
+    margin-left: 10px;
+}
+
+.circular-arrow.arrow {
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 7px 8px;
+    justify-content: center;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+}
+
+.circular-arrow.arrow:hover {
+    border-color: rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.06);
+}
+
+body.lang-rtl .inputTextarea,
+body.lang-rtl .inputText {
+    direction: rtl;
+    text-align: right;
+}
+
+#CamTitle {
+    display: flex;
+    flex-direction: row;
+    justify-content: left;
+    align-items: center;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.editor-language-button:hover {
+    border-color: rgba(var(--jc-accent-rgb), .6) !important;
+}
+
+.editor-language-button.hidden {
+    display: none;
+}
+
+.editor-language-button svg {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: var(--jc-muted);
+    stroke-width: 1.4;
+}
+
+.button:hover {
+    border: 2px solid #d8d2c8;
+    background-color: transparent !important;
+    background-image: var(--jc-surface-active) !important;
+    border-color: rgba(255, 255, 255, .15) !important;
+    color: #fff !important;
+    filter: brightness(1.05) !important;
+    cursor: pointer;
+}
+
+.button:active {
+    transform: translateY(1px);
+}
+
+
+
+
+
+
+
+.elemTitle {
+    font-family: 'RDRLino';
+    font-size: 18px;
+    color: #E8E8E8;
+    color: var(--jc-text);
+    font-family: var(--jc-serif);
+    text-shadow: 0 1px 2px #000;
+    font-weight: 700;
+}
+
+.inputText:hover,
+.inputTextThree:hover,
+.inputTextarea:hover,
+.inputTextGlob:hover,
+.customDropdownToggle:hover {
+    border-color: rgba(255, 255, 255, .16) !important;
+}
+
+.inputText::placeholder,
+.inputTextThree::placeholder,
+.inputTextarea::placeholder,
+.inputTextGlob::placeholder {
+    color: var(--jc-dim) !important;
+}
+
+.customDropdownList {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 220px;
+    overflow-y: auto;
+    z-index: 50;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .55);
+}
+
+.customDropdownList .customDropdownOption {
+    padding: 8px 12px;
+    font-size: 15px;
+    cursor: pointer;
+    color: #f2eee7;
+    font-family: var(--jc-serif);
+    font-weight: 700;
+}
+
+.slider::-webkit-slider-runnable-track {
+    -webkit-appearance: none !important;
+    height: 6px !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 4px !important;
+}
+
+.slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15) !important;
+    filter: brightness(1.2) !important;
+}
+
+.coloursDiv a img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+}
+
+.GlobalSettingsElem[data-cx-hidden="1"] {
+    display: none;
+}
+
+#CamTitle img,
+.ContextTitle img {
+    width: 20px !important;
+    height: 20px !important;
+    filter: none;
+    opacity: .7;
+}
+
+.inputText:focus,
+.inputTextThree:focus,
+.inputTextarea:focus,
+.inputTextGlob:focus {
+    outline: none !important;
+    cursor: text;
+    box-shadow: none !important;
+    border-color: var(--ob-frame-active) !important;
+}
+
+#CamTitle h2,
+.ContextTitle h2 {
+    margin-top: 0;
+    font-family: var(--jc-serif);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px #000;
+    color: var(--ob-accent);
+    text-shadow: none;
+    color: var(--ob-frame-active);
+}
+
+.customDropdownList .customDropdownOption:hover {
+    background: var(--ob-surface-2) !important;
+    color: var(--ob-text) !important;
+}
+
+.coloursDiv a,
+.coloursDiv img {
+    background-color: #0b0a09;
+}
+
+#CamTitle img,
+.ContextTitle img,
+.arrow img {
+    filter: brightness(.74) !important;
+    opacity: .95;
+}
+
+

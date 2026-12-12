@@ -1,0 +1,665 @@
+/* ==========================================================================
+   spawn.css
+   SPAWN BOOK - full-screen destination picker (#SpawnMenu, .sf-*).
+   Full-bleed city photo + ragged ink frame edge to edge; the content (side
+   column + hero text) lives in a centred stage (max 1920 design px) so ultra-
+   wide screens do not stretch the controls. Sizes are em from --ui-fs (set by
+   responsive.css / ui_scale.js). Neutral greys, ink-brush art from the tokens.
+   RTL: the grid, text and gradients mirror; the photo arrows keep their
+   physical left / right.
+   ========================================================================== */
+
+#SpawnMenu {
+    --s-ok: var(--ob-ok);
+    --s-warn: var(--ob-warn);
+    --s-bad: var(--ob-danger);
+    --s-veil: linear-gradient(rgba(8, 8, 8, .62), rgba(8, 8, 8, .62));
+    --s-veil-hot: linear-gradient(rgba(8, 8, 8, .46), rgba(8, 8, 8, .46));
+    --s-row: var(--s-veil), var(--ob-ink-tab) center / 100% 100% no-repeat, var(--ob-bg);
+    --s-row-hot: var(--s-veil-hot), var(--ob-ink-tab-active) center / 100% 100% no-repeat, var(--ob-bg);
+    --s-tile: var(--s-veil), var(--ob-ink-card) center / 100% 100% no-repeat, var(--ob-bg);
+    --s-panel: var(--ob-ink-panel) center / 100% 100% no-repeat, var(--ob-bg);
+    --s-serif: Georgia, 'Times New Roman', serif;
+    --s-label: Arial, sans-serif;
+    --s-ar: 'Segoe UI', Tahoma, 'Traditional Arabic', Arial, sans-serif;
+
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    overflow: hidden;
+    color: var(--ob-text);
+    font-family: var(--s-serif);
+    background: var(--ob-bg);
+    user-select: none;
+}
+
+#SpawnMenu.hidden {
+    display: none !important;
+}
+
+#SpawnMenu *,
+#SpawnMenu *::before,
+#SpawnMenu *::after {
+    box-sizing: border-box;
+}
+
+#SpawnMenu button {
+    appearance: none;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    border-radius: 0;
+}
+
+:is(body.lang-ar, body.jrs-rtl) #SpawnMenu {
+    direction: rtl;
+    font-family: var(--s-ar);
+}
+
+#SpawnMenu .sf-list,
+#SpawnMenu .sf-info {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#SpawnMenu .sf-list::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+}
+
+/* ---- background photo (crossfade), readability shade, ink frame --------- */
+#SpawnMenu .sf-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--ob-bg);
+}
+
+#SpawnMenu .sf-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(.25);
+}
+
+#SpawnMenu .sf-bg-new {
+    animation: sfFade .18s ease-out both;
+}
+
+@keyframes sfFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+#SpawnMenu .sf-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(to top, rgba(6, 6, 6, .92) 0%, rgba(6, 6, 6, .55) 32%, rgba(6, 6, 6, 0) 62%),
+        linear-gradient(to right, rgba(6, 6, 6, .85) 0%, rgba(6, 6, 6, .35) 30%, rgba(6, 6, 6, 0) 52%);
+}
+
+:is(body.lang-ar, body.jrs-rtl) #SpawnMenu .sf-shade {
+    background:
+        linear-gradient(to top, rgba(6, 6, 6, .92) 0%, rgba(6, 6, 6, .55) 32%, rgba(6, 6, 6, 0) 62%),
+        linear-gradient(to left, rgba(6, 6, 6, .85) 0%, rgba(6, 6, 6, .35) 30%, rgba(6, 6, 6, 0) 52%);
+}
+
+/* ragged ink edge around the whole screen: the panel art with its middle cut out */
+#SpawnMenu .sf-frame {
+    position: absolute;
+    inset: 0;
+    padding: 1.6vmin;
+    pointer-events: none;
+    background: var(--ob-ink-panel) center / 100% 100% no-repeat, var(--ob-bg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* ---- stage: centred, max 1920 design px -------------------------------- */
+#SpawnMenu .sf {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    margin: 0;
+    padding: 3.2vmin 3.2vmin 3.2vmin var(--ui-edge-left, max(14px, 1.4vw));
+    display: grid;
+    grid-template-columns: 26em minmax(0, 1fr);
+    gap: 1.4em;
+    font-size: var(--ui-fs);
+}
+
+/* ---- side column --------------------------------------------------------- */
+#SpawnMenu .sf-side {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .8em;
+    padding: 1em;
+    background: var(--s-panel);
+    box-shadow: 0 .8em 1.8em rgba(0, 0, 0, .55);
+}
+
+#SpawnMenu .sf-head {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: .5em;
+    padding-bottom: .7em;
+    border-bottom: 1px solid var(--ob-line);
+}
+
+#SpawnMenu .sb-lang {
+    align-self: flex-end;
+    display: flex;
+    gap: .3em;
+}
+
+#SpawnMenu .sb-lang-btn {
+    min-width: 4.4em;
+    min-height: 2.2em;
+    padding: .3em .8em;
+    cursor: pointer;
+    color: var(--ob-muted);
+    font: 700 max(12px, 0.8em)/1.2 var(--s-label);
+    background: var(--s-row);
+    border: 1px solid var(--ob-frame);
+}
+
+#SpawnMenu .sb-lang-btn:hover {
+    color: #fff;
+    border-color: var(--ob-frame-hover);
+}
+
+#SpawnMenu .sb-lang-btn.active {
+    color: #fff;
+    background: var(--s-row-hot);
+    border-color: var(--ob-frame-active);
+}
+
+#SpawnMenu .sf-title {
+    margin: 0;
+    color: #fff;
+    font: 800 1.9em/1.25 var(--s-serif);
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px #000;
+    unicode-bidi: plaintext;
+}
+
+#SpawnMenu .sf-sub {
+    margin: 0;
+    color: var(--ob-muted);
+    font: 600 .9em/1.4 var(--s-label);
+    unicode-bidi: plaintext;
+}
+
+:is(body.lang-ar, body.jrs-rtl) #SpawnMenu :is(.sf-title, .sf-sub) {
+    font-family: var(--s-ar);
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+#SpawnMenu .sf-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .4em;
+    padding: .15em;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+#SpawnMenu .sf-city {
+    flex: 1 1 0;
+    min-height: 3.4em;
+    max-height: 5.2em;
+    display: grid;
+    grid-template-columns: 4.2em minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .7em;
+    padding: .3em .7em .3em .3em;
+    text-align: start;
+    cursor: pointer;
+    background: var(--s-row);
+    border: 1px solid var(--ob-frame);
+}
+
+:is(body.lang-ar, body.jrs-rtl) #SpawnMenu .sf-city {
+    padding: .3em .3em .3em .7em;
+}
+
+#SpawnMenu .sf-city:hover {
+    background: var(--s-row-hot);
+    border-color: var(--ob-frame-hover);
+}
+
+#SpawnMenu .sf-city.active {
+    background: var(--s-row-hot);
+    border-color: var(--ob-frame-active);
+    outline: 1px solid rgba(216, 210, 200, .55);
+    outline-offset: 1px;
+}
+
+#SpawnMenu .sf-city-thumb {
+    align-self: stretch;
+    overflow: hidden;
+    background: var(--ob-bg);
+    border: 1px solid var(--ob-line-strong);
+}
+
+#SpawnMenu .sf-city-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+#SpawnMenu .sf-city-body {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .15em;
+}
+
+#SpawnMenu .sf-city-name,
+#SpawnMenu .sf-city-region {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    unicode-bidi: plaintext;
+    text-align: start;
+}
+
+#SpawnMenu .sf-city-name {
+    font: 800 1.05em/1.3 var(--s-serif);
+    color: #fff;
+}
+
+#SpawnMenu .sf-city-region {
+    font: 700 max(12px, 0.72em)/1.3 var(--s-label);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ob-muted);
+}
+
+:is(body.lang-ar, body.jrs-rtl) #SpawnMenu .sf-city-name {
+    font-family: var(--s-ar);
+}
+
+:is(body.lang-ar, body.jrs-rtl) #SpawnMenu .sf-city-region {
+    font-family: var(--s-ar);
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: max(12px, 0.85em);
+}
+
+/* risk pips */
+#SpawnMenu .sb-pips {
+    display: inline-flex;
+    gap: .18em;
+    align-items: center;
+    direction: ltr;
+}
+
+#SpawnMenu .sb-pips i {
+    width: .45em;
+    height: .95em;
+    display: block;
+    background: #1c1c1c;
+    border: 1px solid rgba(255, 255, 255, .2);
+}
+
+#SpawnMenu .sb-pips.level-1 i.on { background: var(--s-ok); border-color: var(--s-ok); }
+#SpawnMenu .sb-pips.level-2 i.on { background: var(--s-warn); border-color: var(--s-warn); }
+#SpawnMenu .sb-pips.level-3 i.on { background: var(--s-bad); border-color: var(--s-bad); }
+#SpawnMenu .sb-pips.level-0 { opacity: .4; }
+
+#SpawnMenu .sf-actions {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .5em;
+    padding-top: .7em;
+    border-top: 1px solid var(--ob-line);
+}
+
+#SpawnMenu .sf-btn {
+    min-height: max(44px, 3em);
+    padding: .5em 1em;
+    cursor: pointer;
+    color: var(--ob-text);
+    font: 800 .95em/1.25 var(--s-serif);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px #000;
+    background: var(--s-row);
+    border: 1px solid var(--ob-frame);
+}
+
+#SpawnMenu .sf-btn:hover {
+    background: var(--s-row-hot);
+    border-color: var(--ob-frame-hover);
+    color: #fff;
+}
+
+#SpawnMenu .sf-btn-primary {
+    min-height: max(52px, 3.6em);
+    font-size: 1.1em;
+    color: #fff;
+    background: var(--s-row-hot);
+    border-color: var(--ob-frame-active);
+    box-shadow: inset 0 0 0 1px #080808, inset 0 0 0 2px rgba(255, 255, 255, .1);
+}
+
+#SpawnMenu .sf-btn.creator-action-busy {
+    opacity: .55;
+    pointer-events: none;
+}
+
+:is(body.lang-ar, body.jrs-rtl) #SpawnMenu .sf-btn {
+    font-family: var(--s-ar);
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 1.05em;
+}
+
+/* ---- hero ---------------------------------------------------------------- */
+#SpawnMenu .sf-hero {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+#SpawnMenu .sf-arrow {
+    position: absolute;
+    top: 50%;
+    width: 3.6em;
+    height: 3.6em;
+    margin-top: -1.8em;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: var(--s-row);
+    border: 1px solid var(--ob-frame-hover);
+}
+
+#SpawnMenu .sf-arrow-left { left: .4em; }
+#SpawnMenu .sf-arrow-right { right: .4em; }
+
+#SpawnMenu .sf-arrow svg {
+    width: 1.5em;
+    height: 1.5em;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.4;
+    stroke-linecap: square;
+}
+
+#SpawnMenu .sf-arrow:hover {
+    background: var(--s-row-hot);
+    border-color: var(--ob-frame-active);
+}
+
+#SpawnMenu .sf-nophoto {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ob-dim);
+    font: 700 1em var(--s-label);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+#SpawnMenu .sf-info {
+    position: relative;
+    min-height: 0;
+    padding: 0 5.2em .6em;
+    display: flex;
+    flex-direction: column;
+    gap: .6em;
+    overflow: hidden;
+}
+
+#SpawnMenu .sf-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4em;
+}
+
+#SpawnMenu .sf-counter,
+#SpawnMenu .sf-chip,
+#SpawnMenu .sf-ribbon {
+    padding: .3em .7em;
+    font: 700 max(12px, 0.78em)/1.3 var(--s-label);
+    letter-spacing: .08em;
+    color: var(--ob-text);
+    background: rgba(11, 10, 9, .8);
+    border: 1px solid var(--ob-line-strong);
+}
+
+#SpawnMenu .sf-counter {
+    direction: ltr;
+}
+
+#SpawnMenu .sf-ribbon {
+    color: #f2eee7;
+    background: #4a4a4a;
+    border-color: #8a867e;
+    text-transform: uppercase;
+}
+
+:is(body.lang-ar, body.jrs-rtl) #SpawnMenu :is(.sf-chip, .sf-ribbon) {
+    font-family: var(--s-ar);
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: .9em;
+}
+
+#SpawnMenu .sf-city-title {
+    margin: 0;
+    color: #fff;
+    font: 800 clamp(2.4em, 3.4vw, 3.4em)/1.2 var(--s-serif);
+    letter-spacing: .02em;
+    text-shadow: 0 3px 10px #000;
+    unicode-bidi: plaintext;
+    text-align: start;
+}
+
+#SpawnMenu .sf-tagline {
+    margin: 0;
+    color: #e4e0d8;
+    font: italic 600 1.15em/1.4 var(--s-serif);
+    text-shadow: 0 2px 5px #000;
+    unicode-bidi: plaintext;
+    text-align: start;
+}
+
+:is(body.lang-ar, body.jrs-rtl) #SpawnMenu :is(.sf-city-title, .sf-tagline) {
+    font-family: var(--s-ar);
+    font-style: normal;
+    line-height: 1.6;
+}
+
+#SpawnMenu .sf-desc {
+    margin: 0;
+    max-width: 62em;
+    padding: .7em 1em;
+    color: #ddd8cd;
+    font: 600 max(14px, 1em)/1.6 var(--s-serif);
+    background: var(--s-tile);
+    border: 1px solid var(--ob-frame);
+    display: block;
+    max-height: calc(4 * 1.6em + 1.4em);
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ob-line-strong) transparent;
+    unicode-bidi: plaintext;
+    text-align: start;
+}
+
+:is(body.lang-ar, body.jrs-rtl) #SpawnMenu .sf-desc {
+    font-family: var(--s-ar);
+    line-height: 1.75;
+}
+
+#SpawnMenu .sf-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .5em;
+}
+
+#SpawnMenu .sf-fact {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .4em;
+    padding: .6em .8em;
+    background: var(--s-tile);
+    border: 1px solid var(--ob-frame);
+}
+
+#SpawnMenu .sf-fact-label {
+    font: 700 max(12px, 0.72em)/1.2 var(--s-label);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ob-muted);
+}
+
+:is(body.lang-ar, body.jrs-rtl) #SpawnMenu .sf-fact-label {
+    font-family: var(--s-ar);
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: max(12px, 0.88em);
+}
+
+#SpawnMenu .sf-fact-value {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    font: 700 1em/1.3 var(--s-serif);
+    color: #fff;
+}
+
+#SpawnMenu .sf-fact-value > span:last-child {
+    min-width: 0;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow-wrap: anywhere;
+    unicode-bidi: plaintext;
+}
+
+:is(body.lang-ar, body.jrs-rtl) #SpawnMenu .sf-fact-value {
+    font-family: var(--s-ar);
+}
+
+#SpawnMenu .sb-ico {
+    flex: 0 0 auto;
+    width: 1.2em;
+    height: 1.2em;
+    fill: none;
+    stroke: var(--ob-muted);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#SpawnMenu .sf-risk.level-1 > span:last-child { color: var(--s-ok); }
+#SpawnMenu .sf-risk.level-3 > span:last-child { color: var(--s-bad); }
+
+#SpawnMenu .sf-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35em;
+}
+
+#SpawnMenu .sf-btn:focus-visible,
+#SpawnMenu .sf-arrow:focus-visible,
+#SpawnMenu .sf-city:focus-visible,
+#SpawnMenu .sb-lang-btn:focus-visible {
+    outline: 2px solid var(--ob-frame-active);
+    outline-offset: 2px;
+}
+
+#SpawnMenu .sb-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .6em;
+    text-align: center;
+    font-size: var(--ui-fs);
+}
+
+#SpawnMenu .sb-empty h1 { margin: 0; font: 800 2em var(--s-serif); color: #fff; }
+#SpawnMenu .sb-empty p { margin: 0; color: var(--ob-muted); font: 600 1em var(--s-label); }
+
+/* ---- narrow / tall windows: column on top, hero below ------------------- */
+@media (max-width: 1000px), (max-aspect-ratio: 4/3) {
+    #SpawnMenu .sf {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+    #SpawnMenu .sf-side { max-height: none; }
+    #SpawnMenu .sf-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+    #SpawnMenu .sf-city { min-height: 3em; max-height: none; }
+    #SpawnMenu .sf-head { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    #SpawnMenu .sf-sub { display: none; }
+    #SpawnMenu .sf-info { padding-inline: 4.6em; }
+    #SpawnMenu .sf-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-height: 640px) {
+    #SpawnMenu .sf-desc { max-height: calc(2 * 1.6em + 1.4em); }
+    #SpawnMenu .sf-sub { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #SpawnMenu .sf-bg-new { animation: none; }
+}
+
+/* Quiet states (FIELD_STATES_SPEC): hover = #4a4a4a border + lighter art; 1px light outline only for selected / focus. */
+#SpawnMenu .sf-btn:focus-visible,
+#SpawnMenu .sf-arrow:focus-visible,
+#SpawnMenu .sf-city:focus-visible,
+#SpawnMenu .sb-lang-btn:focus-visible {
+    outline: 1px solid #c4c0b8;
+    outline-offset: 1px;
+}
+
+/* City column on the physical left, hero on the right, in LTR and RTL (text inside keeps its direction). */
+#SpawnMenu .sf {
+    direction: ltr;
+}
+
+:is(body.lang-ar, body.jrs-rtl) #SpawnMenu .sf-side,
+:is(body.lang-ar, body.jrs-rtl) #SpawnMenu .sf-hero {
+    direction: rtl;
+}
+
+:is(body.lang-ar, body.jrs-rtl) #SpawnMenu .sf-shade {
+    background:
+        linear-gradient(to top, rgba(6, 6, 6, .92) 0%, rgba(6, 6, 6, .55) 32%, rgba(6, 6, 6, 0) 62%),
+        linear-gradient(to right, rgba(6, 6, 6, .85) 0%, rgba(6, 6, 6, .35) 30%, rgba(6, 6, 6, 0) 52%);
+}

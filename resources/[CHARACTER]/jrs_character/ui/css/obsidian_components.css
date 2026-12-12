@@ -1,0 +1,511 @@
+/* ==========================================================================
+   obsidian_components.css - SHARED COMPONENT LOOK (identical in jrs_character, jrs_clothing, jrs_barber).
+   Every value comes from obsidian_tokens.css. A selector that does not exist in a resource matches nothing there.
+   Loaded after the screen stylesheets and before responsive.css.
+   ========================================================================== */
+
+/* panel shell */
+:root:not(#_):not(#_):not(#_) .panel,
+:root:not(#_):not(#_):not(#_) .ob-panel,
+:root:not(#_):not(#_):not(#_) .jsel-panel,
+:root:not(#_):not(#_):not(#_) .sb,
+:root:not(#_):not(#_):not(#_) #LanguageMenuContent,
+:root:not(#_):not(#_):not(#_) #EditorMenuContent,
+:root:not(#_):not(#_):not(#_) #PedSelectionMenuContent,
+:root:not(#_):not(#_):not(#_) #OutfitMenuContent,
+:root:not(#_):not(#_):not(#_) .CharactersMenuContent,
+:root:not(#_):not(#_):not(#_) #cxConfirm,
+:root:not(#_):not(#_):not(#_) .modal,
+:root:not(#_):not(#_):not(#_) .ob-box,
+:root:not(#_):not(#_):not(#_) .jsel-modal-box {
+    background-color: transparent;
+    background-image: var(--ob-art-panel);
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--ob-text);
+}
+:root:not(#_):not(#_):not(#_) .panel,
+:root:not(#_):not(#_):not(#_) .ob-panel,
+:root:not(#_):not(#_):not(#_) .jsel-panel,
+:root:not(#_):not(#_):not(#_) .sb,
+:root:not(#_):not(#_):not(#_) #LanguageMenuContent,
+:root:not(#_):not(#_):not(#_) #EditorMenuContent,
+:root:not(#_):not(#_):not(#_) #PedSelectionMenuContent,
+:root:not(#_):not(#_):not(#_) #OutfitMenuContent,
+:root:not(#_):not(#_):not(#_) #cxConfirm,
+:root:not(#_):not(#_):not(#_) .modal,
+:root:not(#_):not(#_):not(#_) .ob-box,
+:root:not(#_):not(#_):not(#_) .jsel-modal-box {
+    padding-block: var(--ob-pad-panel-y);
+    padding-inline: var(--ob-pad-panel-x);
+}
+:root:not(#_):not(#_):not(#_) .ob-inner { background: transparent; border: 0; }
+
+/* bars */
+:root:not(#_):not(#_):not(#_) .topbar,
+:root:not(#_):not(#_):not(#_) .summary,
+:root:not(#_):not(#_):not(#_) .ob-header,
+:root:not(#_):not(#_):not(#_) .ob-bar {
+    background: var(--ob-bg);
+    border: var(--ob-border);
+    border-radius: var(--ob-radius);
+    padding: var(--ob-sp-2) var(--ob-sp-4);
+}
+
+/* header: screen title / panel title / kicker (wrap, never ellipsis) */
+:root:not(#_):not(#_):not(#_) .brand-title,
+:root:not(#_):not(#_):not(#_) .ob-header h1,
+:root:not(#_):not(#_):not(#_) .jsel-title,
+:root:not(#_):not(#_):not(#_) h1.titleCharactersMenu,
+:root:not(#_):not(#_):not(#_) #cxConfirmTitle,
+:root:not(#_):not(#_):not(#_) #OutfitMenuTitle,
+:root:not(#_):not(#_):not(#_) #titleEditorMenu,
+:root:not(#_):not(#_):not(#_) #titlePedSelectionMenu,
+:root:not(#_):not(#_):not(#_) #LanguageMenuContent h1,
+:root:not(#_):not(#_):not(#_) .o-head h1,
+:root:not(#_):not(#_):not(#_) .sb-kicker {
+    font-family: var(--ob-font-title) !important;
+    font-size: var(--ob-fs-xl) !important;
+    font-weight: 700 !important;
+    letter-spacing: var(--ob-ls-btn) !important;
+    text-transform: uppercase !important;
+    line-height: 1.2 !important;
+    color: var(--ob-text) !important;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    height: auto;
+}
+:root:not(#_):not(#_):not(#_) .stage-head h2,
+:root:not(#_):not(#_):not(#_) .detail-head h2,
+:root:not(#_):not(#_):not(#_) .drawer-head h2,
+:root:not(#_):not(#_):not(#_) .modal h2,
+:root:not(#_):not(#_):not(#_) .ob-box h2,
+:root:not(#_):not(#_):not(#_) .jsel-modal-title,
+:root:not(#_):not(#_):not(#_) #EditorTitleGlobSet h2,
+:root:not(#_):not(#_):not(#_) .cx-section-head h2,
+:root:not(#_):not(#_):not(#_) .cx-confirm-head h2 {
+    font-family: var(--ob-font-title) !important;
+    font-size: var(--ob-fs-lg) !important;
+    font-weight: 700 !important;
+    letter-spacing: var(--ob-ls-title) !important;
+    text-transform: none !important;
+    line-height: 1.2 !important;
+    color: var(--ob-text) !important;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    height: auto;
+}
+:root:not(#_):not(#_):not(#_) .brand-sub,
+:root:not(#_):not(#_):not(#_) .ob-sub,
+:root:not(#_):not(#_):not(#_) .sb-sub,
+:root:not(#_):not(#_):not(#_) .ob-sect h3,
+:root:not(#_):not(#_):not(#_) .variants h3,
+:root:not(#_):not(#_):not(#_) .view-box h3,
+:root:not(#_):not(#_):not(#_) .cx-confirm-kicker,
+:root:not(#_):not(#_):not(#_) .cx-steps li,
+:root:not(#_):not(#_):not(#_) .cx-meta {
+    font-family: var(--ob-font-ui);
+    font-size: var(--ob-fs-xs);
+    font-weight: 700;
+    letter-spacing: var(--ob-ls-label);
+    text-transform: uppercase;
+    color: var(--ob-muted);
+}
+:root:not(#_):not(#_):not(#_) .cx-steps li,
+:root:not(#_):not(#_):not(#_) .cx-steps li:not(.active) > span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; overflow-wrap: break-word; word-break: normal; letter-spacing: .06em; }
+:root:not(#_):not(#_):not(#_) .cx-steps li.active { flex: 3 1 0; }
+:root:not(#_):not(#_):not(#_) .badge:empty,
+:root:not(#_):not(#_):not(#_) .ob-badge:empty,
+:root:not(#_):not(#_):not(#_) .cx-badge:empty { display: none; }
+:root:not(#_):not(#_):not(#_) .cx-steps li.active { color: var(--ob-text); }
+
+/* buttons */
+:root:not(#_):not(#_):not(#_) .btn,
+:root:not(#_):not(#_):not(#_) .ob-btn,
+:root:not(#_):not(#_):not(#_) .jsel-btn,
+:root:not(#_):not(#_):not(#_) .sb-btn,
+:root:not(#_):not(#_):not(#_) a.button,
+:root:not(#_):not(#_):not(#_) .cx-btn,
+:root:not(#_):not(#_):not(#_) .editor-language-button {
+    background-color: transparent;
+    background-image: var(--ob-art-tab) !important;
+    background-size: cover !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 0 !important;
+    border-radius: var(--ob-radius) !important;
+    min-height: var(--ob-h-md);
+    padding-block: var(--ob-sp-2);
+    padding-inline: var(--ob-sp-4);
+    font-family: var(--ob-font-ui) !important;
+    font-size: var(--ob-fs-sm) !important;
+    font-weight: 700 !important;
+    letter-spacing: var(--ob-ls-btn) !important;
+    text-transform: uppercase !important;
+    line-height: 1.2;
+    color: var(--ob-text) !important;
+    text-align: center;
+    box-shadow: none;
+    transition: filter var(--ob-dur) var(--ob-ease), transform var(--ob-dur) var(--ob-ease), color var(--ob-dur);
+}
+:root:not(#_):not(#_):not(#_) .cx-btn,
+:root:not(#_):not(#_):not(#_) .btn.small,
+:root:not(#_):not(#_):not(#_) .editor-language-button { min-height: var(--ob-h-sm) !important; padding-block: var(--ob-sp-1) !important; padding-inline: var(--ob-sp-3) !important; }
+:root:not(#_):not(#_):not(#_) a.button { display: flex; align-items: center; justify-content: center; }
+:root:not(#_):not(#_):not(#_) .btn:hover:not(:disabled),
+:root:not(#_):not(#_):not(#_) .ob-btn:hover:not(:disabled),
+:root:not(#_):not(#_):not(#_) .jsel-btn:hover:not(:disabled),
+:root:not(#_):not(#_):not(#_) .sb-btn:hover:not(:disabled),
+:root:not(#_):not(#_):not(#_) a.button:hover,
+:root:not(#_):not(#_):not(#_) .cx-btn:hover:not(:disabled),
+:root:not(#_):not(#_):not(#_) .editor-language-button:hover { background-image: var(--ob-art-tab-on); }
+:root:not(#_):not(#_):not(#_) .btn:active:not(:disabled),
+:root:not(#_):not(#_):not(#_) .ob-btn:active:not(:disabled),
+:root:not(#_):not(#_):not(#_) .jsel-btn:active:not(:disabled),
+:root:not(#_):not(#_):not(#_) .sb-btn:active:not(:disabled),
+:root:not(#_):not(#_):not(#_) a.button:active,
+:root:not(#_):not(#_):not(#_) .cx-btn:active:not(:disabled) { transform: translateY(1px); }
+:root:not(#_):not(#_):not(#_) .btn.primary,
+:root:not(#_):not(#_):not(#_) .ob-btn.primary,
+:root:not(#_):not(#_):not(#_) a.button.primary,
+:root:not(#_):not(#_):not(#_) .jsel-play,
+:root:not(#_):not(#_):not(#_) .sb-btn-primary,
+:root:not(#_):not(#_):not(#_) #NextChar,
+:root:not(#_):not(#_):not(#_) #ContinueCreator,
+:root:not(#_):not(#_):not(#_) #SaveSecondChance,
+:root:not(#_):not(#_):not(#_) .cx-btn.primary,
+:root:not(#_):not(#_):not(#_) #spawnCharacter {
+    background-image: var(--ob-art-tab-on) !important;
+    color: var(--ob-text) !important;
+    box-shadow: inset 0 0 0 1px var(--ob-accent) !important;
+    filter: none;
+}
+:root:not(#_):not(#_):not(#_) .btn.primary:hover:not(:disabled),
+:root:not(#_):not(#_):not(#_) .ob-btn.primary:hover:not(:disabled),
+:root:not(#_):not(#_):not(#_) a.button.primary:hover,
+:root:not(#_):not(#_):not(#_) .jsel-play:hover:not(:disabled),
+:root:not(#_):not(#_):not(#_) .sb-btn-primary:hover:not(:disabled),
+:root:not(#_):not(#_):not(#_) #NextChar:hover,
+:root:not(#_):not(#_):not(#_) #ContinueCreator:hover,
+:root:not(#_):not(#_):not(#_) #SaveSecondChance:hover,
+:root:not(#_):not(#_):not(#_) .cx-btn.primary:hover:not(:disabled),
+:root:not(#_):not(#_):not(#_) #spawnCharacter:hover {
+    background-image: var(--ob-art-tab-on) !important;
+    color: #fff !important;
+    filter: brightness(1.12);
+}
+:root:not(#_):not(#_):not(#_) .btn.primary:focus-visible,
+:root:not(#_):not(#_):not(#_) .ob-btn.primary:focus-visible,
+:root:not(#_):not(#_):not(#_) .jsel-play:focus-visible,
+:root:not(#_):not(#_):not(#_) .sb-btn-primary:focus-visible,
+:root:not(#_):not(#_):not(#_) .cx-btn.primary:focus-visible { background-image: var(--ob-art-tab-on); color: #fff; }
+:root:not(#_):not(#_):not(#_) .ob-tile.on,
+:root:not(#_):not(#_):not(#_) .slot.is-on { background-image: var(--ob-art-tab-on); color: var(--ob-accent); box-shadow: inset 0 0 0 1px var(--ob-accent); }
+:root:not(#_):not(#_):not(#_) .btn.danger,
+:root:not(#_):not(#_):not(#_) .ob-btn.danger,
+:root:not(#_):not(#_):not(#_) .jsel-danger,
+:root:not(#_):not(#_):not(#_) .cx-btn.danger { color: var(--ob-text) !important; }
+:root:not(#_):not(#_):not(#_) .btn:disabled,
+:root:not(#_):not(#_):not(#_) .ob-btn:disabled,
+:root:not(#_):not(#_):not(#_) .jsel-btn:disabled,
+:root:not(#_):not(#_):not(#_) .sb-btn:disabled,
+:root:not(#_):not(#_):not(#_) .cx-btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+
+/* tabs / rail buttons */
+:root:not(#_):not(#_):not(#_) .tab,
+:root:not(#_):not(#_):not(#_) .ob-tab,
+:root:not(#_):not(#_):not(#_) .cx-rail-btn,
+:root:not(#_):not(#_):not(#_) .sb-lang-btn,
+:root:not(#_):not(#_):not(#_) .categoryElem {
+    background-color: transparent;
+    background-image: var(--ob-art-tab) !important;
+    background-size: cover !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 0 !important;
+    border-radius: var(--ob-radius) !important;
+    min-height: var(--ob-h-sm);
+    font-family: var(--ob-font-ui) !important;
+    font-size: var(--ob-fs-xs) !important;
+    font-weight: 700 !important;
+    letter-spacing: var(--ob-ls-label) !important;
+    text-transform: uppercase !important;
+    color: var(--ob-muted) !important;
+    box-shadow: none;
+    transition: filter var(--ob-dur) var(--ob-ease), color var(--ob-dur);
+}
+:root:not(#_):not(#_):not(#_) .tab:hover:not(:disabled),
+:root:not(#_):not(#_):not(#_) .ob-tab:hover,
+:root:not(#_):not(#_):not(#_) .cx-rail-btn:hover,
+:root:not(#_):not(#_):not(#_) .sb-lang-btn:hover,
+:root:not(#_):not(#_):not(#_) .categoryElem:hover { background-image: var(--ob-art-tab-on); color: var(--ob-text); }
+:root:not(#_):not(#_):not(#_) .tab.is-on,
+:root:not(#_):not(#_):not(#_) .ob-tab.on,
+:root:not(#_):not(#_):not(#_) .cx-rail-btn.active,
+:root:not(#_):not(#_):not(#_) .cx-rail-btn.on,
+:root:not(#_):not(#_):not(#_) .sb-lang-btn.active,
+:root:not(#_):not(#_):not(#_) .categoryElem.selected {
+    background-image: var(--ob-art-tab-on);
+    color: var(--ob-accent) !important;
+    box-shadow: inset 0 0 0 1px var(--ob-accent);
+}
+
+/* rows / cards */
+:root:not(#_):not(#_):not(#_) .card,
+:root:not(#_):not(#_):not(#_) .ob-look,
+:root:not(#_):not(#_):not(#_) .sb-city,
+:root:not(#_):not(#_):not(#_) .languageOption,
+:root:not(#_):not(#_):not(#_) .styleElem,
+:root:not(#_):not(#_):not(#_) .GlobalSettingsElem,
+:root:not(#_):not(#_):not(#_) .cx-tool-card,
+:root:not(#_):not(#_):not(#_) .sb-fact,
+:root:not(#_):not(#_):not(#_) .sliderContainer,
+:root:not(#_):not(#_):not(#_) .oslot {
+    background-color: transparent;
+    background-image: var(--ob-art-card);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 0;
+    border-radius: var(--ob-radius);
+    color: var(--ob-text);
+    box-shadow: none;
+    transition: filter var(--ob-dur) var(--ob-ease);
+}
+:root:not(#_):not(#_):not(#_) .card:hover,
+:root:not(#_):not(#_):not(#_) .ob-look:hover,
+:root:not(#_):not(#_):not(#_) .sb-city:hover,
+:root:not(#_):not(#_):not(#_) .languageOption:hover { filter: brightness(1.18); }
+:root:not(#_):not(#_):not(#_) .card.is-on,
+:root:not(#_):not(#_):not(#_) .ob-look.on,
+:root:not(#_):not(#_):not(#_) .sb-city.active,
+:root:not(#_):not(#_):not(#_) .languageOption.selected {
+    background-image: var(--ob-art-card-on);
+    box-shadow: inset 0 0 0 1px var(--ob-accent);
+}
+
+/* arrow / icon buttons: square, dark */
+:root:not(#_):not(#_):not(#_) .c-step button,
+:root:not(#_):not(#_):not(#_) .icon-btn,
+:root:not(#_):not(#_):not(#_) .ob-iconbtn,
+:root:not(#_):not(#_):not(#_) .sb-arrow,
+:root:not(#_):not(#_):not(#_) .cx-mini {
+    background: var(--ob-bg);
+    border: var(--ob-border);
+    border-radius: var(--ob-radius);
+    min-width: var(--ob-h-sm);
+    min-height: var(--ob-h-sm);
+    color: var(--ob-muted);
+    box-shadow: none;
+    font-family: var(--ob-font-ui);
+    transition: color var(--ob-dur), background-color var(--ob-dur), border-color var(--ob-dur);
+}
+:root:not(#_):not(#_):not(#_) .c-step button:hover:not(:disabled),
+:root:not(#_):not(#_):not(#_) .icon-btn:hover:not(:disabled),
+:root:not(#_):not(#_):not(#_) .ob-iconbtn:hover,
+:root:not(#_):not(#_):not(#_) .sb-arrow:hover:not(:disabled),
+:root:not(#_):not(#_):not(#_) .cx-mini:hover:not(:disabled) {
+    background: #4a4a4a;
+    border-color: var(--ob-accent);
+    color: var(--ob-text);
+}
+
+/* inputs */
+:root:not(#_):not(#_):not(#_) input[type="text"],
+:root:not(#_):not(#_):not(#_) input[type="search"],
+:root:not(#_):not(#_):not(#_) input[type="number"],
+:root:not(#_):not(#_):not(#_) textarea,
+:root:not(#_):not(#_):not(#_) select,
+:root:not(#_):not(#_):not(#_) .inputText,
+:root:not(#_):not(#_):not(#_) .inputTextThree,
+:root:not(#_):not(#_):not(#_) .inputTextGlob,
+:root:not(#_):not(#_):not(#_) .inputTextarea,
+:root:not(#_):not(#_):not(#_) .customDropdownToggle,
+:root:not(#_):not(#_):not(#_) .jsel-modal-input {
+    background-color: var(--ob-bg);
+    background-image: none !important;
+    border: var(--ob-border) !important;
+    border-radius: var(--ob-radius) !important;
+    min-height: var(--ob-h-md) !important;
+    padding-block: var(--ob-sp-2);
+    padding-inline: var(--ob-sp-3);
+    font-family: var(--ob-font-ui) !important;
+    font-size: var(--ob-fs-md) !important;
+    font-weight: 400 !important;
+    font-style: normal;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    color: var(--ob-text) !important;
+    box-shadow: none;
+    transition: border-color var(--ob-dur);
+}
+:root:not(#_):not(#_):not(#_) input[type="text"]:hover,
+:root:not(#_):not(#_):not(#_) input[type="search"]:hover,
+:root:not(#_):not(#_):not(#_) textarea:hover,
+:root:not(#_):not(#_):not(#_) .inputText:hover,
+:root:not(#_):not(#_):not(#_) .inputTextThree:hover,
+:root:not(#_):not(#_):not(#_) .inputTextGlob:hover,
+:root:not(#_):not(#_):not(#_) .inputTextarea:hover,
+:root:not(#_):not(#_):not(#_) .customDropdownToggle:hover { border: var(--ob-border); }
+:root:not(#_):not(#_):not(#_) input[type="text"]:focus,
+:root:not(#_):not(#_):not(#_) input[type="search"]:focus,
+:root:not(#_):not(#_):not(#_) input[type="number"]:focus,
+:root:not(#_):not(#_):not(#_) textarea:focus,
+:root:not(#_):not(#_):not(#_) select:focus,
+:root:not(#_):not(#_):not(#_) .inputText:focus,
+:root:not(#_):not(#_):not(#_) .inputTextThree:focus,
+:root:not(#_):not(#_):not(#_) .inputTextGlob:focus,
+:root:not(#_):not(#_):not(#_) .inputTextarea:focus,
+:root:not(#_):not(#_):not(#_) .customDropdownToggle:focus,
+:root:not(#_):not(#_):not(#_) .jsel-modal-input:focus { border: var(--ob-border-on); outline: none; }
+
+:root:not(#_):not(#_):not(#_) .topbar .search input,
+:root:not(#_):not(#_):not(#_) .o-tools .search input { padding-inline-start: calc(40 * var(--ui-u, 1px)); }
+
+/* badge, chip */
+:root:not(#_):not(#_):not(#_) .badge,
+:root:not(#_):not(#_):not(#_) .ob-badge,
+:root:not(#_):not(#_):not(#_) .cx-badge {
+    display: inline-grid; place-items: center;
+    min-width: calc(20px * var(--ui-u, 1)); min-height: calc(20px * var(--ui-u, 1));
+    padding-block: 0; padding-inline: var(--ob-sp-2);
+    background: #4a4a4a; color: var(--ob-text);
+    border: 0; border-radius: var(--ob-radius);
+    font-family: var(--ob-font-ui); font-size: var(--ob-fs-xs); font-weight: 700; letter-spacing: normal;
+}
+:root:not(#_):not(#_):not(#_) .chip,
+:root:not(#_):not(#_):not(#_) .ob-chip,
+:root:not(#_):not(#_):not(#_) .sb-chip,
+:root:not(#_):not(#_):not(#_) .tag {
+    display: inline-flex; align-items: center; gap: var(--ob-sp-1);
+    padding-block: var(--ob-sp-1); padding-inline: var(--ob-sp-2);
+    background: var(--ob-surface); border: var(--ob-border); border-radius: var(--ob-radius);
+    font-family: var(--ob-font-ui); font-size: var(--ob-fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--ob-muted); white-space: nowrap;
+}
+:root:not(#_):not(#_):not(#_) .chip.on,
+:root:not(#_):not(#_):not(#_) .tag.hot,
+:root:not(#_):not(#_):not(#_) .sb-chip-tag { color: var(--ob-accent); border-color: var(--ob-accent); }
+:root:not(#_):not(#_):not(#_) .chip.ok { color: var(--ob-ok); }
+:root:not(#_):not(#_):not(#_) .chip.danger { color: var(--ob-text); }
+
+/* key hint strip */
+:root:not(#_):not(#_):not(#_) kbd,
+:root:not(#_):not(#_):not(#_) .kbd,
+:root:not(#_):not(#_):not(#_) .cx-cap,
+:root:not(#_):not(#_):not(#_) .cx-kbd {
+    display: inline-block; min-width: calc(24px * var(--ui-u, 1)); text-align: center;
+    padding-block: 2px; padding-inline: var(--ob-sp-2);
+    background: var(--ob-bg); border: var(--ob-border); border-bottom-width: 2px; border-radius: var(--ob-radius);
+    font-family: var(--ob-font-ui); font-size: var(--ob-fs-xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--ob-text);
+}
+:root:not(#_):not(#_):not(#_) .jsel-keys,
+:root:not(#_):not(#_):not(#_) .jsel-key-label,
+:root:not(#_):not(#_):not(#_) .cx-prompt,
+:root:not(#_):not(#_):not(#_) .sb-keys,
+:root:not(#_):not(#_):not(#_) .sb-key {
+    font-family: var(--ob-font-ui); font-size: var(--ob-fs-xs); font-weight: 700; letter-spacing: var(--ob-ls-label); text-transform: uppercase; color: var(--ob-muted);
+}
+
+/* slider / track */
+:root:not(#_):not(#_):not(#_) input[type="range"] { background-color: var(--ob-grey-1); border: 1px solid var(--ob-line); border-radius: var(--ob-radius); }
+:root:not(#_):not(#_):not(#_) input[type="range"]::-webkit-slider-thumb { background: var(--ob-accent); border: 0; border-radius: var(--ob-radius); }
+
+/* swatches */
+:root:not(#_):not(#_):not(#_) .ob-sw,
+:root:not(#_):not(#_):not(#_) .ob-eye,
+:root:not(#_):not(#_):not(#_) .ob-chipnum,
+:root:not(#_):not(#_):not(#_) .slot { border-radius: var(--ob-radius); }
+:root:not(#_):not(#_):not(#_) .ob-sw,
+:root:not(#_):not(#_):not(#_) .ob-eye,
+:root:not(#_):not(#_):not(#_) .ob-chipnum { border: var(--ob-border); }
+:root:not(#_):not(#_):not(#_) .ob-sw.on,
+:root:not(#_):not(#_):not(#_) .ob-eye.on { outline: var(--ob-focus); outline-offset: 2px; }
+:root:not(#_):not(#_):not(#_) .ob-chipnum.on { border-color: var(--ob-accent); color: var(--ob-accent); }
+
+/* modal dim, toast */
+:root:not(#_):not(#_):not(#_) .modal-back,
+:root:not(#_):not(#_):not(#_) .ob-modal,
+:root:not(#_):not(#_):not(#_) .jsel-modal,
+:root:not(#_):not(#_):not(#_) #DeletionConfirmation { background: var(--ob-dim-modal); }
+:root:not(#_):not(#_):not(#_) .toast,
+:root:not(#_):not(#_):not(#_) .ob-toast,
+:root:not(#_):not(#_):not(#_) .cx-toast {
+    background: var(--ob-surface-2); border: var(--ob-border); border-inline-start: 3px solid var(--ob-accent); border-radius: var(--ob-radius);
+    padding-block: var(--ob-sp-2); padding-inline: var(--ob-sp-4); color: var(--ob-text); font-family: var(--ob-font-ui); font-size: var(--ob-fs-sm); box-shadow: none;
+}
+:root:not(#_):not(#_):not(#_) .toast.err,
+:root:not(#_):not(#_):not(#_) .ob-toast.err,
+:root:not(#_):not(#_):not(#_) .cx-toast.err,
+:root:not(#_):not(#_):not(#_) .cx-toast.bad { border-inline-start-color: var(--ob-danger); color: var(--ob-text); }
+:root:not(#_):not(#_):not(#_) .toast.ok,
+:root:not(#_):not(#_):not(#_) .ob-toast.ok,
+:root:not(#_):not(#_):not(#_) .cx-toast.ok { border-inline-start-color: var(--ob-ok); color: var(--ob-text); }
+
+/* scrollbar + focus ring */
+:root:not(#_):not(#_):not(#_) * { scrollbar-width: thin; scrollbar-color: var(--ob-grey-2) transparent; }
+:root:not(#_):not(#_):not(#_) ::-webkit-scrollbar { width: var(--ob-sb-w) !important; height: var(--ob-sb-w) !important; display: block !important; }
+:root:not(#_):not(#_):not(#_) ::-webkit-scrollbar-track { background: transparent !important; display: block !important; }
+:root:not(#_):not(#_):not(#_) ::-webkit-scrollbar-thumb { background: var(--ob-grey-2) !important; border-radius: var(--ob-radius) !important; display: block !important; }
+:root:not(#_):not(#_):not(#_) :focus-visible { outline: var(--ob-focus); outline-offset: 2px; }
+
+/* Arabic: no tracking, no forced caps */
+body.jrs-rtl .btn,
+body.jrs-rtl .ob-btn,
+body.jrs-rtl .jsel-btn,
+body.jrs-rtl .sb-btn,
+body.jrs-rtl a.button,
+body.jrs-rtl .cx-btn,
+body.jrs-rtl .tab,
+body.jrs-rtl .ob-tab,
+body.lang-ar a.button,
+body.lang-ar .cx-btn,
+body.lang-ar .jsel-btn,
+body.lang-ar .sb-btn,
+body.lang-ar .cx-rail-btn { letter-spacing: 0; text-transform: none; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 1ms !important; transition-duration: 1ms !important; } }/* ONE SHAPE FOR EVERY CONTROL (owner rule): warnings / delete / validation use the SAME button, input and toast shapes as everything else.
+   Danger is never a different style: neutral light text, neutral 1px outline, no dot, no red anywhere. */
+:root:not(#_):not(#_):not(#_) :is(.btn.danger, .ob-btn.danger, .cx-btn.danger, .jsel-danger, a.button.button-danger, #JrsSel .jsel-danger-solid) {
+    color: var(--ob-text) !important; border-color: var(--ob-line-strong) !important; background-color: transparent;
+}
+:root:not(#_):not(#_):not(#_) :is(.creator-input-invalid, #JrsSel .jsel-modal-input.is-bad) {
+    border-color: var(--ob-accent) !important; border-bottom-color: var(--ob-accent) !important;
+}
+:root:not(#_):not(#_):not(#_) :is(.cx-hint.bad, .cx-hint.warn) { color: var(--ob-text); }
+:root:not(#_):not(#_):not(#_) :is(.cx-toast.bad, .cx-toast.err, .toast.err, .ob-toast.err) { border-top-color: var(--ob-line-strong); border-inline-start-color: var(--ob-accent); }
+:root:not(#_):not(#_):not(#_) #JrsSel .jsel-modal-box { border-top: 1px solid var(--ob-line-strong); }
+/* hover outline of inputs and swatches: the shared 1px light outline, never red */
+:root:not(#_):not(#_):not(#_) :is(.inputText, .inputTextThree, .inputTextarea, .inputTextGlob):hover,
+:root:not(#_):not(#_):not(#_) .coloursDiv a img:hover { border: 1px solid var(--ob-accent); }
+
+/* FIELD STATES (spec: _dev/FIELD_STATES_SPEC.md): quiet hover, 1px light border only on focus, no glow, 0 radius */
+:root:not(#_):not(#_):not(#_) :is(.inputText, .inputTextThree, .inputTextarea, .inputTextGlob, .customDropdownToggle, #searchPed, .cx-code, input[type="text"], input[type="search"], input[type="number"], input[type="date"], textarea, select) {
+    background-color: #0b0a09; border: 1px solid #292929; border-radius: 0; box-shadow: none; outline: none;
+    padding-inline: .9em; min-height: 2.6em; line-height: 1.6; color: var(--ob-text); caret-color: #f2eee7;
+    text-align: start; unicode-bidi: plaintext; transition: border-color 120ms, background-color 120ms;
+}
+:root:not(#_):not(#_):not(#_) :is(.inputText, .inputTextThree, .inputTextarea, .inputTextGlob, .customDropdownToggle, #searchPed, .cx-code, input[type="text"], input[type="search"], input[type="number"], input[type="date"], textarea, select):hover:not(:disabled):not(:focus) {
+    border: 1px solid #4a4a4a; background-color: #121110; cursor: text;
+}
+:root:not(#_):not(#_):not(#_) :is(.inputText, .inputTextThree, .inputTextarea, .inputTextGlob, .customDropdownToggle, #searchPed, .cx-code, input[type="text"], input[type="search"], input[type="number"], input[type="date"], textarea, select):focus {
+    border: 1px solid #c4c0b8; background-color: #0b0a09; outline: none; box-shadow: none;
+}
+:root:not(#_):not(#_):not(#_) :is(.inputText, .inputTextThree, .inputTextarea, .inputTextGlob, .customDropdownToggle, #searchPed, .cx-code, input[type="text"], input[type="search"], input[type="number"], input[type="date"], textarea, select):focus-visible {
+    outline: 2px solid rgba(196,192,184,.35) !important; outline-offset: 2px !important;
+}
+:root:not(#_):not(#_):not(#_) :is(input, textarea, select):disabled { opacity: .5; border-color: #292929; cursor: not-allowed; }
+:root:not(#_):not(#_):not(#_) :is(input, textarea)::selection { background: rgba(196,192,184,.35); color: #fff; }
+:root:not(#_):not(#_):not(#_) input:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px #0b0a09 inset; -webkit-text-fill-color: #f2eee7; caret-color: #f2eee7; }
+:root:not(#_):not(#_):not(#_) :is(.creator-input-invalid, .cx-bad) { border-color: #292929 !important; }
+/* quiet hover for tabs / rows / swatches: lighter art only, never a bright outline */
+:root:not(#_):not(#_):not(#_) :is(.cx-rail-btn, #Categories a, .cx-region-head, .styleElem, .cx-mini):hover:not([aria-selected="true"]):not(.selected) { box-shadow: none; border-color: #4a4a4a; }
+:root:not(#_):not(#_):not(#_) .coloursDiv a img:hover:not(.selected) { border: 1px solid #4a4a4a; }

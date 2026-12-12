@@ -1,0 +1,92 @@
+/* Image artwork owns the panel, cards and controls; no rectangular frames. */
+:root {
+    --panel-art: url('theme/fx-panel-plain.png');
+    --card-art: url('theme/card.png');
+    --card-active-art: url('theme/card-active.png');
+    --button-art: url('theme/tab.png');
+    --button-active-art: url('theme/tab-active.png');
+}
+
+#store {
+    background: transparent var(--panel-art) center / 100% 100% no-repeat;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+}
+
+header,
+footer {
+    border: 0;
+}
+
+.product {
+    background: transparent var(--card-art) center / 100% 100% no-repeat;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+}
+
+.product:hover,
+.product:focus-within {
+    background-image: var(--card-active-art);
+}
+
+nav button,
+.buy {
+    background: transparent var(--button-art) center / 100% 100% no-repeat;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+nav button.active,
+nav button:hover,
+nav button:focus-visible,
+.buy:hover,
+.buy:focus-visible {
+    background: transparent var(--button-active-art) center / 100% 100% no-repeat;
+}
+
+button:focus-visible {
+    outline: 0;
+    filter: brightness(1.2);
+}
+
+#search,
+.controls input {
+    appearance: none;
+    background: transparent var(--button-art) center / 100% 100% no-repeat;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+#search:focus,
+.controls input:focus {
+    background-image: var(--button-active-art);
+    outline: 0;
+}
+
+.hint {
+    border: 0;
+    background: none;
+}
+
+#products {
+    scrollbar-color: #7778 transparent;
+}
+
+#products::-webkit-scrollbar {
+    width: 5px;
+}
+
+#products::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#products::-webkit-scrollbar-thumb {
+    background: #7778;
+    border: 0;
+}

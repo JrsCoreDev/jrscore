@@ -1,0 +1,163 @@
+/* ==========================================================================
+   base.css
+   BASE - @font-face, page/root defaults, scrollbar suppression, .hidden, element resets, keyframes shared by several screens.
+   ========================================================================== */
+
+
+@font-face {
+    font-family: 'Hapna';
+    src: url('../Hapna-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'RDRLino';
+    src: url('../RDRLino-Regular.ttf') format('truetype');
+}
+
+@keyframes sbIn { from { opacity: 0; transform: translateY(.6em); } to { opacity: 1; transform: none; } }
+
+@keyframes cxIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+
+@keyframes cxInRtl { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+
+@keyframes jselIn { from { opacity: 0; transform: translateX(-.8em); } to { opacity: 1; transform: none; } }
+
+@keyframes jselInRtl { from { opacity: 0; transform: translateX(.8em); } to { opacity: 1; transform: none; } }
+
+@keyframes jselPulse { from { opacity: .35; } to { opacity: 1; } }
+
+@keyframes jselFade { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes jrsCharacterLoadingIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.hidden {
+    display: none !important;
+}
+
+.unselectable {
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+}
+
+::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+    display: none !important;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-thumb {
+    display: none !important;
+    background: transparent !important;
+}
+
+body.lang-ar {
+    --ar-font: 'Segoe UI', Tahoma, 'Traditional Arabic', 'Arial', sans-serif;
+}
+
+body.lang-ar h1,
+body.lang-ar h2,
+body.lang-ar label {
+    font-family: var(--ar-font);
+    letter-spacing: 0;
+}
+
+body.lang-ar h1 {
+    font-size: 26px;
+}
+
+*::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+    display: none !important;
+}
+
+*::-webkit-scrollbar-track {
+    display: none !important;
+    background: transparent !important;
+}
+
+*::-webkit-scrollbar-thumb {
+    display: none !important;
+    background: transparent !important;
+}
+
+:is(body.lang-ar, body.jrs-rtl) h1,
+:is(body.lang-ar, body.jrs-rtl) h2 {
+    font-family: var(--ar-font, 'Segoe UI', Tahoma, sans-serif);
+    letter-spacing: 0;
+    text-transform: none !important;
+}
+
+html {
+    /* No color-scheme here: a dark root scheme makes the page canvas opaque
+       (#121212) in CEF and hides the game view behind the NUI. */
+    background: transparent;
+}
+
+body {
+    left: auto;
+    top: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    color: var(--jc-text);
+    font-family: var(--jc-serif);
+    background-color: transparent;
+}
+
+::selection {
+    background: rgba(196, 192, 184, .28);
+    color: #fff;
+}
+
+input,
+textarea,
+select,
+button {
+    color-scheme: dark;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #0b0a09 inset !important;
+    -webkit-text-fill-color: #f2eee7 !important;
+    caret-color: #f2eee7;
+    transition: background-color 99999s ease 0s;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #6f6a62;
+    opacity: 1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scrollbar-width: none;
+    -ms-overflow-style: none !important;
+    scrollbar-color: #292929 #0b0a09;
+}
+
+img {
+    background-color: transparent;
+    color: transparent;
+    font-size: 0;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}

@@ -1,0 +1,437 @@
+/* ==========================================================================
+   jrs_barber - RESPONSIVE SYSTEM (linked LAST in index.html)
+   --------------------------------------------------------------------------
+   barber.css describes how the editor LOOKS (its sizes are in em, 1em = the
+   15 px design root = 1080p); this file decides how big that em is and where
+   the screen sits, so it wins over it.
+
+   1. ONE UNIT. ui_scale.js measures the viewport and writes on <html>
+        --ui-scale / --ui-u   min(vh/1080, vw/1280) * userScale, clamped 0.75..2
+        --ui-fs               15px * scale, never below 12px (the <body> font size)
+        --ui-stage-w/-inset   the chrome lives on a centred stage that is at most
+                              2:1, so 21:9 and 32:9 screens do not stretch it
+      The :root fallbacks below are the same maths in pure CSS.
+   2. HIT TARGETS are at least --ui-hit (34 px) in both axes; TEXT is never
+      below --ui-fs-min (12 px): every text size in barber.css is floored there.
+   3. ART. Brush strokes keep their aspect: panels (.63:1) keep 100% 100% (their
+      aspect stays within ~1.5x of the art at every supported viewport); long
+      controls (tabs, buttons, tiles, look rows) use `cover`.
+   4. BACKDROP. There is none: the live game view must stay fully visible, so
+      nothing paints behind the panels. The only dim is the dialog dim (.4),
+      only while a dialog is open; the panel shadow is a short halo.
+   ========================================================================== */
+
+:root {
+    --ui-u: clamp(0.75px, min(calc(100vh / 1080), calc(100vw / 1280)), 2px);
+    --ui-fs: clamp(12px, min(calc(100vh / 72), calc(100vw / 85.333)), 30px);
+    --ui-stage-w: min(100vw, 200vh);
+    --ui-stage-inset: 0px;
+    --ui-edge-left: max(14px, 1.4vw);
+    --ui-hit: 34px;
+    --ui-fs-min: 12px;
+}
+
+html, body { min-width: 0; min-height: 0; background: transparent !important; }
+
+/* No backdrop: html/body and every shell container are fully transparent so the live game view is never dimmed. */
+
+/* ---- shell ---------------------------------------------------------------- */
+/* ONE compact group (category rail + editor panel) on the inline-start edge, capped at
+   27vw so the centre ~40% x 75% of the screen (where the live ped stands) is never covered.
+   Slim top bar + slim bottom bar keep their content. The camera strip sits on the opposite edge. */
+.ob-root {
+    --ob-group-w: min(34em, 27vw);
+    padding-block: .7em;
+    padding-inline: var(--ui-edge-left);
+    gap: .5em;
+    grid-template-columns:
+        minmax(0, calc(var(--ob-group-w) * .3))
+        minmax(0, calc(var(--ob-group-w) * .7))
+        minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.ob-panel { min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; max-height: min(100%, calc(75vh - 6em)); }
+.ob-panel > .ob-inner { flex: 0 1 auto; min-height: 0; }
+.ob-railbox { min-width: 0; max-height: min(100%, calc(75vh - 6em)); }
+.ob-railbox > .ob-rail { flex: 1 1 auto; min-height: 0; }
+:root:not(#_):not(#_):not(#_) .ob-panel { padding-block: calc(24 * var(--ui-u)); padding-inline: calc(18 * var(--ui-u)); }
+
+/* slim bars: same dark brush bar, thinner (~3.2em), content on one baseline */
+:root:not(#_):not(#_):not(#_) .ob-header,
+:root:not(#_):not(#_):not(#_) .ob-bar { padding-block: .28em; padding-inline: .9em; gap: .7em; flex-wrap: nowrap; align-items: center; min-width: 0; }
+.ob-header > div:first-child { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: .8em; min-width: 0; flex: 1 1 auto; }
+:root:not(#_):not(#_):not(#_) .ob-header h1 { font-size: max(14px, 1.3em) !important; letter-spacing: .1em !important; line-height: 1.2 !important; overflow-wrap: normal; }
+.ob-sub { margin-top: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: max(var(--ui-fs-min), .8em); }
+.ob-cash { flex: none; display: flex; align-items: baseline; gap: .5em; text-align: end; }
+.ob-cash b { display: inline; font-size: max(14px, 1.3em); line-height: 1.2; }
+.ob-cash small { font-size: max(var(--ui-fs-min), .8em); margin: 0; }
+:root:not(#_):not(#_):not(#_) .ob-iconbtn { width: max(var(--ui-hit), 2.3em); height: max(var(--ui-hit), 2.3em); min-width: 0; flex: none; font-size: max(14px, 1.2em); line-height: 1; display: grid; place-items: center; }
+
+/* ---- art: never smear the brush strokes ----------------------------------- */
+.ob-tab, .ob-btn, .ob-tile, .ob-look { background-size: cover; }
+
+/* ---- rail + tabs ------------------------------------------------------------ */
+.ob-rail { min-height: 0; max-height: 100%; overscroll-behavior: contain; gap: .35em; width: 100%; }
+:root:not(#_):not(#_):not(#_) .ob-tab { flex: none; min-height: max(var(--ui-hit), 2.7em); min-width: 0; padding-block: .25em; padding-inline: .8em; font-size: max(var(--ui-fs-min), .85em) !important; letter-spacing: .04em !important; }
+.ob-tab > span:first-child { min-width: 0; overflow-wrap: anywhere; line-height: 1.2; }
+:root:not(#_):not(#_):not(#_) .ob-subtabs .ob-tab { min-height: max(var(--ui-hit), 2.4em); padding-inline: .8em; }
+:root:not(#_):not(#_):not(#_) .ob-modes .ob-tab { min-height: max(var(--ui-hit), 2.4em); }
+.ob-modes { flex-wrap: wrap; }
+.ob-modes .ob-tab { flex: 1 1 7em; min-width: 0; padding-inline: .5em; overflow-wrap: anywhere; }
+.ob-rail-sep { margin: .2em 0; }
+.ob-hint { padding: .6em .2em; text-align: start; font-size: max(var(--ui-fs-min), .88em); line-height: 1.4; }
+
+/* ---- editor body -------------------------------------------------------------- */
+.ob-scroll, .ob-looklist, .ob-changes { overscroll-behavior: contain; }
+.ob-grid { grid-template-columns: repeat(auto-fill, minmax(max(var(--ui-hit), 3em), 1fr)); }
+.ob-tile { min-height: max(var(--ui-hit), 3.6em); }
+.ob-tile.on { color: var(--ob-accent-ink); }
+.ob-btn { min-height: max(var(--ui-hit), 2.736em); min-width: var(--ui-hit); }
+.ob-swatches { grid-template-columns: repeat(auto-fill, minmax(max(var(--ui-hit), 2.592em), 1fr)); }
+.ob-chipnum { min-height: max(var(--ui-hit), 2.592em); min-width: max(var(--ui-hit), 2.592em); }
+.ob-pager { display: grid; grid-template-columns: 1fr 1fr; gap: .4em; }
+.ob-pager .ob-btn { min-width: 0; padding-inline: .4em; font-size: max(var(--ui-fs-min), .8em) !important; }
+.ob-pager > span { grid-column: 1 / -1; grid-row: 1; text-align: center; }
+
+/* sliders: 34 px tall touch area, thin visual track */
+.ob-row label { min-width: 0; overflow-wrap: anywhere; flex: none; width: min(7.92em, 38%); }
+input[type=range] {
+    flex: 1; min-width: 4em;
+    -webkit-appearance: none; appearance: none;
+    height: max(var(--ui-hit), 2.4em);
+    margin: 0; padding: 0;
+    background: transparent; border: 0;
+}
+input[type=range]::-webkit-slider-runnable-track {
+    height: .45em;
+    background: var(--ob-grey-1);
+    border: 1px solid var(--ob-line);
+    border-radius: var(--ob-radius);
+}
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 1.1em; height: 1.7em;
+    margin-top: calc((.45em + 2px - 1.7em) / 2);
+    background: var(--ob-accent);
+    border-radius: var(--ob-radius);
+    border: 0;
+}
+
+/* ---- saved looks -------------------------------------------------------------- */
+.ob-look { min-height: max(var(--ui-hit), 3.6em); min-width: 0; }
+.ob-look span {
+    min-width: 0;
+    white-space: normal;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    overflow: hidden; text-overflow: ellipsis; line-height: 1.25;
+}
+.ob-look .ob-btn { min-height: max(var(--ui-hit), 2.448em); flex: none; }
+.ob-savebox { flex-wrap: wrap; }
+.ob-savebox input { min-height: var(--ui-hit); min-width: 8em; }
+.ob-savebox .ob-btn { flex: 1 1 auto; }
+
+/* ---- bottom price bar: one slim row ------------------------------------------- */
+.ob-changes { flex: 1 1 0; min-width: 0; max-height: none; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; align-items: center; }
+.ob-chip { flex: none; }
+:root:not(#_):not(#_):not(#_) .ob-bar .ob-btn { min-height: var(--ui-hit); padding-block: .2em; padding-inline: .8em; font-size: max(var(--ui-fs-min), .85em) !important; white-space: nowrap; flex: none; }
+.ob-total { flex: none; min-width: 0; display: flex; align-items: baseline; gap: .5em; }
+.ob-total small { display: inline; font-size: max(var(--ui-fs-min), .8em); }
+.ob-total b { font-size: max(14px, 1.5em); line-height: 1.1; }
+
+/* ---- banner, toasts, dialogs ------------------------------------------------------ */
+.ob-toasts { bottom: 4.6em; max-width: calc(100% - 2em); z-index: 30; }
+.ob-toast { max-width: 100%; overflow-wrap: anywhere; font-size: max(var(--ui-fs-min), 1em); }
+.ob-box { width: min(33.12em, calc(100% - 2em)); max-height: calc(100vh - 2em); overflow-y: auto; overscroll-behavior: contain; }
+.ob-box p { font-size: max(var(--ui-fs-min), 1em); overflow-wrap: anywhere; }
+.ob-box .ob-actions { flex-wrap: wrap; }
+
+/* ---- shared camera strip (.jcam) - same block in jrs_clothing; contract: _dev/CAMERA_CONTROLS_SPEC.md ---- */
+:root { --jcam-btn: max(var(--ui-hit), calc(38 * var(--ui-u))); --jcam-gap: calc(4 * var(--ui-u)); }
+.jcam { display: flex; flex-direction: column; gap: var(--jcam-gap); min-width: 0; background: none; border: 0; padding: 0; }
+.jcam-icons, .jcam-focus { direction: ltr; }
+.jcam-icons { display: grid; grid-template-columns: repeat(4, minmax(var(--jcam-btn), 1fr)); gap: var(--jcam-gap); }
+.jcam-focus { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--jcam-btn) * 1.5), 1fr)); gap: var(--jcam-gap); }
+.jcam-reset { grid-column: 1 / -1; }
+.jcam-auto { grid-column: span 2; }
+:root:not(#_):not(#_):not(#_) .jcam-btn,
+:root:not(#_):not(#_):not(#_) .jcam-chip {
+    display: grid; place-items: center; min-width: var(--jcam-btn); min-height: var(--jcam-btn); padding: 0 .4em;
+    background: var(--ob-bg); border: var(--ob-border); border-radius: var(--ob-radius); color: var(--ob-muted);
+    font-family: var(--ob-font-ui); font-weight: 700; font-size: max(var(--ui-fs-min), .8em); line-height: 1.15; letter-spacing: .02em;
+    text-transform: none; text-align: center; touch-action: none; cursor: pointer;
+    transition: color var(--ob-dur), border-color var(--ob-dur), background-color var(--ob-dur);
+}
+:root:not(#_):not(#_):not(#_) .jcam-btn { font-size: max(14px, 1.15em); }
+:root:not(#_):not(#_):not(#_) .jcam-btn:hover, :root:not(#_):not(#_):not(#_) .jcam-chip:hover { color: var(--ob-text); border-color: var(--ob-accent); background: var(--ob-surface-2); }
+:root:not(#_):not(#_):not(#_) .jcam-btn:active, :root:not(#_):not(#_):not(#_) .jcam-chip:active { transform: translateY(1px); }
+:root:not(#_):not(#_):not(#_) .jcam-btn.is-on, :root:not(#_):not(#_):not(#_) .jcam-chip.is-on { color: var(--ob-accent); border-color: var(--ob-accent); }
+.jcam svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.jcam .ico { display: inline-grid; place-items: center; }
+.ob-view.jcam { width: calc(4 * var(--jcam-btn) + 3 * var(--jcam-gap)); }
+
+/* no visible scrollbars on the art (shared obsidian_components.css forces thin ones) */
+:root:not(#_):not(#_):not(#_) .ob-scroll, :root:not(#_):not(#_):not(#_) .ob-rail, :root:not(#_):not(#_):not(#_) .ob-looklist, :root:not(#_):not(#_):not(#_) .ob-changes, :root:not(#_):not(#_):not(#_) .ob-box { scrollbar-width: none; }
+:root:not(#_):not(#_):not(#_) .ob-scroll::-webkit-scrollbar, :root:not(#_):not(#_):not(#_) .ob-rail::-webkit-scrollbar, :root:not(#_):not(#_):not(#_) .ob-looklist::-webkit-scrollbar, :root:not(#_):not(#_):not(#_) .ob-changes::-webkit-scrollbar, :root:not(#_):not(#_):not(#_) .ob-box::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+
+/* ==== ONE PANEL (owner request): header -> tabs -> sub-tabs -> content -> camera -> footer ==== */
+.ob-root { direction: ltr; display: flex; justify-content: flex-end; align-items: flex-start; grid-template-columns: none; grid-template-rows: none;
+    padding-block: .8em; padding-inline: var(--ui-edge-left); gap: 0; }
+body.jrs-rtl .ob-shell { direction: rtl; }
+.ob-shell { --cap-h: min(84vh, calc(100vh - 1.6em)); width: min(30em, calc(32vw - 1.2em)); max-height: var(--cap-h); display: flex; flex-direction: column; gap: .5em;
+    min-height: 0; overflow: hidden; }
+:root:not(#_):not(#_):not(#_) .ob-shell { padding-block: 2em 2.1em; padding-inline: 1.5em; }
+:root:not(#_):not(#_):not(#_) .ob-shell .ob-header, :root:not(#_):not(#_):not(#_) .ob-shell .ob-bar { background: none; border: 0; border-radius: 0; padding: 0; flex: none; }
+:root:not(#_):not(#_):not(#_) .ob-shell .ob-header, :root:not(#_):not(#_):not(#_) .ob-shell .ob-bar { flex-wrap: wrap; }
+:root:not(#_):not(#_):not(#_) .ob-shell .ob-header { align-items: center; gap: .3em .5em; }
+.ob-shell .ob-header > div:first-child { flex: 1 1 6em; flex-direction: column; align-items: flex-start; }
+.ob-shell .ob-cash { order: 3; flex: 1 1 100%; justify-content: flex-start; }
+.ob-shell .ob-header .ob-iconbtn { order: 2; }
+.ob-shell .ob-rail.jtabs { flex: none; max-height: none; overflow: visible; display: grid; grid-template-columns: repeat(auto-fit, minmax(5.2em, 1fr)); }
+.ob-shell .ob-rail-sep { display: none; }
+.ob-main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.ob-main > .ob-inner { flex: 1 1 auto; min-height: 0; }
+.ob-shell .ob-scroll, .ob-shell .ob-looklist { overflow: hidden; }
+.ob-shell .ob-editor { gap: .4em; }
+:root:not(#_):not(#_):not(#_) .ob-shell .ob-subtabs.jtabs, :root:not(#_):not(#_):not(#_) .ob-shell .ob-modes.jtabs { display: flex; flex-wrap: wrap; margin-bottom: .2em; }
+.ob-shell .ob-subtabs .jtab, .ob-shell .ob-modes .jtab { flex: 1 1 8em; flex-direction: row; min-height: max(var(--ui-hit), 2.3em); padding-inline: .8em; font-size: max(var(--ui-fs-min), .8em) !important; }
+.ob-fold { flex: none; border-top: 1px solid var(--ob-line); padding-top: .35em; }
+.ob-fold > summary { cursor: pointer; list-style: none; min-height: var(--ui-hit); display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--ob-font-ui); font-weight: 700; font-size: max(var(--ui-fs-min), .8em); letter-spacing: .1em; text-transform: uppercase; color: var(--ob-muted); }
+.ob-fold > summary::-webkit-details-marker { display: none; }
+.ob-fold > summary::after { content: "+"; font-size: 1.3em; color: var(--ob-accent); }
+.ob-fold[open] > summary::after { content: "-"; }
+.ob-shell .ob-bar { display: flex; gap: .4em .5em; border-top: 1px solid var(--ob-line); padding-top: .5em; }
+.ob-shell .ob-changes { display: none; }
+:root:not(#_):not(#_):not(#_) .ob-shell .ob-total { flex: 1 1 100%; width: 100%; min-width: 0; justify-content: space-between; }
+.ob-shell .ob-sub { white-space: normal; }
+:root:not(#_):not(#_):not(#_) .ob-shell .ob-bar .ob-btn { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.1; padding-inline: .3em; }
+:root:not(#_):not(#_):not(#_) .ob-shell .ob-bar .ob-btn.primary { flex: 1 1 100%; order: 5; }
+.ob-view.jcam { position: static; transform: none; width: 100%; padding-bottom: .4em; }
+
+/* ==== SHARED TAB COMPONENT (.jtabs > .jtab) - contract: _dev/TAB_COMPONENT_SPEC.md ==== */
+:root:not(#_):not(#_):not(#_) .jtabs { display: grid; gap: var(--ob-sp-1); align-items: stretch; width: 100%; }
+:root:not(#_):not(#_):not(#_) .jtab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15em; height: auto; min-height: max(var(--ui-hit), 3em); padding: .3em .35em;
+    font-size: max(var(--ui-fs-min), .85em) !important; letter-spacing: .02em !important; line-height: 1.12; text-align: center; white-space: normal; overflow-wrap: normal; min-width: 0; }
+:root:not(#_):not(#_):not(#_) .jtab > span:not(.ob-dot) { white-space: normal; text-align: center; }
+:root:not(#_):not(#_):not(#_) .jtab .ob-dot { position: absolute; top: .35em; inset-inline-end: .4em; }
+:root:not(#_):not(#_):not(#_) .jtab[aria-selected="true"] { background-image: var(--ob-art-tab-on) !important; color: var(--ob-accent) !important; box-shadow: inset 0 0 0 1px var(--ob-accent); }
+:root:not(#_):not(#_):not(#_) .jtab:focus-visible { outline: var(--ob-focus); outline-offset: 1px; }
+:root:not(#_):not(#_):not(#_) .jtab:disabled { opacity: .4; }
+:root:not(#_):not(#_):not(#_) .ob-box { width: fit-content; max-width: min(26em, calc(100% - 2em)); min-width: min(14em, 100%); min-height: 0; padding: 1.6em 1.8em 1.5em; gap: .6em; }
+:root:not(#_):not(#_):not(#_) .ob-box .ob-actions { flex-wrap: nowrap; justify-content: flex-end; }
+:root:not(#_):not(#_):not(#_) .ob-box .ob-actions .ob-btn { flex: 1 1 0; min-width: 6em; }
+:root:not(#_):not(#_):not(#_) .ob-btn.danger { color: var(--ob-text) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+}
+
+/* sub-tab strip already names the section: drop the duplicate heading */
+.ob-shell .ob-scroll > .ob-modes + .ob-sect > h3:first-child { display: none; }
+.ob-shell .ob-actions { margin-top: .2em; }
+
+:root:not(#_):not(#_):not(#_) .ob-shell .ob-subtabs .jtab, :root:not(#_):not(#_):not(#_) .ob-shell .ob-modes .jtab { flex: 1 1 8em; }
+@media (max-height: 800px) { .ob-shell { --cap-h: 92vh; } }
+
+.ob-shell > * { min-width: 0; max-width: 100%; }
+.ob-shell .ob-rail.jtabs { grid-template-columns: repeat(auto-fit, minmax(5.6em, 1fr)); }
+
+/* ==== SEGMENTED SLIDER (owner target): 1px outlined track in equal cells, no fill, round light knob ==== */
+:root:not(#_):not(#_):not(#_) input[type="range"] { --segs: 6; -webkit-appearance: none; appearance: none; background: transparent !important; border: 0 !important; height: max(var(--ui-hit), 2.4em); min-height: var(--ui-hit) !important; padding: 0 !important; margin: 0; cursor: pointer; }
+:root:not(#_):not(#_):not(#_) input[type="range"]::-webkit-slider-runnable-track { height: 1.1em; background: repeating-linear-gradient(to right, transparent 0, transparent calc(100% / var(--segs) - 1px), rgba(242,238,231,.28) calc(100% / var(--segs) - 1px), rgba(242,238,231,.28) calc(100% / var(--segs))) !important; border: 1px solid rgba(242,238,231,.6) !important; border-radius: 0 !important; }
+:root:not(#_):not(#_):not(#_) input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.6em; height: 1.6em; margin-top: calc((1.1em + 2px - 1.6em) / 2); border-radius: 50% !important; background: #f2eee7 !important; border: 2px solid #141414 !important; box-shadow: 0 0 0 1px rgba(242,238,231,.5); transition: filter .12s; }
+:root:not(#_):not(#_):not(#_) input[type="range"]:hover::-webkit-slider-thumb { filter: brightness(1.12); }
+:root:not(#_):not(#_):not(#_) input[type="range"]:focus-visible { outline: 2px solid rgba(196,192,184,.35); outline-offset: 2px; }
+[dir="rtl"] input[type="range"], body.jrs-rtl input[type="range"] { direction: rtl; }
+:root:not(#_):not(#_):not(#_) .ob-row output { min-width: 2.6em; }
+.ob-camdock { flex: none; border-top: 1px solid var(--ob-line); padding-top: .4em; }
+.ob-camdock .jcam-btn { min-width: 0; padding: 0; }
+.ob-camdock .jcam-icons { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.ob-camdock .jcam-reset { grid-column: auto; }
+.ob-camdock .jcam-btn { min-height: 34px; font-size: max(13px, 1em); }
+.camdock { flex: none; border-top: 1px solid var(--ob-line); padding-top: .4em; }
+.camdock .jcam-icons { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.camdock .jcam-btn { min-width: 0; padding: 0; min-height: 34px; }
+.camdock .jcam-reset { grid-column: auto; }
+:root:not(#_):not(#_):not(#_) input[type="text"]:hover, :root:not(#_):not(#_):not(#_) input[type="search"]:hover, :root:not(#_):not(#_):not(#_) input[type="number"]:hover { border-color: #4a4a4a !important; background-color: #121110; }
+:root:not(#_):not(#_):not(#_) input[type="text"]:focus, :root:not(#_):not(#_):not(#_) input[type="search"]:focus, :root:not(#_):not(#_):not(#_) input[type="number"]:focus { border-color: #c4c0b8 !important; background-color: #0b0a09; }
+:root:not(#_):not(#_):not(#_) input[type="text"]:focus-visible, :root:not(#_):not(#_):not(#_) input[type="search"]:focus-visible, :root:not(#_):not(#_):not(#_) input[type="number"]:focus-visible { outline: 2px solid rgba(196,192,184,.35); outline-offset: 2px; }
+:root:not(#_):not(#_):not(#_) input { border-radius: 0 !important; caret-color: #f2eee7; text-align: start; unicode-bidi: plaintext; }
+
+/* ==== inventory tab look (values from jrs_inventory index.css): brush art, light text + dark shadow ==== */
+:root:not(#_):not(#_):not(#_) .jcam-btn, :root:not(#_):not(#_):not(#_) .jcam-chip, :root:not(#_):not(#_):not(#_) .jtab, :root:not(#_):not(#_):not(#_) .ob-pager .ob-btn, :root:not(#_):not(#_):not(#_) .cpager .icon-btn, :root:not(#_):not(#_):not(#_) .ob-bar .ob-btn, :root:not(#_):not(#_):not(#_) .summary .btn {
+    background-color: transparent !important; background-image: var(--ob-art-tab) !important; background-size: 100% 100% !important; background-repeat: no-repeat !important; background-position: center !important;
+    border: 0 !important; color: #d4cec1 !important; text-shadow: 0 1px 2px #000; }
+:root:not(#_):not(#_):not(#_) .jcam-chip, :root:not(#_):not(#_):not(#_) .jcam-btn { padding-inline: .9em !important; padding-block: .5em; }
+:root:not(#_):not(#_):not(#_) .jcam-btn { padding-inline: .3em !important; }
+:root:not(#_):not(#_):not(#_) .jcam-btn:hover, :root:not(#_):not(#_):not(#_) .jcam-chip:hover, :root:not(#_):not(#_):not(#_) .jtab:hover, :root:not(#_):not(#_):not(#_) .ob-pager .ob-btn:hover:not(:disabled), :root:not(#_):not(#_):not(#_) .cpager .icon-btn:hover:not(:disabled), :root:not(#_):not(#_):not(#_) .ob-bar .ob-btn:hover:not(:disabled), :root:not(#_):not(#_):not(#_) .summary .btn:hover:not(:disabled) {
+    background-image: var(--ob-art-tab-on) !important; filter: brightness(1.12); color: #fff !important; }
+:root:not(#_):not(#_):not(#_) .jcam-btn.is-on, :root:not(#_):not(#_):not(#_) .jcam-chip.is-on, :root:not(#_):not(#_):not(#_) .jtab[aria-selected="true"], :root:not(#_):not(#_):not(#_) .ob-btn.primary, :root:not(#_):not(#_):not(#_) .btn.primary { background-image: var(--ob-art-tab-on) !important; box-shadow: inset 0 0 0 1px var(--ob-accent); color: #fff !important; }
+:root:not(#_):not(#_):not(#_) .jcam-btn:focus-visible, :root:not(#_):not(#_):not(#_) .jcam-chip:focus-visible { outline: 2px solid rgba(196,192,184,.35); outline-offset: 2px; }
+
+/* ---- style picker (.jpick): '< label >' + segmented slider + caption ---- */
+.jpick { display: flex; flex-direction: column; gap: .2em; }
+.jpick-row { display: flex; align-items: center; gap: .5em; }
+.jpick-label { flex: 1 1 auto; text-align: center; font: 700 1.15em var(--ob-font-title); color: var(--ob-text); min-width: 0; }
+:root:not(#_):not(#_):not(#_) .jpick-arrow { flex: none; width: max(var(--ui-hit), 2.4em); min-width: 0; padding: 0; font-size: 1.4em; line-height: 1; }
+body.jrs-rtl .jpick-arrow { transform: scaleX(-1); }
+.jpick-cap { text-align: center; color: var(--ob-muted); font-size: max(var(--ui-fs-min), .8em); }
+.jpick-range { width: 100%; }
+
+/* ==== BATCH: physical-left, tidy tabs, square brush icon buttons ==== */
+.ob-root { justify-content: flex-start; }
+.ob-shell { --cap-h: calc(73vh - .8em); width: min(30em, calc(28vw - 1.2em)); }
+:root:not(#_):not(#_):not(#_) .ob-shell .ob-rail.jtabs { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
+:root:not(#_):not(#_):not(#_) .ob-shell .ob-rail .jtab { min-width: 0; font-size: max(var(--ui-fs-min), .76em) !important; letter-spacing: 0 !important; overflow-wrap: anywhere; }
+.ob-modal { justify-items: center; padding-left: 0; }
+.ob-looklist { gap: .3em; }
+.ob-look { min-height: 3.2em; }
+
+:root:not(#_):not(#_):not(#_) .icon-btn, :root:not(#_):not(#_):not(#_) .ob-iconbtn { width: max(var(--ui-hit), 2.6em); height: max(var(--ui-hit), 2.6em); min-width: 0; padding: 0; display: inline-grid; place-items: center;
+    background-color: transparent !important; background-image: var(--ob-art-tab) !important; background-size: 100% 100% !important; background-repeat: no-repeat !important; border: 0 !important; color: #d4cec1 !important; text-shadow: 0 1px 2px #000; }
+:root:not(#_):not(#_):not(#_) .icon-btn:hover:not(:disabled), :root:not(#_):not(#_):not(#_) .ob-iconbtn:hover { background-image: var(--ob-art-tab-on) !important; filter: brightness(1.12); color: #fff !important; }
+:root:not(#_):not(#_):not(#_) .icon-btn svg, :root:not(#_):not(#_):not(#_) .ob-iconbtn svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ob-camdock .jcam-focus { grid-template-columns: repeat(auto-fit, minmax(4.2em, 1fr)); }
+.ob-camdock .jcam-chip { min-height: 34px; padding-block: .25em !important; }
+@media (max-height: 900px) {
+    .ob-shell { gap: .2em; }
+    .ob-camdock .jcam-focus { display: none; }
+    .ob-shell .ob-rail .jtab { min-height: 2.7em; }
+}
+
+.ob-camtoggle { display: none; width: 100%; min-height: 34px; }
+.ob-camdock.collapsed .jcam { display: none; }
+.ob-camdock.collapsed .ob-camtoggle, :root:not(#_):not(#_):not(#_) .ob-camdock .ob-camtoggle { display: block; }
+@media (min-height: 901px) { .ob-camtoggle { display: none !important; } .ob-camdock.collapsed .jcam { display: flex; } }
+@media (max-height: 900px) { .ob-shell { --cap-h: calc(92vh - .8em); } }
+
+/* ---- picker arrows: crisp SVG chevrons, PHYSICAL left/right in both directions ---- */
+.jpick-row { direction: ltr; }
+.jpick-label { unicode-bidi: plaintext; line-height: 1.1; align-self: center; }
+body.jrs-rtl .jpick-arrow { transform: none; }
+:root:not(#_):not(#_):not(#_) .jpick-arrow { display: grid; place-items: center; width: max(var(--ui-hit), 2.6em); height: max(var(--ui-hit), 2.6em); padding: 0; font-size: inherit; background-size: 100% 100% !important; touch-action: none; }
+:root:not(#_):not(#_):not(#_) .jpick-arrow svg { width: 1.1em; height: 1.1em; fill: none; stroke: #f2eee7; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+:root:not(#_):not(#_):not(#_) .jpick-arrow:active:not(:disabled) { transform: translateY(1px); filter: brightness(.9); }
+:root:not(#_):not(#_):not(#_) .jpick-arrow:disabled { opacity: .35; filter: none; cursor: default; background-image: var(--ob-art-tab) !important; }
+:root:not(#_):not(#_):not(#_) .jpick-arrow:focus-visible { outline: 2px solid rgba(196,192,184,.35); outline-offset: 2px; }
+
+/* ==== FULL HEIGHT panel (radar is hidden in the shops: DisplayRadar(false)), one scroll-free column, bigger swatches ==== */
+.ob-shell { --cap-h: calc(100vh - 4vh); max-height: calc(100vh - 4vh); }
+.ob-root { padding-block: 2vh; align-items: flex-start; }
+:root:not(#_):not(#_):not(#_) .ob-swatches { grid-template-columns: repeat(auto-fill, minmax(max(var(--ui-hit), 2.4em), 1fr)); gap: .4em; }
+:root:not(#_):not(#_):not(#_) .ob-sw { min-height: 0; }
+.ob-sw.on { outline: 1px solid #f2eee7; outline-offset: 2px; }
+.ob-shell .ob-scroll { gap: .6em; }
+@media (max-height: 900px) { .ob-shell { --cap-h: calc(100vh - 4vh); } }
+@media (max-height: 800px) {
+    .ob-shell .ob-sect h3 { display: none; }
+    .ob-shell .ob-scroll { gap: .25em; padding: .3em; }
+    :root:not(#_):not(#_):not(#_) .ob-swatches { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 3px; }
+    .ob-shell .ob-sw { height: 34px; aspect-ratio: auto; }
+    .ob-shell .jpick-cap { display: none; }
+    .ob-shell .ob-actions { margin-top: 0; }
+    .ob-shell .ob-hint { padding: .2em; }
+}
+@media (max-height: 800px) { .ob-shell .ob-scroll { gap: .1em; padding: .15em .3em; } .ob-shell .jpick { gap: 0; } .ob-shell .ob-bar { padding-top: .25em; gap: .25em .4em; } .ob-shell { padding-block: 1.5em 1.6em; } }
+
+/* ---- smooth style slider: custom knob on a continuous fraction ---- */
+.jpick-slider { position: relative; --f: 0; touch-action: none; cursor: pointer; direction: inherit; }
+:root:not(#_):not(#_):not(#_) .jpick-slider .jpick-range { pointer-events: none; margin: 0; }
+:root:not(#_):not(#_):not(#_) .jpick-slider input[type="range"]::-webkit-slider-thumb { opacity: 0 !important; box-shadow: none !important; }
+.jpick-knob { position: absolute; top: 50%; width: 1.6em; height: 1.6em; margin-top: -.8em; border-radius: 50%; background: #f2eee7; border: 2px solid #141414; box-shadow: 0 0 0 1px rgba(242,238,231,.5);
+    inset-inline-start: calc(var(--f) * (100% - 1.6em)); transition: inset-inline-start 140ms cubic-bezier(.2,.7,.2,1), filter .12s; pointer-events: none; }
+.jpick-slider:hover .jpick-knob { filter: brightness(1.12); }
+.jpick-slider.drag .jpick-knob { transition: none; }
+.jpick-slider:focus-within .jpick-knob { outline: 2px solid rgba(196,192,184,.35); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .jpick-knob { transition: none !important; } }
+
+/* LEFT = lowest, RIGHT = highest, in both languages */
+:root:not(#_):not(#_):not(#_) input[type="range"], :root:not(#_):not(#_):not(#_) .jpick-slider, :root:not(#_):not(#_):not(#_) .jpick-range { direction: ltr !important; }
+[dir="rtl"] input[type="range"], body.jrs-rtl input[type="range"] { direction: ltr !important; }
+.jpick-slider { direction: ltr; }
+.jpick-ends { display: flex; justify-content: space-between; direction: ltr; color: var(--ob-dim); font: 400 max(12px, .75em) var(--ob-font-title); padding-inline: .2em; }
+:root:not(#_):not(#_):not(#_) .ob-swatches, :root:not(#_):not(#_):not(#_) .ob-wrap { direction: ltr; }
+:root:not(#_):not(#_):not(#_) .ob-row output { direction: ltr; }
+
+/* native scrollbars hidden (owner request); wheel / touch / keyboard scrolling unchanged */
+:root:not(#_):not(#_):not(#_) * { scrollbar-width: none !important; }
+:root:not(#_):not(#_):not(#_) *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+
+/* ==== FILLED slider (owner screenshot): ONE token for the fill, nothing else is red ==== */
+:root { --ob-slider-fill: #b3231c; --ob-slider-fill-alt: #c4c0b8; --ob-slider-track: #2b2b2b; }
+.jpick-slider { height: max(var(--ui-hit), 2.2em); }
+.jpick-slider::before { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 5px; margin-top: -2.5px; border-radius: 3px; background: var(--ob-slider-track); pointer-events: none; }
+.jpick-slider::after { content: ""; position: absolute; left: 0; top: 50%; height: 5px; margin-top: -2.5px; border-radius: 3px; background: var(--ob-slider-fill);
+    width: calc(var(--f) * (100% - 1.5em) + .75em); transition: width 110ms cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.jpick-slider.drag::after { transition: none; }
+:root:not(#_):not(#_):not(#_) .jpick-slider .jpick-range::-webkit-slider-runnable-track { background: transparent !important; border: 0 !important; }
+.jpick-knob { width: 1.5em; height: 1.5em; margin-top: -.75em; inset-inline-start: auto; left: calc(var(--f) * (100% - 1.5em)); transition: left 110ms cubic-bezier(.2,.7,.2,1), filter .12s; border: 2px solid #141414; box-shadow: none; z-index: 1; }
+.jpick-slider.drag .jpick-knob { transition: none; }
+@media (prefers-reduced-motion: reduce) { .jpick-slider::after { transition: none !important; } }
+.jpick { display: flex; flex-direction: column; }
+.jpick-cap { order: -1; text-align: start; direction: inherit; margin-bottom: .1em; font-size: max(12px, .85em); color: var(--ob-text); }
+.jpick-ends { color: var(--ob-dim); }
+/* native range inputs (barber opacity / variation / palette / tone) */
+:root:not(#_):not(#_):not(#_) input[type="range"]:not(.jpick-range)::-webkit-slider-runnable-track { height: 5px !important; border: 0 !important; border-radius: 3px !important;
+    background: linear-gradient(to right, var(--ob-slider-fill) var(--pct, 50%), var(--ob-slider-track) var(--pct, 50%)) !important; }
+:root:not(#_):not(#_):not(#_) input[type="range"]:not(.jpick-range)::-webkit-slider-thumb { width: 1.5em !important; height: 1.5em !important; margin-top: calc((5px - 1.5em) / 2) !important; border-radius: 50% !important; background: #f2eee7 !important; border: 2px solid #141414 !important; box-shadow: none !important; }
+
+/* ==== CRITIQUE ROUND 3 ==== */
+:root { --ob-slider-track: #0b0a09; --ui-fs-min: 13px; }
+:root:not(#_):not(#_):not(#_) .jpick-slider::before { box-shadow: inset 0 0 0 1px #4a4a4a; }
+.jpick-slider::after { box-shadow: inset -2px 0 0 #f2eee7; }
+:root:not(#_):not(#_):not(#_) input[type="range"]:not(.jpick-range)::-webkit-slider-runnable-track { box-shadow: inset 0 0 0 1px #4a4a4a; }
+.jpick-knob { border: 2px solid #0b0a09; }
+:root:not(#_):not(#_):not(#_) .ob-btn.primary, :root:not(#_):not(#_):not(#_) .btn.primary { background-image: var(--ob-art-tab-on) !important; box-shadow: inset 0 0 0 1px #c4c0b8 !important; font-weight: 800 !important; color: #fff !important; }
+:root:not(#_):not(#_):not(#_) .ob-btn.primary:disabled, :root:not(#_):not(#_):not(#_) .btn.primary:disabled { box-shadow: none !important; opacity: .45; }
+:root:not(#_):not(#_):not(#_) .ob-btn:not(.primary):not(.jpick-arrow), :root:not(#_):not(#_):not(#_) .btn:not(.primary) { box-shadow: none; }
+:root:not(#_):not(#_):not(#_) .modal .actions .btn, :root:not(#_):not(#_):not(#_) .ob-box .ob-actions .ob-btn { min-width: 7em; }
+
+.ob-shell { font-size: calc(var(--ui-fs) * 1.07); }
+.jchips .ob-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
+.jchips .ob-tile { min-height: 34px; font-size: max(13px, .85em); padding: 0; }
+.jchips .ob-tile:first-child { grid-column: span 2; }
+.jchips-pager { display: flex; align-items: center; gap: .4em; margin-top: .3em; direction: ltr; }
+.jchips-cap { flex: 1 1 auto; text-align: center; color: var(--ob-text); font-size: max(13px, .85em); white-space: nowrap; }
+:root:not(#_):not(#_):not(#_) .jchips-jump { width: 5.6em; min-height: 34px !important; padding-inline: .4em !important; font-size: max(13px, .85em) !important; text-align: center; }
+.ob-shell .jpick-ends { display: none; }
+.ob-shell .jpick-row { gap: .3em; }
+.ob-shell .jpick-label { font-size: 1.05em; }
+.ob-shell .ob-sect h3 { margin-bottom: .25em; }
+.ob-shell .ob-sect h3 { display: none; }
+@media (max-height: 800px) {
+    .ob-shell { font-size: var(--ui-fs); }
+    .ob-shell .jpick-row { display: none; }
+    .ob-shell .jpick-cap { display: block; }
+}
+:root:not(#_):not(#_):not(#_) .ob-shell .ob-rail .jtab { padding-inline: .1em; overflow-wrap: normal; word-break: keep-all; }
+@media (max-height: 800px) {
+    :root:not(#_):not(#_):not(#_) .ob-shell { padding-block: 1.1em 1.2em; gap: .1em; }
+    :root:not(#_):not(#_):not(#_) .ob-shell .ob-rail .jtab { min-height: 2.5em; }
+    :root:not(#_):not(#_):not(#_) .ob-shell .ob-subtabs .jtab, :root:not(#_):not(#_):not(#_) .ob-shell .ob-modes .jtab { min-height: 34px; }
+    .ob-shell .ob-camtoggle { min-height: 34px; }
+    .ob-shell .jchips-pager { margin-top: 0; }
+    .ob-shell .ob-header { gap: 0 .4em; }
+}
+
+/* contrast: track #000, 1px #6a6a6a outline (outline/track 3.9:1, fill/track 3.2:1) */
+:root { --ob-slider-track: #000000; }
+:root:not(#_):not(#_):not(#_) .jpick-slider::before { box-shadow: inset 0 0 0 1px #6a6a6a; }
+:root:not(#_):not(#_):not(#_) input[type="range"]:not(.jpick-range)::-webkit-slider-runnable-track { box-shadow: inset 0 0 0 1px #6a6a6a; }
+.modal-back, .ob-modal { justify-items: center; align-items: center; padding-left: 0; }
+.jpick.compact .jpick-row { display: none; }
+
+/* ==== mouse-only camera (owner 2026-10-28): ped-zone layer, held-button state, hint, 34px floors ==== */
+.ob-viewlayer { position: fixed; inset: 0; z-index: 0; background: transparent; cursor: grab; touch-action: none; }
+.ob-viewlayer.is-grab { cursor: grabbing; }
+.ob-root > .ob-shell { position: relative; z-index: 1; }
+:root:not(#_):not(#_):not(#_) .jcam-btn.is-held { color: var(--ob-text); border-color: var(--ob-accent); background: var(--ob-surface-2); }
+.jcam .jcam-hint { margin: .2em 0 0; text-align: center; color: var(--ob-muted); font-size: max(12px, .8em); line-height: 1.3; direction: inherit; }
+/* tabs: never below the 34px hit target at any size (F-07) */
+:root:not(#_):not(#_):not(#_) .ob-tab, :root:not(#_):not(#_):not(#_) .ob-tab.jtab { min-height: max(34px, var(--ui-hit), 2.7em); }
+:root:not(#_):not(#_):not(#_) .ob-shell .ob-rail .jtab { min-height: max(34px, 2.5em); }
+:root:not(#_):not(#_):not(#_) .ob-shell .ob-subtabs .jtab, :root:not(#_):not(#_):not(#_) .ob-shell .ob-modes .jtab { min-height: max(34px, 2.3em); }
+@media (max-height: 800px) {
+    :root:not(#_):not(#_):not(#_) .ob-shell .ob-rail .jtab { min-height: max(34px, 2.5em); }
+    :root:not(#_):not(#_):not(#_) .ob-shell .ob-subtabs .jtab, :root:not(#_):not(#_):not(#_) .ob-shell .ob-modes .jtab { min-height: max(34px, 2.3em); }
+}

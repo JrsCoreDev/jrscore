@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barber</title>
+    <link rel="stylesheet" href="css/obsidian_tokens.css">
+    <link rel="stylesheet" href="css/barber.css">
+    <link rel="stylesheet" href="jrs-i18n.css">
+    <link rel="stylesheet" href="css/obsidian_components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/barber-cards.css?v=beard-colour-2">
+    <script src="https://cfx-nui-jrs_core/translations/ar.js"></script>
+<script src="ui_scale.js"></script>
+    <script src="jrs-i18n.js"></script>
+    <script src="locales/en.js"></script>
+    <script src="locales/ar.js"></script>
+    <script src="jrs_ui_audio.js"></script>
+    <script src="js/palettes.js?v=free-1"></script>
+    <script src="js/transport.js?v=1"></script>
+    <script src="js/app.js?v=beard-colour-2" defer></script>
+</head>
+<body>
+<div class="ob-root" id="obRoot" hidden>
+  <div class="ob-viewlayer" id="obViewLayer" hidden aria-hidden="true" data-i18n-title="bb_view_hint" title="Drag to rotate, wheel to zoom, right-drag to move"></div>
+  <div class="ob-shell ob-panel">
+    <header class="ob-header">
+        <div>
+            <h1><span data-i18n="bb_title">Barber</span><span class="ob-badge" id="obCreator" data-i18n="bb_creator_badge" hidden>First look - free</span></h1>
+            <div class="ob-sub" id="obShop"></div><small class="edition-label">Free Edition</small>
+        </div>
+        <div class="ob-cash"><small class="ob-sub" data-i18n="bb_balance">Cash</small><b id="obCash">$0.00</b></div>
+        <button class="ob-iconbtn" id="obCloseBtn" type="button" data-i18n-title="bb_close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <nav class="ob-rail jtabs" id="obRail" role="tablist" aria-label="Categories"></nav>
+    <main class="ob-main">
+        <div class="ob-inner ob-editor" id="obEditor">
+            <div class="ob-subtabs" id="obSubtabs"></div>
+            <div class="ob-scroll" id="obDetail"></div>
+        </div>
+
+    </main>
+    <div class="ob-camdock" id="obFoldCam">
+        <button type="button" class="ob-btn ob-camtoggle" id="obCamToggle" data-i18n="bb_view">View</button>
+        <aside class="ob-view jcam" id="obView" aria-label="View" data-i18n-title="bb_view" title="View">
+        <div class="jcam-icons">
+            <button class="jcam-btn" type="button" data-view="rotateLeft" data-i18n-title="bb_rotate_left" title="Rotate left"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 3v5h5"/></svg></span></button>
+            <button class="jcam-btn" type="button" data-view="rotateRight" data-i18n-title="bb_rotate_right" title="Rotate right"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 3v5h-5"/></svg></span></button>
+            <button class="jcam-btn" type="button" data-view="zoomIn" data-i18n-title="bb_zoom_in" title="Zoom in"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+            <button class="jcam-btn" type="button" data-view="zoomOut" data-i18n-title="bb_zoom_out" title="Zoom out"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></span></button>
+            <button class="jcam-btn" type="button" data-view="moveUp" data-i18n-title="bb_move_up" title="Camera up"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></span></button>
+            <button class="jcam-btn" type="button" data-view="moveDown" data-i18n-title="bb_move_down" title="Camera down"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+            <button class="jcam-btn" type="button" data-view="panLeft" data-i18n-title="bb_pan_left" title="Pan left"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></span></button>
+            <button class="jcam-btn" type="button" data-view="panRight" data-i18n-title="bb_pan_right" title="Pan right"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
+            <button class="jcam-btn jcam-reset" type="button" data-view="reset" data-i18n-title="bb_reset_view" title="Reset view"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></svg></span></button>
+        </div>
+        <div class="jcam-focus">
+            <button class="jcam-chip" type="button" data-focus="head" data-i18n="bb_focus_head">Head</button>
+            <button class="jcam-chip" type="button" data-focus="face" data-i18n="bb_focus_face">Face</button>
+            <button class="jcam-chip" type="button" data-focus="torso" data-i18n="bb_focus_torso">Torso</button>
+        </div>
+        <p class="jcam-hint" data-i18n="bb_view_hint">Drag to rotate, wheel to zoom, right-drag to move</p>
+    </aside>
+    </div>
+    <footer class="ob-bar">
+        <div class="ob-changes" id="obChanges"></div>
+        <button class="ob-btn" id="obResetCat" type="button" data-i18n="bb_reset_category">Reset category</button>
+        <button class="ob-btn" id="obResetAll" type="button" data-i18n="bb_reset_all">Reset all</button>
+        <div class="ob-total" id="obTotalBox"><small data-i18n="bb_total">Total</small><b id="obTotal">$0.00</b></div>
+        <button class="ob-btn primary" id="obConfirm" type="button" data-i18n="bb_confirm">Confirm &amp; pay</button>
+    </footer>
+  </div>
+</div>
+
+<div class="ob-toasts" id="obToasts"></div>
+
+<div class="ob-modal" id="obModal" hidden>
+    <div class="ob-box" role="dialog" aria-modal="true" aria-labelledby="obModalTitle">
+        <h2 id="obModalTitle"></h2>
+        <div id="obModalBody"></div>
+        <div class="ob-actions">
+            <button class="ob-btn" id="obModalNo" type="button"></button>
+            <button class="ob-btn primary" id="obModalYes" type="button"></button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

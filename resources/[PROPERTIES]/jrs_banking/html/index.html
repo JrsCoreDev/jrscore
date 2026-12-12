@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>JRS Banking</title>
+    <link rel="stylesheet" href="banking.css" />
+  </head>
+  <body>
+    <main id="console" hidden>
+      <section class="workspace">
+        <header>
+          <div class="bank-heading">
+            <div class="brand">
+              <div class="emblem">JRS<span>CORE</span></div>
+              <div><b>JRS BANKING</b><small id="brandSubtitle"></small></div>
+            </div>
+            <div>
+              <span class="eyebrow">JRS / BANKING</span>
+              <h1 id="pageTitle"></h1>
+            </div>
+          </div>
+          <div class="bank-customer">
+            <div class="staff">
+              <span class="avatar">♙</span>
+              <div>
+                <strong id="customer"></strong><small id="branchLabel"></small>
+              </div>
+            </div>
+            <div class="header-tools">
+              <button id="refresh" class="quiet" aria-label="Refresh">↻</button
+              ><button id="close" class="quiet" aria-label="Close">✕</button>
+            </div>
+          </div>
+        </header>
+        <span id="navLabel" class="nav-label"></span>
+        <nav id="nav" aria-labelledby="navLabel"></nav>
+        <div id="stats" class="stats"></div>
+        <div class="toolbar">
+          <span id="branchTitle"></span
+          ><span id="serviceLabel" class="secure"></span>
+        </div>
+        <section id="content" class="content"></section>
+        <footer>
+          <span>JRS CORE · <span id="footerText"></span></span
+          ><span>ESC · CLOSE</span>
+        </footer>
+      </section>
+    </main>
+    <dialog id="actionDialog">
+      <form id="confirmForm">
+        <div class="dialog-head">
+          <h2 id="confirmTitle"></h2>
+          <button type="button" id="cancelX" class="quiet">✕</button>
+        </div>
+        <p id="confirmText"></p>
+        <p id="confirmFee"></p>
+        <div class="dialog-actions">
+          <button type="button" id="cancel" class="secondary"></button
+          ><button id="execute" type="submit" class="primary"></button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script src="https://cfx-nui-jrs_core/translations/ar.js"></script>
+<script src="banking.js"></script>
+  </body>
+</html>

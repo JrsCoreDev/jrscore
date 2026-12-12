@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailor</title>
+    <link rel="stylesheet" href="css/obsidian_tokens.css">
+    <link rel="stylesheet" href="css/obsidian.css">
+    <link rel="stylesheet" href="jrs-i18n.css">
+    <link rel="stylesheet" href="css/obsidian_components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/tailor.css?v=ink-theme-2">
+    <script src="https://cfx-nui-jrs_core/translations/ar.js"></script>
+<script src="ui_scale.js"></script>
+    <script src="jrs-i18n.js"></script>
+    <script src="locales/en.js"></script>
+    <script src="locales/ar.js"></script>
+    <script src="js/transport.js?v=1"></script>
+    <script src="app.js?v=free-1" defer></script>
+</head>
+
+<body>
+
+    <!-- ===================== Editor: shop / modify / creator / single item ===================== -->
+    <div id="app" class="hidden">
+
+        <div class="shell panel" id="shell">
+        <header class="topbar" id="topbar">
+            <div class="brand">
+                <h1 class="brand-title" data-i18n="clothing_title">Tailor</h1>
+                <p class="brand-sub" id="shopName"></p><small class="edition-label">Free Edition</small>
+            </div>
+            <label class="search" for="searchInput">
+                <span class="ico" id="searchIcon"></span>
+                <input id="searchInput" type="search" maxlength="40" autocomplete="off"
+                    data-i18n-placeholder="clothing_search_placeholder" placeholder="Search items or jump to a number">
+            </label>
+            <div class="topbar-actions">
+                <button type="button" class="cart-btn" id="btnCart" data-i18n-title="clothing_cart_toggle" title="Cart">
+                    <span class="ico" id="cartIcon"></span>
+                    <span class="badge" id="cartCount">0</span>
+                    <span class="mini-total num" id="cartMini">$0.00</span>
+                </button>
+                <button type="button" class="icon-btn" id="btnClose" data-i18n-title="clothing_close_tailor" title="Close"></button>
+            </div>
+        </header>
+        <nav class="rail jtabs" id="rail" role="tablist" aria-label="Categories"></nav>
+        <section class="pane stage" id="stage">
+            <div class="stage-head">
+                <h2 id="stageTitle"></h2>
+                <span class="stage-count num" id="stageCount"></span>
+            </div>
+            <div class="catmode jtabs hidden" id="catMode" role="tablist"></div>
+            <div class="filters jtabs" id="filters" role="tablist"></div>
+            <div class="scroll">
+                <div class="cards" id="cards"></div>
+                <p class="empty hidden" id="cardsEmpty" data-i18n="clothing_no_match">Nothing matches this filter.</p>
+            </div>
+        <div class="cpager hidden" id="cPager">
+                <button type="button" class="icon-btn" id="cPrev" data-i18n-title="clothing_page_prev" title="Previous page"><span class="ico"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></span></button>
+                <span class="num" id="cPageLabel"></span>
+                <button type="button" class="icon-btn" id="cNext" data-i18n-title="clothing_page_next" title="Next page"><span class="ico"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
+            </div>
+        </section>
+        <div class="dockbox" id="dockbox" data-tab="cam">
+        <div class="jtabs dock-tabs" role="tablist">
+            <button type="button" class="tab jtab" role="tab" id="dkDet" aria-selected="false" data-i18n="clothing_details">Details</button>
+            <button type="button" class="tab jtab is-on" role="tab" id="dkCam" aria-selected="true" data-i18n="clothing_view_controls">View Controls</button>
+        </div>
+        <div class="fold" id="foldDetail">
+        <section class="pane detail" id="detail">
+            <div class="detail-head">
+                <h2 id="detailTitle"></h2>
+                <div class="seg jtabs" id="modeSeg" role="tablist"></div>
+            </div>
+            <div class="scroll">
+                <div class="grid-tools" id="gridTools">
+                    <button type="button" class="slot none" id="slotNone" data-i18n="clothing_none_slot">None</button>
+                    <span class="spacer"></span>
+                    <span class="pager" id="pager">
+                        <button type="button" class="icon-btn" id="pagePrev" data-i18n-title="clothing_page_prev" title="Previous page"></button>
+                        <span class="num" id="pageLabel"></span>
+                        <button type="button" class="icon-btn" id="pageNext" data-i18n-title="clothing_page_next" title="Next page"></button>
+                    </span>
+                    <input type="number" id="jumpInput" min="1" step="1" data-i18n-placeholder="clothing_jump_placeholder" placeholder="#">
+                </div>
+                <div class="grid" id="grid"></div>
+                <p class="empty hidden" id="gridEmpty" data-i18n="clothing_no_options_available_in_this_category">No options available in this category</p>
+
+
+            </div>
+        </section>
+        </div>
+        <div class="camdock" id="foldCam">
+            <div class="jcam" id="viewBox" role="group" aria-label="View Controls"></div>
+        </div>
+        </div>
+        <footer class="summary" id="summary">
+            <div class="sum-status">
+                <span class="lead" id="sumLead"></span>
+            </div>
+            <div class="sum-figures" id="sumFigures"></div>
+            <div class="sum-actions">
+                <button type="button" class="btn danger" id="btnCancel" data-i18n="clothing_cancel">Cancel</button>
+                <button type="button" class="btn primary" id="btnBuy" data-i18n="clothing_review_buy">Review &amp; buy</button>
+            </div>
+        </footer>
+        </div>
+
+        <aside class="panel drawer hidden" id="drawer" aria-label="Cart">
+            <div class="drawer-head">
+                <h2 data-i18n="clothing_cart">Cart</h2>
+                <button type="button" class="icon-btn" id="drawerClose" data-i18n-title="clothing_close" title="Close"></button>
+            </div>
+            <div class="scroll" id="cartLines"></div>
+            <div class="totals" id="cartTotals"></div>
+            <p class="promo" id="cartPromo"></p>
+            <div class="drawer-actions">
+                <button type="button" class="btn" id="drawerRevert" data-i18n="clothing_revert_all">Revert all</button>
+                <button type="button" class="btn primary" id="drawerBuy" data-i18n="clothing_review_buy">Review &amp; buy</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ===================== Saved outfits ===================== -->
+    <section id="outfits" class="panel hidden">
+        <div class="o-head">
+            <div>
+                <h1 data-i18n="clothing_my_outfits">My Outfits</h1>
+                <p class="sub" id="oShop"></p>
+                <div class="meter" id="oMeter">
+                    <span id="oCount" class="num"></span>
+                    <span class="bar"><i id="oBar"></i></span>
+                </div>
+            </div>
+            <button type="button" class="icon-btn" id="oClose" data-i18n-title="clothing_close" title="Close"></button>
+        </div>
+        <div class="o-tools">
+            <label class="search" for="oSearch">
+                <span class="ico" id="oSearchIcon"></span>
+                <input id="oSearch" type="search" maxlength="40" autocomplete="off"
+                    data-i18n-placeholder="clothing_search_outfits" placeholder="Search outfits">
+            </label>
+            <button type="button" class="btn small hidden" id="oStopPreview" data-i18n="clothing_stop_preview">Stop preview</button>
+        </div>
+        <div class="scroll">
+            <div class="o-grid" id="oGrid"></div>
+            <p class="empty hidden" id="oEmpty" data-i18n="clothing_no_outfits">You have no saved outfits yet.</p>
+        </div>
+        <div class="o-foot">
+            <span class="hint" data-i18n="clothing_outfits_hint">Preview only: nothing is worn or charged until you press Wear.</span>
+            <div class="jcam" id="oView" role="group"></div>
+        </div>
+    </section>
+
+    <!-- ===================== F1 wearable panel ===================== -->
+    <section id="wearable" class="panel hidden">
+        <div class="detail-head">
+            <h2 data-i18n="clothing_my_wearables">My Outfit</h2>
+            <button type="button" class="icon-btn" id="wClose" data-i18n-title="clothing_close" title="Close"></button>
+        </div>
+        <div class="w-tabs jtabs" id="wTabs" role="tablist">
+            <button type="button" class="tab jtab is-on" role="tab" id="wTabClothes" data-i18n="clothing_clothing">Clothing</button>
+            <button type="button" class="tab jtab" role="tab" id="wTabSkin" data-i18n="clothing_appearance">Appearance</button>
+        </div>
+        <div class="w-naked hidden" id="wNaked">
+            <span data-i18n="clothing_naked">Naked</span>
+            <button type="button" class="btn small" id="wNakedBtn"></button>
+        </div>
+        <div class="scroll" id="wRows"></div>
+        <div class="jcam" id="wView" role="group" aria-label="View Controls"></div>
+        <div class="w-foot">
+            <button type="button" class="btn primary" id="wSave" data-i18n="clothing_save">Save</button>
+            <button type="button" class="btn" id="wReset" data-i18n="clothing_reset">Reset</button>
+        </div>
+    </section>
+
+    <!-- modals + toasts -->
+    <div id="overlays">
+        <div id="toasts" aria-live="polite"></div>
+    </div>
+
+    <script src="nui://jrs_core/html/jrs-pad.js"></script>
+</body>
+
+</html>

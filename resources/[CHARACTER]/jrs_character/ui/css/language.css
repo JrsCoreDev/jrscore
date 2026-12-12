@@ -1,0 +1,272 @@
+/* ==========================================================================
+   language.css
+   LANGUAGE - the language dialog and the language switch button.
+   ========================================================================== */
+
+
+#LanguageMenu.hidden {
+    display: none;
+}
+
+#LanguageMenuContent .languageSubtitle + .languageSubtitle {
+    margin-top: .2em;
+}
+
+#LanguageMenuContent .languageSubtitle[lang="ar"] {
+    font-family: 'Segoe UI', Tahoma, 'Traditional Arabic', Arial, sans-serif;
+    font-size: 1em;
+}
+
+#LanguageMenuContent .separatorLanguage {
+    display: block;
+    width: 100%;
+    margin: 1.1em 0 1.3em;
+}
+
+#LanguageOptions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .7em;
+}
+
+#LanguageOptions .languageOption.selected {
+    border: 1px solid var(--ob-accent);
+    box-shadow: none;
+}
+
+body.lang-ar #LanguageOptions .languageOption .languageNative {
+    font-family: var(--ar-font);
+    font-size: calc(20 * var(--ui-u));
+}
+
+body.lang-rtl #LanguageMenuContent h1 {
+    direction: rtl;
+    text-align: center;
+}
+
+#LanguageOptions .languageOption:hover {
+    filter: none;
+    background: url('../ink-theme/tab-active.png') center / 100% 100% no-repeat;
+    border-color: #4a4a4a;
+    background-color: transparent !important;
+    cursor: pointer;
+    background: var(--ob-surface-2) !important;
+    background-image: none !important;
+    border-color: var(--ob-line-strong) !important;
+    color: var(--ob-text) !important;
+    filter: none !important;
+}
+
+#LanguageOptions .languageOption.selected .languageNative {
+    color: #fff;
+}
+
+html body #LanguageMenu {
+    background: transparent;
+}
+
+img.separatorLanguage {
+    box-sizing: border-box;
+    height: 1px;
+    padding-left: 100%;
+    overflow: hidden;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .14) 18%, rgba(255, 255, 255, .14) 82%, transparent);
+    opacity: 1;
+}
+
+#LanguageMenu {
+    position: fixed;
+    inset: 0;
+    z-index: 60000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+}
+
+#LanguageMenuContent {
+    padding: 2em 2.4em 2.2em;
+    text-align: center;
+    font-size: clamp(12px, 1.45vh, 18px);
+    background: url('../ink-theme/fx-panel-plain.png') center / 100% 100% no-repeat;
+    border-color: #292929;
+    background-color: transparent;
+    background-image: var(--jc-panel);
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: var(--jc-text);
+    font-family: var(--jc-serif) !important;
+}
+
+#LanguageMenuContent h1 {
+    margin: 0 calc(-40 * var(--ui-u)) calc(10 * var(--ui-u));
+    padding: calc(26 * var(--ui-u)) calc(20 * var(--ui-u));
+    background: var(--jc-header) center / 100% 100% no-repeat;
+    border-bottom: 1px solid rgba(255, 255, 255, .055);
+    color: #fff;
+    font-family: var(--jc-serif) !important;
+    font-size: calc(26 * var(--ui-u));
+    font-weight: 800;
+    letter-spacing: .09em !important;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px #000;
+}
+
+#LanguageMenuContent .languageSubtitle {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: .9em;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--jc-muted);
+}
+
+#LanguageOptions .languageOption .languageNative {
+    font-size: 1.35em;
+    line-height: 1;
+    color: #fff;
+    font-family: var(--jc-serif) !important;
+    font-weight: 800;
+}
+
+#LanguageOptions .languageOption .languageLabel {
+    line-height: 1;
+    color: var(--jc-dim) !important;
+    font-family: var(--jc-label) !important;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+#LanguageOptions .languageOption.selected {
+    background: url('../ink-theme/tab-active.png') center / 100% 100% no-repeat;
+    border-color: #c4c0b8;
+    box-shadow: inset 0 0 0 1px #080808, inset 0 0 0 2px rgba(255, 255, 255, .12), 0 0 0 1px rgba(0, 0, 0, .76);
+    background: var(--ob-surface-2);
+    background-image: none;
+    border: 1px solid var(--ob-accent);
+    box-shadow: none;
+    color: var(--ob-accent);
+}
+
+#LanguageOptions .languageOption {
+    width: 100%;
+    padding: .7em 1.2em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color .12s ease, filter .12s ease;
+    background: url('../ink-theme/tab.png') center / 100% 100% no-repeat;
+    border-color: #292929;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: transparent;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: var(--jc-serif) !important;
+    text-shadow: 0 1px 2px #000;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .015), 0 1px 2px rgba(0, 0, 0, .58);
+    transition: border-color .12s ease, box-shadow .12s ease, color .12s ease;
+    background: var(--ob-surface) !important;
+    background-image: none;
+    border: 1px solid var(--ob-line);
+    border-radius: var(--ob-radius);
+    box-shadow: none;
+    filter: none;
+    color: var(--ob-text);
+    text-shadow: none;
+    background-color: transparent !important;
+    background-image: var(--ob-ink-tab) !important;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat !important;
+    border: 1px solid transparent;
+    border-radius: 0;
+    color: var(--ob-text);
+}
+
+#LanguageOptions .languageOption:hover,
+#LanguageOptions .languageOption.selected {
+    background-color: transparent !important;
+    background-image: var(--ob-ink-tab-active) !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+    border-color: transparent !important;
+    color: #fff !important;
+}
+
+/* shared look: header sits inside the brush panel, Cancel matches the option width */
+#LanguageMenuContent h1 { background: none; width: auto; margin-inline: 0; padding: 0 0 var(--ob-sp-3); border-bottom: 1px solid var(--ob-line); text-align: center; }
+#LanguageMenuContent #CloseLanguageMenu { width: 100%; box-sizing: border-box; }
+
+/* ==========================================================================
+   All menus on the PHYSICAL left, in LTR and RTL (text inside still follows
+   the language direction). Beats the inline-start rules in responsive.css.
+   ========================================================================== */
+:root:not(#_):not(#_):not(#_):not(#_) #LanguageMenu,
+:root:not(#_):not(#_):not(#_):not(#_) :is(body.jrs-rtl, body.lang-rtl, body.lang-ar) #LanguageMenu {
+    justify-content: flex-start;
+    align-items: flex-start;
+    direction: ltr;
+    padding-left: var(--ui-edge-left, max(14px, 1.4vw));
+    padding-right: 0;
+}
+
+:is(body.jrs-rtl, body.lang-rtl, body.lang-ar) #LanguageMenuContent {
+    direction: rtl;
+}
+
+/* Close / dismiss: square brush button, ~2.6em, centred SVG x. */
+#LanguageMenuContent {
+    position: relative;
+}
+
+#LanguageMenuContent #CloseLanguageMenu {
+    position: absolute;
+    top: .6em;
+    right: .6em;
+    left: auto;
+    width: 2.6em;
+    height: 2.6em;
+    min-width: max(34px, 2.6em);
+    min-height: max(34px, 2.6em);
+    padding: 0;
+    margin: 0;
+    font-size: 0;
+    line-height: 0;
+    color: var(--ob-text);
+    text-decoration: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: linear-gradient(rgba(8, 8, 8, .6), rgba(8, 8, 8, .6)), var(--ob-ink-tab) center / 100% 100% no-repeat, var(--ob-bg);
+    border: 1px solid var(--ob-frame);
+}
+
+#LanguageMenuContent #CloseLanguageMenu::before {
+    content: '';
+    display: block;
+    width: 1.1em;
+    height: 1.1em;
+    font-size: var(--ui-fs);
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M19 5L5 19' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M19 5L5 19' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+#LanguageMenuContent #CloseLanguageMenu:hover {
+    color: #fff;
+    border-color: var(--ob-frame-hover);
+    background: linear-gradient(rgba(10, 10, 10, .46), rgba(10, 10, 10, .46)), var(--ob-ink-tab-active) center / 100% 100% no-repeat, var(--ob-bg);
+}
+
+#LanguageMenuContent #CloseLanguageMenu:focus-visible {
+    outline: 1px solid #c4c0b8;
+    outline-offset: 1px;
+}

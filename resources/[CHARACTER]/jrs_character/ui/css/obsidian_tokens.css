@@ -1,0 +1,133 @@
+/* ==========================================================================
+   obsidian_tokens.css
+   TOKENS - every colour, art url, radius and font used by the character NUI. Pure custom properties on :root; load FIRST.
+   ========================================================================== */
+
+
+:root {
+    --ob-bg: #0b0a09;
+    --ob-surface: #121110;
+    --ob-surface-2: #1a1816;
+    --ob-line: rgba(255, 255, 255, .08);
+    --ob-line-strong: rgba(255, 255, 255, .16);
+    --ob-text: #f2eee7;
+    --ob-muted: #a8a298;
+    --ob-dim: #6f6a62;
+    --ob-accent: #d8d2c8;
+    --ob-accent-ink: #141414;
+    --ob-ok: #c4c0b8;
+    --ob-warn: #c4c0b8;
+    --ob-danger: #c4c0b8;
+    --ob-radius: 2px;
+    --ob-frame: #292929;
+    --ob-frame-hover: #4a4a4a;
+    --ob-frame-active: #c4c0b8;
+    --ob-ink-panel: url("../ink-theme/fx-panel-plain.png");
+    --ob-ink-tab: url("../ink-theme/tab.png");
+    --ob-ink-tab-active: url("../ink-theme/tab-active.png");
+    --ob-ink-card: url("../ink-theme/card.png");
+    --ob-ink-card-active: url("../ink-theme/card-active.png");
+    --ob-ink-slot: url("../ink-theme/fx-slot.png");
+    --ob-ink-slot-active: url("../ink-theme/tab-active.png");
+    --jc-serif: Georgia, 'Times New Roman', serif;
+    --jc-label: Arial, sans-serif;
+    --cx-ink: var(--ob-text);
+    --cx-ink-2: var(--ob-accent);
+    --cx-dim: var(--ob-dim);
+    --cx-line: var(--ob-line);
+    --cx-line-2: var(--ob-line-strong);
+    --cx-card: var(--ob-surface);
+    --cx-ok: var(--ob-ok);
+    --cx-bad: var(--ob-danger);
+    --cx-warn: var(--ob-warn);
+    --cx-sans: Arial, 'Segoe UI', sans-serif;
+    --cx-serif: Georgia, 'Times New Roman', serif;
+    --cx-ar: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+    --jc-text: var(--ob-text);
+    --jc-muted: var(--ob-muted);
+    --jc-dim: var(--ob-dim);
+    --jc-accent-rgb: 216, 210, 200;
+    --jc-frame: var(--ob-frame);
+    --jc-frame-hover: var(--ob-frame-hover);
+    --jc-frame-active: var(--ob-frame-active);
+    --jc-panel: var(--ob-ink-panel);
+    --jc-header: var(--ob-ink-card);
+    --jc-surface: var(--ob-ink-card);
+    --jc-surface-strong: linear-gradient(var(--ob-bg), var(--ob-bg));
+    --jc-surface-active: var(--ob-ink-card-active);
+    --jc-tab: var(--ob-ink-tab);
+    --jc-tab-hover: var(--ob-ink-tab-active);
+    --jc-tab-active: var(--ob-ink-tab-active);
+    --jrs-ar-font: 'Cairo', 'Segoe UI', -apple-system, BlinkMacSystemFont, Tahoma, 'Almarai', 'Traditional Arabic', Arial, sans-serif;
+    --jrs-screen-scale: 1;
+    --jrs-s: 1;
+    --ob-pad-x: 16px;
+    --ob-gap-row: 8px;
+}
+/* ===== SHARED TOKENS (byte-identical in jrs_character, jrs_clothing, jrs_barber) ===== */
+:root {
+    /* colour */
+    --ob-bg: #0b0a09;
+    --ob-surface: #121110;
+    --ob-surface-2: #1a1816;
+    --ob-grey-1: #292929;
+    --ob-grey-2: #4a4a4a;
+    --ob-line: rgba(255, 255, 255, .08);
+    --ob-line-strong: rgba(255, 255, 255, .16);
+    --ob-text: #f2eee7;
+    --ob-muted: #c4c0b8;
+    --ob-dim: #8d8a84;
+    --ob-accent: #d8d2c8;
+    --ob-accent-ink: #141414;
+    --ob-ok: #c4c0b8;
+    --ob-warn: #c4c0b8;
+    --ob-danger: #c4c0b8;
+    --ob-dim-modal: rgba(0, 0, 0, .4);
+    /* art (each resource keeps its own copy in ../ink-theme/) */
+    --ob-art-panel: url("../ink-theme/fx-panel-plain.png");
+    --ob-art-tab: url("../ink-theme/tab.png");
+    --ob-art-tab-on: url("../ink-theme/tab-active.png");
+    --ob-art-card: url("../ink-theme/card.png");
+    --ob-art-card-on: url("../ink-theme/card-active.png");
+    --ob-art-slot: url("../ink-theme/fx-slot.png");
+    --ob-art-slot-on: url("../ink-theme/tab-active.png");
+    /* type */
+    --ob-font-title: Georgia, 'Times New Roman', serif;
+    --ob-font-ui: Arial, Helvetica, sans-serif;
+    --ob-font-ar: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+    --ob-fs-xs: max(12px, calc(12 * var(--ui-u, 1px)));
+    --ob-fs-sm: max(12px, calc(13 * var(--ui-u, 1px)));
+    --ob-fs-md: max(12px, calc(15 * var(--ui-u, 1px)));
+    --ob-fs-lg: max(14px, calc(18 * var(--ui-u, 1px)));
+    --ob-fs-xl: max(16px, calc(22 * var(--ui-u, 1px)));
+    --ob-fs-2xl: max(18px, calc(28 * var(--ui-u, 1px)));
+    --ob-ls-label: .1em;
+    --ob-ls-btn: .06em;
+    --ob-ls-title: .04em;
+    /* spacing scale */
+    --ob-sp-1: calc(4 * var(--ui-u, 1px));
+    --ob-sp-2: calc(8 * var(--ui-u, 1px));
+    --ob-sp-3: calc(12 * var(--ui-u, 1px));
+    --ob-sp-4: calc(16 * var(--ui-u, 1px));
+    --ob-sp-5: calc(24 * var(--ui-u, 1px));
+    --ob-sp-6: calc(32 * var(--ui-u, 1px));
+    --ob-pad-panel-y: calc(30 * var(--ui-u, 1px));
+    --ob-pad-panel-x: calc(22 * var(--ui-u, 1px));
+    --ob-gap-row: calc(8 * var(--ui-u, 1px));
+    /* control heights (34px minimum) */
+    --ob-h-sm: max(34px, calc(34 * var(--ui-u, 1px)));
+    --ob-h-md: max(34px, calc(40 * var(--ui-u, 1px)));
+    --ob-h-lg: max(34px, calc(48 * var(--ui-u, 1px)));
+    --ob-h-row: max(34px, calc(54 * var(--ui-u, 1px)));
+    /* shape */
+    --ob-radius: 2px;
+    --ob-border: 1px solid var(--ob-line-strong);
+    --ob-border-on: 1px solid var(--ob-accent);
+    --ob-focus: 2px solid var(--ob-accent);
+    --ob-sb-w: 6px;
+    /* motion (<= 160ms) */
+    --ob-dur: 120ms;
+    --ob-dur-slow: 160ms;
+    --ob-ease: cubic-bezier(.2, .7, .2, 1);
+}
+/* ===== END SHARED TOKENS ===== */

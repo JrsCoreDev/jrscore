@@ -1,0 +1,324 @@
+/*
+ * JRS loading screen - small corrections layered over the original look.
+ * Loaded LAST. Nothing here restyles cards, fonts, panel colours or layout; it
+ * only fixes: backdrop colour, minimum text size (12px), minimum control size
+ * (34px), clipping, RTL alignment, and a safe scale for 2K / 4K / ultrawide.
+ */
+
+/* ---- backdrop: neutral near-black, video/image always centred + covering ---- */
+html,
+body,
+#instant-background {
+    background-color: #0b0a09;
+}
+
+#video,
+.slider-image,
+.transition-overlay {
+    object-fit: cover;
+    object-position: center center;
+}
+
+#video {
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+}
+
+/* ---- minimum text size: nothing under 12px ---- */
+#loading-progress-percent {
+    font-size: clamp(0.75rem, 0.72vw, 1.7rem);
+}
+
+#user-role,
+#player-count {
+    font-size: clamp(0.75rem, 0.72vw, 1.75rem);
+}
+
+.info-btn span,
+.language-btn {
+    font-size: clamp(0.75rem, 0.76vw, 1.85rem);
+}
+
+.language-btn[data-language="ar"] {
+    font-size: clamp(0.8rem, 0.85vw, 1.7rem);
+}
+
+.card-description,
+.hint-card .card-description,
+.news-card .card-description,
+.rules-card .card-description {
+    font-size: clamp(0.75rem, 0.72vw, 1.75rem);
+}
+
+.side-feed-title {
+    font-size: clamp(0.75rem, 0.78vw, 0.95rem);
+}
+
+.side-feed-card-title {
+    font-size: clamp(0.75rem, 0.7vw, 0.86rem);
+}
+
+.side-feed-card-subtitle,
+.side-feed-card-description {
+    font-size: clamp(0.75rem, 0.65vw, 0.8rem);
+    line-height: 1.25;
+}
+
+/* ---- minimum control size: >= 34px ---- */
+.language-btn {
+    min-height: clamp(34px, 3.6vh, 62px);
+}
+
+.social-icon-btn {
+    min-width: 34px;
+    min-height: 34px;
+}
+
+#btn-toggle-controls {
+    min-width: 34px;
+    min-height: 34px;
+}
+
+#music-controls button {
+    min-width: 34px;
+    min-height: 34px;
+}
+
+/* The volume slider keeps its thin visual line but gets a 34px tall hit area. */
+#volume-slider {
+    height: 34px;
+    background-size: 100% clamp(5px, 0.7vh, 9px);
+}
+
+#volume-slider::-webkit-slider-track {
+    height: 34px;
+    background: transparent;
+}
+
+#volume-slider::-webkit-slider-thumb {
+    width: clamp(14px, 0.74vw, 28px);
+    height: clamp(14px, 0.74vw, 28px);
+}
+
+/* ---- side feeds: 12px text needs a little more room per slot ---- */
+.side-feed {
+    --side-slot-height: clamp(68px, 6.2vh, 86px);
+}
+
+/* A card with a role line AND a description shows one description line, so
+   title + role + description fit the slot without clipping. */
+.side-feed-card-subtitle + .side-feed-card-description {
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+}
+
+@media (max-width: 1500px), (max-height: 820px) {
+    .side-feed {
+        --side-slot-height: clamp(66px, 6.2vh, 72px);
+    }
+
+    .side-feed-title {
+        font-size: 0.75rem;
+    }
+
+    .side-feed-card-title {
+        font-size: 0.75rem;
+    }
+
+    .side-feed-card-subtitle,
+    .side-feed-card-description {
+        font-size: 0.75rem;
+    }
+
+    .side-feed-card {
+        padding: 5px 8px;
+    }
+
+    #info-buttons {
+        top: calc(var(--jrs-edge-y) + 28px + (clamp(66px, 6.2vh, 72px) * 3) + 22px);
+    }
+}
+
+@media (max-width: 1100px) {
+    .info-btn span {
+        font-size: 0.75rem;
+    }
+}
+
+#info-buttons {
+    top: calc(var(--jrs-edge-y) + clamp(30px, 3.3vh, 40px) + (clamp(68px, 6.2vh, 86px) * 3) + (clamp(6px, 0.7vh, 10px) * 2) + clamp(12px, 1.4vh, 20px));
+}
+
+/* ---- safe scale for 2K / 4K: the side feeds grow with the screen like the
+        other panels already do (they were capped at 255px / 74px) ---- */
+@media (min-width: 2200px) and (min-height: 1200px) {
+    .side-feed {
+        --side-feed-width: clamp(255px, 9.6vw, 420px);
+        --side-slot-height: clamp(86px, 5.4vh, 132px);
+        --side-column-gap: clamp(16px, 0.85vw, 36px);
+    }
+
+    .side-feed-title {
+        min-height: clamp(40px, 2.6vh, 60px);
+        font-size: clamp(0.95rem, 0.5vw, 1.6rem);
+    }
+
+    .side-feed-card-title {
+        font-size: clamp(0.9rem, 0.46vw, 1.5rem);
+    }
+
+    .side-feed-card-subtitle,
+    .side-feed-card-description {
+        font-size: clamp(0.8rem, 0.4vw, 1.3rem);
+    }
+
+    .side-feed-thumb {
+        width: clamp(58px, 2.6vw, 100px);
+    }
+
+    .side-feed-card {
+        padding: clamp(8px, 0.5vw, 16px) clamp(11px, 0.7vw, 22px);
+    }
+}
+
+/* ---- ultrawide (wider than 2:1): keep the centre column from drifting and
+        scale vertical-driven sizes off the height, not the width ---- */
+@media (min-aspect-ratio: 2/1) {
+    #user-info-card {
+        width: clamp(300px, 14vw, 560px);
+    }
+
+    #loading-progress-container {
+        width: clamp(250px, 14vw, 560px);
+    }
+}
+
+/* ---- RTL: the title of each feed stays flush with the panel edge it had in
+        LTR (direction:rtl would otherwise flip flex-end to the other side) ---- */
+body.lang-rtl .side-feed-right .side-feed-title {
+    justify-content: flex-start;
+}
+
+body.lang-rtl .side-feed-left .side-feed-title {
+    justify-content: flex-end;
+}
+
+body.lang-rtl .side-feed-title {
+    flex-direction: row;
+}
+
+/* Arabic descenders / diacritics get a little more line room so nothing clips. */
+body.lang-rtl .side-feed-card-title,
+body.lang-rtl .side-feed-card-subtitle,
+body.lang-rtl .side-feed-card-description {
+    line-height: 1.4;
+}
+
+body.lang-rtl #loading-text {
+    white-space: normal;
+}
+
+/* ==========================================================================
+   Ink brush-stroke shapes (jrs_character family). Only the plates change:
+   own copies of the art in assets/ink-theme/. Layout, text and behaviour are
+   untouched. Neutral greys, 1px light outline on the active / hover plate.
+   ========================================================================== */
+:root {
+    --ink-tab: url(../assets/ink-theme/tab.png);
+    --ink-tab-active: url(../assets/ink-theme/tab-active.png);
+    --ink-card: url(../assets/ink-theme/card.png);
+    --ink-card-active: url(../assets/ink-theme/card-active.png);
+    --ink-veil: linear-gradient(rgba(8, 8, 8, .6), rgba(8, 8, 8, .6));
+    --ink-veil-hot: linear-gradient(rgba(8, 8, 8, .48), rgba(8, 8, 8, .48));
+    --ink-line: rgba(235, 233, 228, .55);
+}
+
+/* category headers (TEAM / RULES / HINTS / NEWS) */
+.side-feed-title {
+    background: var(--ink-veil), var(--ink-tab) center / 100% 100% no-repeat;
+    padding-inline: clamp(12px, 0.9vw, 22px);
+}
+
+/* card rows */
+.side-feed-card {
+    background: var(--ink-veil), var(--ink-tab) center / 100% 100% no-repeat;
+}
+
+.side-feed-card.is-current {
+    background: var(--ink-veil-hot), var(--ink-tab-active) center / 100% 100% no-repeat;
+    filter: brightness(1.1);
+}
+
+/* language buttons */
+.language-btn {
+    background: var(--ink-veil), var(--ink-tab) center / 100% 100% no-repeat;
+    border: 1px solid transparent;
+    color: #c9c6c0;
+}
+
+.language-btn:hover,
+.language-btn.active {
+    background: var(--ink-veil-hot), var(--ink-tab-active) center / 100% 100% no-repeat;
+    border-color: var(--ink-line);
+    color: #fff;
+}
+
+.language-toggle-title {
+    color: #d9d6d0;
+}
+
+/* wide music buttons (play/pause, mute, prev, next, favourite) */
+#music-controls button {
+    background-color: transparent;
+    background-image: var(--ink-veil), var(--ink-tab);
+    background-size: 100% 100%, 100% 100%;
+    background-position: center, center;
+    background-repeat: no-repeat;
+    border: 1px solid transparent;
+}
+
+#music-controls button:hover {
+    background-image: var(--ink-veil-hot), var(--ink-tab-active);
+    border-color: var(--ink-line);
+}
+
+#btn-favorite.active {
+    background-image: var(--ink-veil-hot), var(--ink-tab-active) !important;
+    color: #fff !important;
+    border-color: var(--ink-line);
+}
+
+/* square buttons: music toggle, social icons, progress icon */
+#btn-toggle-controls,
+.social-icon-btn,
+#loading-progress-icon {
+    background: var(--ink-veil), var(--ink-card) center / 100% 100% no-repeat;
+}
+
+#btn-toggle-controls:hover,
+.social-icon-btn:hover {
+    background: var(--ink-veil-hot), var(--ink-card-active) center / 100% 100% no-repeat;
+    outline: 1px solid var(--ink-line) !important;
+    outline-offset: -3px;
+}
+
+#btn-toggle-controls {
+    background-color: transparent;
+}
+
+/* ---- no pure-white fills: neutral warm-free greys (progress bar, slider thumb) ---- */
+#loading-progress-track {
+    background: rgba(200, 198, 194, 0.14);
+    border-color: rgba(200, 198, 194, 0.30);
+}
+
+#loading-progress-fill {
+    background: #c4c0b8;
+    box-shadow: 0 0 10px rgba(196, 192, 184, 0.30);
+}
+
+#volume-slider::-webkit-slider-thumb {
+    background: #c4c0b8;
+}

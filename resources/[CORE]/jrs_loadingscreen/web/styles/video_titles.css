@@ -1,0 +1,209 @@
+/* 2.11.0: title cards timed to the background video (scripts/script_titles.js).
+   Sits right above the video (z 10) and under every panel/button. */
+#video-titles {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.vt-cue {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #f7ecdc;
+    opacity: 0;
+    transition: opacity 0.35s ease-out, transform 0.6s cubic-bezier(.2, .7, .2, 1), filter 0.6s ease-out;
+}
+
+.vt-cue.in {
+    opacity: 1;
+}
+
+.vt-cue.out {
+    opacity: 0;
+    transform: scale(1.06);
+    filter: blur(8px);
+    transition: opacity 0.55s ease-in, transform 0.6s ease-in, filter 0.55s ease-in;
+}
+
+.vt-center {
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+}
+
+.vt-lower {
+    left: clamp(90px, 11vw, 260px);
+    bottom: clamp(140px, 22vh, 300px);
+    align-items: flex-start;
+    text-align: left;
+}
+
+/* Dark ink band that sweeps in behind the text so it reads on red, pink and
+   white frames alike. */
+.vt-band {
+    position: absolute;
+    inset: -14% -22%;
+    z-index: -1;
+    background: linear-gradient(90deg,
+            rgba(11, 10, 9, 0) 0%,
+            rgba(11, 10, 9, 0.72) 18%,
+            rgba(11, 10, 9, 0.72) 82%,
+            rgba(11, 10, 9, 0) 100%);
+    transform: skewX(-12deg) scaleX(0);
+    transform-origin: left center;
+}
+
+.vt-lower .vt-band {
+    inset: -18% -40% -18% -30%;
+}
+
+.vt-cue.in .vt-band {
+    transform: skewX(-12deg) scaleX(1);
+    transition: transform 0.55s cubic-bezier(.7, 0, .2, 1);
+}
+
+.vt-kicker {
+    font-family: rdr, Georgia, serif;
+    font-size: clamp(1.3rem, 2vw, 2.8rem);
+    letter-spacing: 0.6em;
+    padding-left: 0.6em;
+    color: #ff3b3b;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    transform: translateY(-12px);
+}
+
+.vt-cue.in .vt-kicker {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.5s ease-out 0.1s, transform 0.5s ease-out 0.1s;
+}
+
+.vt-title {
+    font-family: cowboy, crock, Georgia, serif;
+    font-size: clamp(5rem, 13.5vw, 19rem);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    text-shadow:
+        0 0 2px #000,
+        0.04em 0.04em 0 #8f0b12,
+        0.08em 0.08em 0 rgba(0, 0, 0, 0.75),
+        0 0 40px rgba(220, 20, 40, 0.55);
+}
+
+.vt-lower .vt-title {
+    font-size: clamp(4rem, 9vw, 12rem);
+}
+
+.vt-letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(40%) scale(1.5);
+    filter: blur(10px);
+}
+
+.vt-cue.in .vt-letter {
+    animation: vtLetterIn 0.6s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+
+@keyframes vtLetterIn {
+    60% {
+        opacity: 1;
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: none;
+        filter: blur(0);
+    }
+}
+
+.vt-rule {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: clamp(360px, 50vw, 1100px);
+    margin: clamp(8px, 1.2vh, 18px) 0 clamp(4px, 0.8vh, 12px);
+}
+
+.vt-lower .vt-rule {
+    width: clamp(300px, 36vw, 760px);
+}
+
+.vt-rule span {
+    flex: 1;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #ff3b3b, #f7ecdc);
+    transform: scaleX(0);
+    transform-origin: right center;
+}
+
+.vt-rule span:last-child {
+    background: linear-gradient(90deg, #f7ecdc, #ff3b3b, transparent);
+    transform-origin: left center;
+}
+
+.vt-rule i {
+    font-style: normal;
+    color: #ff3b3b;
+    font-size: clamp(1.3rem, 1.8vw, 2.6rem);
+    text-shadow: 0 0 10px rgba(255, 40, 40, 0.9);
+    opacity: 0;
+    transform: rotate(-180deg) scale(0.2);
+}
+
+.vt-cue.in .vt-rule span {
+    transform: scaleX(1);
+    transition: transform 0.7s cubic-bezier(.2, .8, .2, 1) 0.45s;
+}
+
+.vt-cue.in .vt-rule i {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.4s ease-out 0.4s, transform 0.7s cubic-bezier(.2, .8, .2, 1) 0.4s;
+}
+
+.vt-sub,
+.vt-sub-ar {
+    opacity: 0;
+    transform: translateY(14px);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+.vt-sub {
+    font-family: rdr, Georgia, serif;
+    font-size: clamp(2.2rem, 4.4vw, 6rem);
+    letter-spacing: 0.45em;
+    padding-left: 0.45em;
+}
+
+.vt-lower .vt-sub {
+    padding-left: 0;
+}
+
+.vt-sub-ar {
+    margin-top: 0.25em;
+    font-family: 'Segoe UI', Tahoma, 'Traditional Arabic', Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3.2vw, 4.4rem);
+    color: #ffd9d9;
+}
+
+.vt-cue.in .vt-sub {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s ease-out 0.75s, transform 0.6s ease-out 0.75s;
+}
+
+.vt-cue.in .vt-sub-ar {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s ease-out 0.95s, transform 0.6s ease-out 0.95s;
+}

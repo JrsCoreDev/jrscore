@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>JRS Administration</title>
+    <link rel="stylesheet" href="css/console.css" />
+  </head>
+  <body>
+    <main id="console" hidden aria-label="JRS administration">
+      <section class="workspace">
+        <header>
+          <div class="admin-heading">
+            <div class="brand">
+              <span class="emblem">JRS<span>CORE</span></span>
+              <div><b>CONTROL ROOM</b><small>SERVER ADMINISTRATION</small></div>
+            </div>
+            <div>
+              <span class="eyebrow">JRS / ADMINISTRATION</span>
+              <h1 id="pageTitle"></h1>
+            </div>
+          </div>
+          <div class="admin-account">
+            <div class="staff">
+              <span class="avatar">J</span>
+              <div>
+                <strong id="staffName"></strong><small id="staffRole"></small>
+              </div>
+              <span class="online-dot"></span>
+            </div>
+            <div class="header-tools">
+              <button id="refresh" class="quiet" title="Refresh">↻</button
+              ><button id="close" class="quiet" title="Close">✕</button>
+            </div>
+          </div>
+        </header>
+        <span class="nav-label" id="navLabel"></span>
+        <nav id="nav" aria-labelledby="navLabel"></nav>
+        <div id="stats" class="stats"></div>
+        <div class="toolbar">
+          <label class="search"
+            ><span>⌕</span
+            ><input
+              id="search"
+              autocomplete="off"
+              placeholder="Search for a player or action..." /></label
+          ><span class="secure" id="secure"></span>
+        </div>
+        <section id="content" class="content"></section>
+        <footer>
+          <span>JRS CORE <i>•</i> <span id="footerText"></span></span
+          ><span>ESC <i>·</i> CLOSE</span>
+        </footer>
+      </section>
+    </main>
+    <dialog id="actionDialog">
+      <form id="actionForm">
+        <div class="modal-header">
+          <span class="eyebrow">JRS / ACTION</span
+          ><button type="button" id="cancelX" class="quiet">✕</button>
+        </div>
+        <h2 id="actionTitle"></h2>
+        <p id="actionTarget"></p>
+        <div id="fields"></div>
+        <p id="dangerNote" class="danger-note" hidden></p>
+        <div class="modal-footer">
+          <button type="button" id="cancelAction" class="secondary"></button
+          ><button type="submit" id="submitAction" class="primary"></button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <div id="coordinates" hidden></div>
+    <script src="https://cfx-nui-jrs_core/translations/ar.js"></script>
+<script src="js/console.js"></script>
+  </body>
+</html>

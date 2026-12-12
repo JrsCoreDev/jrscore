@@ -1,0 +1,125 @@
+/* jrs_character 11-04: Look screen = tab rail + card, same look as jrs_barber (barber-cards.css).
+   Loaded LAST. Nine id selectors on purpose: the older layers use :root + 8x :not(#_). */
+
+/* ---------- tab hover / active: no white outline anywhere in the creator ---------- */
+:is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu) :is(.cx-steps li, .jtab, .cx-tab, .jcam-chip, .jcam-btn, .cx-region-head, .cx-region-sub, .cx-clothes, .cx-seg, .button),
+:is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu) :is(.cx-steps li, .jtab, .cx-tab, .jcam-chip, .jcam-btn, .cx-region-head, .cx-region-sub, .cx-clothes, .cx-seg, .button):is(:hover, :focus-visible, .active, .is-on, [aria-selected="true"], [aria-pressed="true"]) {
+    box-shadow: none !important; outline: 0 !important; border-color: transparent !important;
+}
+:is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu) :is(.cx-steps li, .jtab, .cx-tab, .jcam-chip, .jcam-btn, .cx-region-sub, .cx-clothes, .button):hover {
+    filter: brightness(1.08) !important; color: #e7d6b7 !important;
+}
+:is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu):is(#GlobalCharacterMenu,#CharactersMenu,#EditorMenu,#OutfitMenu,#PedSelectionMenu) .cx-steps li.active {
+    background-image: var(--ob-art-tab-on) !important; color: #f3e5cd !important;
+}
+
+/* ---------- panel body: rail on top, page under it ---------- */
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail .CharactersMenuElem {
+    display: flex !important; flex-direction: column !important; gap: .55em !important;
+}
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail :is(#cxPageHead, #EditorTitleGlobSet, #GlobalSetSeparator, .cx-section-head, #cxRegions .cx-group-title, .cx-region-chev) {
+    display: none !important;
+}
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #cxRegions {
+    order: -1; display: grid !important; grid-template-columns: repeat(var(--cx-cols, 4), minmax(0, 1fr)) !important;
+    gap: .3em !important; padding: 0 0 .5em !important; margin: 0 !important;
+    border-bottom: 1px solid #d9c5a322;
+}
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #cxRegions .cx-region { display: contents !important; }
+
+/* one tab = icon over label, like the barber rail */
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #cxRegions .cx-region > .cx-region-head {
+    display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
+    gap: .25em !important; min-height: 4.6em !important; padding: .35em .15em !important; margin: 0 !important;
+    background: transparent !important; border: 0 !important; border-bottom: 1px solid transparent !important; border-radius: 0 !important;
+    color: #c6bcae !important; font-size: .8em !important; font-weight: 700 !important; text-align: center !important;
+    letter-spacing: 0 !important; text-transform: none !important; filter: none !important; cursor: pointer;
+}
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #cxRegions .cx-region > .cx-region-head:hover {
+    color: #e7d6b7 !important; background-color: #d9bd9008 !important;
+}
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #cxRegions .cx-region.cx-pg-cur > .cx-region-head {
+    border-bottom-color: #ddc69e !important; color: #f3e5cd !important; background-color: #d9bd9010 !important; cursor: default;
+}
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #cxRegions .cx-region-icon {
+    width: 30px !important; height: 30px !important; font-size: 12px !important; object-fit: contain; opacity: .8; margin: 0 !important;
+}
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #cxRegions .cx-pg-cur .cx-region-icon { opacity: 1; }
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #cxRegions .cx-region-label { line-height: 1.15; overflow-wrap: anywhere; }
+
+/* sub-items of the open tab: full width under the rail, like the barber sub-tabs */
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #cxRegions .cx-region-subs { display: none !important; }
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #cxRegions .cx-region.cx-pg-cur > .cx-region-subs {
+    display: grid !important; grid-column: 1 / -1; order: 99; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35em !important; padding: .45em 0 0 !important;
+}
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #cxRegions .cx-region-sub {
+    min-height: 2.6em !important; background: var(--ob-art-tab) center / 100% 100% no-repeat !important; border: 0 !important;
+    color: #d4cec1 !important; font-weight: 700 !important; text-align: center !important; justify-content: center;
+}
+
+/* ---------- the card that holds the page rows ---------- */
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #GlobalSettingsContainer:has(.cx-pg-on) {
+    border: 1px solid #d9c5a332 !important; background: #ffffff03 !important; border-radius: 2px;
+    padding: .8em !important; display: flex !important; flex-direction: column; gap: .5em !important;
+}
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #GlobalSettingsContainer .styleElem {
+    background-color: transparent !important; box-shadow: none !important;
+}
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail .elemTitle { color: #bdb3a4 !important; }
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail :is(.sliderValue, .jrow-cap) { color: #efe2cc !important; }
+/* prev / next = barber squares */
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail .sliderElem .arrow {
+    background: transparent !important; border: 1px solid #d9c5a333 !important; border-radius: 2px !important; box-shadow: none !important; filter: none !important;
+}
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail .sliderElem .arrow:hover:not([aria-disabled="true"]) { border-color: #d7bf95 !important; }
+/* track: cream fill instead of red */
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail .jrow-track { background: #ffffff25 !important; box-shadow: none !important; }
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail .jrow-fill { background: #cfb58b !important; box-shadow: none !important; }
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail .jrow-knob {
+    background: #ead8b8 !important; box-shadow: 0 0 0 2px #211c15, 0 0 0 3px #e7d6b7 !important;
+}
+
+/* ---------- take off clothes: last thing, right above Back / Reset / Next ---------- */
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail .CharactersMenuInteraction > #cxSimpleBar {
+    display: flex !important; width: 100% !important; margin: 0 0 .45em !important; gap: .4em;
+}
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail .CharactersMenuInteraction > #cxSimpleBar > button:not([hidden]) {
+    flex: 1 1 0; justify-content: center; min-height: 2.6em;
+}
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail .cx-clothes[aria-pressed="true"] {
+    background-image: var(--ob-art-tab-on) !important; color: #f3e5cd !important;
+}
+#GlobalCharacterMenu.cx-tabsrail .CharactersMenuInteraction { flex-wrap: wrap; }
+
+/* Body + Colours first, like the barber rail order */
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #cxRegions .cx-region-extra > .cx-region-head { order: -1; }
+
+/* ---------- 11-04 pass 2: closer to jrs_barber / jrs_clothing ---------- */
+/* header: Georgia title at the barber size */
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail .CharactersMenuList > .title h1, #GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail .cx-headrow h1 { font-size: 1.32em !important; letter-spacing: .02em !important; color: #f2eee7 !important; }
+/* rail: no divider under it, the card head carries the line */
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #cxRegions { border-bottom: 0 !important; padding-bottom: 0 !important; }
+/* card head (creator_tabs.js): big art + name, centered, like .bb-card-head */
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #cxRegions > .cx-card-head {
+    grid-column: 1 / -1; order: 50; display: flex; flex-direction: column; align-items: center; gap: .35em;
+    margin-top: .35em; padding: .8em 0 .7em; border: 1px solid #d9c5a332; border-bottom-color: #d9c5a322; background: #ffffff03; border-radius: 2px 2px 0 0;
+}
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #cxRegions > .cx-card-head img { width: 64px !important; height: 64px !important; object-fit: contain; opacity: .95; font-size: 12px !important; }
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #cxRegions > .cx-card-head h2 { margin: 0 !important; font: 1.05em Georgia, serif !important; color: #e7d6b7 !important; text-align: center; text-transform: none !important; }
+/* sub items + rows sit inside the same card */
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #cxRegions .cx-region.cx-pg-cur > .cx-region-subs { border: 1px solid #d9c5a332; border-top: 0; background: #ffffff03; padding: .6em !important; margin: 0 !important; }
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #GlobalSettingsContainer:has(.cx-pg-on) { margin-top: -.55em !important; border-top: 0 !important; border-radius: 0 0 2px 2px; }
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #GlobalSettingsContainer .GlobalSettingsElem + .GlobalSettingsElem { border-top: 1px solid #d9c5a314; padding-top: .35em; }
+/* camera strip: one row of icons like the barber / tailor dock, no hint text */
+#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls .jcam-icons { grid-template-columns: repeat(9, minmax(0, 1fr)) !important; gap: .3em !important; }
+#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls .cx-viewhint { display: none !important; }
+#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls#CreatorPlayerControls :is(.jcam-btn, .jcam-chip) { box-shadow: none !important; outline: 0 !important; }
+/* footer: Next = the barber confirm button */
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #ContinueCreator, #GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #SaveSecondChance { color: #f3e5cd !important; background-image: var(--ob-art-tab-on) !important; }
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #AppearanceActionRow .button:hover { filter: brightness(1.1) !important; color: #e7d6b7 !important; }
+/* rows: no own box, like .bb-control */
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #GlobalSettingsContainer :is(.GlobalSettingsElem, .styleElem) { background-image: none !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; }
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail #GlobalSettingsContainer .GlobalSettingsElem + .GlobalSettingsElem { border-top: 1px solid #d9c5a314 !important; }
+
+/* thin track line like .bb-range (layout of the jrow track unchanged) */
+#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu#GlobalCharacterMenu.cx-tabsrail .jrow-track { background: linear-gradient(to bottom, transparent calc(50% - 2.5px), #ffffff25 calc(50% - 2.5px), #ffffff25 calc(50% + 2.5px), transparent calc(50% + 2.5px)) !important; border: 0 !important; }

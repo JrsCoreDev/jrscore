@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSS load order = cascade order: tokens > base > components > screens > rtl > responsive (see docs/CSS_STRUCTURE.md) -->
+    <link rel="stylesheet" href="./css/obsidian_tokens.css?v=css-2b">
+    <link rel="stylesheet" href="./css/base.css?v=css-2b">
+    <link rel="stylesheet" href="./css/components.css?v=css-2b">
+    <link rel="stylesheet" href="./css/creator.css?v=css-2b">
+    <link rel="stylesheet" href="./css/selector.css?v=selector-cards-1">
+    <link rel="stylesheet" href="./css/spawn.css?v=css-2b">
+    <link rel="stylesheet" href="./css/language.css?v=css-2b">
+    <link rel="stylesheet" href="./jrs-i18n.css?v=css-2b">
+    <!-- LAST on purpose: the single responsive layer (scale tokens, stage, safe areas, overflow rules). -->
+    <link rel="stylesheet" href="./css/obsidian_components.css?v=selector-cards-1">
+    <link rel="stylesheet" href="./css/responsive.css?v=css-2c">
+    <link rel="stylesheet" href="./css/owner.css?v=own-4">
+    <link rel="stylesheet" href="./css/creator_tabs.css?v=tabs-1">
+    <script src="https://cfx-nui-jrs_core/translations/ar.js"></script>
+<script src="ui_scale.js?v=ui-1-r2"></script>
+    <script src="jrs-i18n.js?v=fixed-3-r2"></script>
+    <script src="locales/en.js?v=mpnpc-2-r2"></script>
+    <script src="locales/ar.js?v=mpnpc-2-r2"></script>
+    <script src="locales/own_en.js?v=fixed-3-r2"></script>
+    <script src="locales/own_ar.js?v=fixed-3-r2"></script>
+    <script src="locales/creator_en.js?v=cx-1-r2"></script>
+    <script src="locales/creator_ar.js?v=cx-1-r2"></script>
+    <script src="locales/creator_rdo_en.js?v=rdo-1-r2"></script>
+    <script src="locales/creator_rdo_ar.js?v=rdo-1-r2"></script>
+    <script src="locales/locale-helper.js?v=fixed-3-r2"></script>
+    <script src="jrs_dom.js"></script>
+    <script src="rdo_colors.js"></script>
+    <script src="script.js?v=mpnpc-2-r5"></script>
+    <script src="creator_tools.js?v=cx-4"></script>
+    <script src="creator_rdo.js?v=rdo-3"></script>
+    <script src="creator_simple.js?v=simple-4"></script>
+    <script src="creator_view.js?v=view-1"></script>
+    <script src="selector_menu.js?v=menu-3"></script>
+    <script src="scroll_ink.js?v=ink-1"></script>
+    <script src="creator_tabs.js?v=tabs-1"></script>
+</head>
+
+<body>
+
+    <!-- Spawn selection menu -->
+    <div id="SpawnMenu" class="hidden"></div>
+
+    <!-- Delete Outfit Menu Container-->
+    <div id="DeletionConfirmation" class="hidden" style="width: 100vw;
+    height: 100vh;
+    background-color: #000000eb;
+    z-index: 5;">
+
+    </div>
+
+    <!-- Global menu for editon of character appearance-->
+    <div id="GlobalCharacterMenu" class="hidden">
+
+        <div class="CharactersMenuContent">
+
+            <div class="CharactersMenuList">
+
+                <div class="title">
+                    <h1 data-i18n="character_edit_appearance" class="titleCharactersMenu">EDIT APPEARANCE</h1>
+                </div>
+
+                <div class="CharactersMenuElem">
+
+                    <div id="EditorTitleGlobSet">
+
+                        <img src="./img/icons/eye.png" alt="">
+                        <h2 data-i18n="appearance.globalSettings">Global Settings</h2>
+
+
+                    </div>
+
+                    <img src="img/separator.png" alt="" class="separatorEditor" id="GlobalSetSeparator">
+
+                    <div id="GlobalSettingsContainer">
+                    </div>
+
+                    <!-- body regions (Head / Face / Eyes / Mouth / Chest / Clothes / Legs): rendered by renderCreatorRegionTabs() in script.js, shown by the "Features" rail section -->
+                    <div id="cxRegions" class="cx-regions" role="tabpanel" hidden></div>
+
+                    <!-- <div id="EyeEditorTitle">
+
+                        <img src="./img/icons/variation_icon.png" alt="">
+                        <h2 data-i18n="character_eyes_settings">Eyes Settings</h2>
+
+
+                    </div>
+
+                    <img src="img/separator.png" alt="" class="separatorEditor" id="EyeSeparator">
+
+                    <div class="styleElemColour unselectable" id="EyeSettingsContainer">
+                    </div> -->
+
+                </div>
+
+            </div>
+
+            <div class="CharactersMenuInteraction">
+
+                <a href="#" id="SaveSecondChance" class="button hidden" data-i18n="ui.save">Save</a>
+
+                <div id="AppearanceActionRow">
+                    <a href="#" id="CancelAppearanceEditor" class="button action-button" aria-label="Back" data-i18n-aria="cx.aria.back">
+                        <span class="action-button-icon">↩</span>
+                        <span data-i18n="character_back" class="action-button-label">Back</span>
+                    </a>
+                    <a href="#" id="ResetAppearanceEditor" class="button action-button" aria-label="Reset" data-i18n-aria="cx.aria.reset">
+                        <span class="action-button-icon">↻</span>
+                        <span data-i18n="character_reset" class="action-button-label">Reset</span>
+                    </a>
+                    <a href="#" id="ContinueCreator" class="button action-button" aria-label="Next" data-i18n-aria="cx.aria.next">
+                        <span data-i18n="character_next" class="action-button-label">Next</span>
+                        <span class="action-button-icon">➜</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Body Part menu for character customisation-->
+    <div id="BodyPartsMenu" class="hidden">
+
+        <!-- Save Menu -->
+        <div id="saveCharacter" class="hidden">
+            <a class="button" data-i18n="ui.save">Save character</a>
+            <a class="button" data-i18n="ui.cancel">Cancel</a>
+        </div>
+
+    </div>
+
+    <!-- Loading screen handoff: only visible while Character Selection is ready
+         behind jrs_loadingscreen and the player may choose to skip it. -->
+    <!-- Loading after Play: same look as jrs_loadingscreen (local copies in ui/loading/) -->
+    <div id="CharacterLoadingOverlay" class="hidden" aria-hidden="true">
+        <video id="CharacterLoadingVideo" muted loop playsinline preload="none"></video>
+        <img id="CharacterLoadingBorder" alt="">
+        <div id="CharacterLoadingName"></div>
+        <div id="CharacterLoadingProgress">
+            <div id="CharacterLoadingText">LOADING...</div>
+            <div class="character-loading-row">
+                <div class="character-loading-track"><div id="CharacterLoadingFill"></div></div>
+                <div class="character-loading-icon"><span id="CharacterLoadingGlyph">&#10022;</span></div>
+            </div>
+            <div id="CharacterLoadingPercent">0%</div>
+            <div id="CharacterLoadingHint" class="hidden"></div>
+        </div>
+    </div>
+
+    <div id="LoadingScreenSkipOverlay" class="hidden" aria-hidden="true">
+        <button id="LoadingScreenSkipButton" type="button" data-i18n="character_skip">SKIP</button>
+        <div id="LoadingScreenSkipTimer" data-i18n="character_auto_continue_in_60s">AUTO CONTINUE IN 60s</div>
+    </div>
+
+    <div id="LanguageMenu" class="hidden" aria-hidden="true">
+        <div id="LanguageMenuContent">
+            <h1 data-i18n="language.title">Choose your language</h1>
+            <p data-i18n="character_this_is_the_language_the_whole" class="languageSubtitle" dir="ltr">This is the language the whole server will speak to you in.</p>
+            <p class="languageSubtitle" dir="rtl" lang="ar" data-jrs-ar="text_2a0fba60b67d5614">Choose the language used by the server.</p>
+            <img src="img/separator.png" alt="" class="separatorLanguage">
+            <div id="LanguageOptions"></div>
+            <div id="LanguageMenuActions" hidden>
+                <a href="#" id="CloseLanguageMenu" class="button" role="button" aria-label="Close" title="Close" data-i18n-aria="ui.close">Close</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Editor Menu -->
+    <div id="EditorMenu" class="hidden">
+
+        <div id="EditorMenuContent">
+
+            <div id="EditorMenuList">
+
+                <div class="title">
+                    <h1 id="titleEditorMenu"></h1>
+                </div>
+
+                <div id="EditorMenuElemList">
+
+                </div>
+
+                <!-- Eye colour of the Eyes editor: INSIDE the left panel -->
+    <div id="TintSettings" class="hidden">
+
+        <div class="ContextTitle">
+
+            <img src="./img/icons/variation_icon.png" alt="">
+            <h2 data-i18n="appearance.eyeSettings">Eyes colour settings</h2>
+
+        </div>
+
+        <img src="img/separator.png" alt="" class="separator">
+
+        <div id="ContextSettingsEyes" style="width: 80%;">
+
+        </div>
+
+    </div>
+
+
+
+            </div>
+
+            <div class="cx-camera-slot cx-camera-dock" role="group"></div>
+            <div id="EditorMenuInteraction">
+                <a href="#" id="CancelCharEditor" class="button" data-i18n="ui.back">Back</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Editor Menu -->
+    <div id="CharactersMenu" class="hidden">
+
+        <div class="CharactersMenuContent">
+
+            <div class="CharactersMenuList">
+
+                <div class="title">
+                    <h1 data-i18n="character_character" class="titleCharactersMenu">CHARACTER</h1>
+                </div>
+
+                <div class="CharactersMenuElem">
+
+                    <div id="EditorTitle" class="EditorTitle">
+
+                        <img src="./img/icons/eye.png" alt="">
+                        <h2 data-i18n="charSelect.characterInfo">Character info</h2>
+
+                        <button type="button" id="OpenLanguageMenu" class="editor-language-button hidden" data-i18n-title="language.change" title="Change language" aria-label="Change language" data-i18n-aria="cx.aria.language">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path d="M3 12h18"></path>
+                                <path d="M12 3c2.8 2.7 4.3 6 4.3 9s-1.5 6.3-4.3 9c-2.8-2.7-4.3-6-4.3-9s1.5-6.3 4.3-9z"></path>
+                            </svg>
+                            <span id="OpenLanguageMenuLabel">EN</span>
+                        </button>
+
+                    </div>
+
+                    <img src="img/separator.png" alt="" class="separatorEditor">
+
+
+                    <div class="characterNameDiv cx-field-row" id="NameContainer">
+                        <div class="cx-field">
+                            <label for="characterName" class="cx-flabel" data-i18n="cx.f.first">First name</label>
+                            <input data-i18n-placeholder="cx.f.first_ph" type="text" id="characterName" required class="inputText" placeholder="e.g. John"
+                                maxlength="25" autocomplete="off" spellcheck="false">
+                            <p class="cx-fmsg" id="cxMsgName" role="status" aria-live="polite"></p>
+                        </div>
+                        <div class="cx-field">
+                            <label for="characterSurname" class="cx-flabel" data-i18n="cx.f.last">Last name</label>
+                            <input data-i18n-placeholder="cx.f.last_ph" type="text" id="characterSurname" required class="inputText" placeholder="e.g. Marston"
+                                maxlength="25" autocomplete="off" spellcheck="false">
+                            <p class="cx-fmsg" id="cxMsgSurname" role="status" aria-live="polite"></p>
+                        </div>
+                    </div>
+
+                    <div class="characterNameDiv cx-field-row" id="CharacterProfileContainer">
+                        <div class="cx-field">
+                            <label for="characterTitle" class="cx-flabel" data-i18n="cx.f.nick">Nickname</label>
+                            <input data-i18n-placeholder="cx.f.nick_ph" type="text" id="characterTitle" required class="inputText" placeholder="How people call you"
+                                maxlength="25" autocomplete="off" spellcheck="false">
+                            <p class="cx-fmsg" id="cxMsgNick" role="status" aria-live="polite"></p>
+                        </div>
+                    </div>
+
+                    <div class="styleElem typeTwo unselectable" id="sex_selector">
+                    </div>
+
+                    <div id="BirthdayContainer" class="characterDateField">
+                        <label data-i18n="character_date_of_birth">Date of Birth</label>
+                        <div class="characterDateSelects">
+                            <div class="customDropdown" id="characterBirthDayDropdown">
+                                <button type="button" class="customDropdownToggle inputTextThree" id="characterBirthDayButton">--</button>
+                                <div class="customDropdownList hidden" id="characterBirthDayList"></div>
+                            </div>
+                            <div class="customDropdown" id="characterBirthMonthDropdown">
+                                <button type="button" class="customDropdownToggle inputTextThree" id="characterBirthMonthButton">--</button>
+                                <div class="customDropdownList hidden" id="characterBirthMonthList"></div>
+                            </div>
+                            <div class="customDropdown" id="characterBirthYearDropdown">
+                                <button type="button" class="customDropdownToggle inputTextThree" id="characterBirthYearButton">----</button>
+                                <div class="customDropdownList hidden" id="characterBirthYearList"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cx-field cx-field-lore" id="LoreContainer">
+                        <label for="characterLore" class="cx-flabel" data-i18n="cx.f.story">Story</label>
+                        <textarea id="characterLore" required class="inputTextarea" rows="4"
+                            placeholder="Tell your character's story" data-i18n-placeholder="cx.f.story_ph" maxlength="400"></textarea>
+                        <p class="cx-fmsg" id="cxMsgLore" role="status" aria-live="polite"></p>
+                    </div>
+
+                    <div id="PedTitle">
+
+                        <img src="./img/icons/pen.png" alt="">
+                        <h2 data-i18n="charCreation.playAsAPed">Ped settings</h2>
+
+                    </div>
+
+                    <img src="img/separator.png" alt="" class="separatorEditor" id="PedSeparator">
+
+                    <div class="styleElem typeTwo unselectable" id="ped_selector">
+                    </div>
+
+                    <a href="#" id="SelectPed" class="button"
+                        style="width: 100%;padding-top: 15px;padding-bottom: 15px;font-family: 'Hapna';" data-i18n="charCreation.selectPed">Select ped</a>
+
+                </div>
+
+            </div>
+
+            <div class="CharactersMenuInteraction">
+
+                <a href="#" id="NextChar" class="button" data-i18n="character_next">Next</a>
+                <a href="#" id="CancelCharCreation" class="button" data-i18n="ui.cancel">Cancel</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PED Selection menu -->
+    <div id="PedSelectionMenu" class="hidden">
+
+        <div id="PedSelectionMenuContent">
+
+            <div id="PedSelectionMenuList">
+
+                <div class="title">
+                    <h1 id="titlePedSelectionMenu" data-i18n="pedSelection.title">PED SELECTION</h1>
+                </div>
+
+                <div id="PedSelectionMenuElemList">
+
+                    <input type="text" id="searchPed" class="inputTextGlob" placeholder="Search ped..."
+                        data-i18n-placeholder="placeholders.searchPed" maxlength="25" style="margin-top: 10px;">
+
+
+                    <img src="img/separator.png" alt="" class="separatorEditor">
+
+                    <div id="PedListContainer">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="cx-camera-slot cx-camera-dock" role="group"></div>
+            <div id="PedSelectionMenuInteraction">
+                <a href="#" id="CancelPedSelection" class="button" data-i18n="ui.back">Back</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Global menu for character customisation-->
+    <div id="OutfitMenu" class="hidden">
+
+        <div id="OutfitMenuContent">
+
+            <div id="OutfitMenuList">
+                <div id="title">
+                    <h1 id="OutfitMenuTitle" data-i18n="character_hair_barber">HAIR & BARBER</h1>
+                </div>
+
+                <!-- Categories Container -->
+                <div id="Categories">
+
+                </div>
+
+                <img src="img/separator.png" alt="" class="separator" id="OutfitCategorySeparator">
+
+                <div id="SelectedOutfitSection" class="hidden"></div>
+
+                <!-- Clothing / barber areas as rows INSIDE the panel (replaced the floating body pins) -->
+                <div id="ClothingBodySelector" class="cx-group-rows hidden" role="group">
+                    <div id="clothingPinContainer" class="cx-group-list"></div>
+                </div>
+                <div id="BarberBodySelector" class="cx-group-rows hidden" role="group">
+                    <div id="barberPinContainer" class="cx-group-list"></div>
+                </div>
+
+                <!-- Items Container -->
+                <div id="StyleProperties">
+
+                </div>
+
+                <!-- Moved into the selected clothing/barber item by script.js. -->
+                <div id="InlineItemSettings" class="hidden"></div>
+
+                <!-- Variation / tint of the selected item: INSIDE the left panel (moved from a right-hand panel) -->
+    <div id="VariationSettings" class="hidden">
+
+        <div class="ContextTitle">
+
+            <img src="./img/icons/variation_icon.png" alt="">
+            <h2 data-i18n="variation.title">Variation settings</h2>
+
+        </div>
+
+        <img src="img/separator.png" alt="" class="separator">
+
+        <div id="VariationContextSettings" class="ContextSettings">
+
+            <div class="ContextElem" id="varSlider">
+
+                <p data-i18n="character_var">Var - <span id="actualVar">2756</span></p>
+
+                <div>
+
+                    <a onclick="VALUE" id="left_arrow" class="arrow"><img src="./img/arrow.png" alt=""></a>
+                    <input type="range" name="Variation" id="rangeContext">
+                    <a onclick="VALUE" id="right_arrow" class="arrow"><img src="./img/arrow.png" alt=""></a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+        <img src="img/separator_down.png" alt="" class="separator" id="separator_var"
+            style="margin-bottom: 0;">
+
+        <div id="ContextSettingsAdvanced" class="hidden"></div>
+
+        <img src="img/separator_down.png" alt="" class="separator hidden" id="separator_colour"
+            style="margin-bottom: 0;">
+
+        <div id="VariationTintList" class="ContextSettings TintList"></div>
+
+    </div>
+
+
+            </div>
+
+            <div class="cx-camera-slot cx-camera-dock" role="group"></div>
+            <div id="OutfitMenuInteraction">
+                <a href="#" id="CancelOutfit" class="button" data-i18n="ui.back">Back</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Creator view controls: the SHARED camera strip (.jcam, same markup/CSS as jrs_clothing + jrs_barber; see _dev/CAMERA_CONTROLS_SPEC.md). Only shown while editing a character. -->
+    <div id="CreatorPlayerControls" class="jcam hidden" role="group" aria-label="Character view controls" data-i18n-aria="cx.aria.view_controls">
+        <div class="jcam-icons">
+            <button type="button" class="jcam-btn" data-view-action="rotateLeft" data-i18n-title="character_rotate_left" title="Rotate Left" aria-label="Rotate Left" data-i18n-aria="cx.aria.rot_l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 3v5h5"/></svg></button>
+            <button type="button" class="jcam-btn" data-view-action="rotateRight" data-i18n-title="character_rotate_right" title="Rotate Right" aria-label="Rotate Right" data-i18n-aria="cx.aria.rot_r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 3v5h-5"/></svg></button>
+            <button type="button" class="jcam-btn" data-view-action="zoomIn" data-i18n-title="character_zoom_in" title="Zoom In" aria-label="Zoom In" data-i18n-aria="cx.aria.zoom_in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button type="button" class="jcam-btn" data-view-action="zoomOut" data-i18n-title="character_zoom_out" title="Zoom Out" aria-label="Zoom Out" data-i18n-aria="cx.aria.zoom_out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="jcam-btn" data-view-action="moveUp" data-i18n-title="character_move_up" title="Move Up" aria-label="Move Up" data-i18n-aria="cx.aria.cam_up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+            <button type="button" class="jcam-btn" data-view-action="moveDown" data-i18n-title="character_move_down" title="Move Down" aria-label="Move Down" data-i18n-aria="cx.aria.cam_down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <button type="button" class="jcam-btn" data-view-action="panLeft" data-i18n-title="character_pan_left" title="Move Left" aria-label="Move Left" data-i18n-aria="cx.aria.pan_l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button type="button" class="jcam-btn" data-view-action="panRight" data-i18n-title="character_pan_right" title="Move Right" aria-label="Move Right" data-i18n-aria="cx.aria.pan_r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button type="button" class="jcam-btn jcam-reset" data-view-action="reset" data-i18n-title="character_reset_view" title="Reset View" aria-label="Reset View" data-i18n-aria="cx.aria.reset_view"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></svg></button>
+        </div>
+        <div class="jcam-focus">
+            <button type="button" class="jcam-chip" data-view-focus="head" data-i18n="character_head" data-i18n-title="character_head" title="Head" aria-label="Head" data-i18n-aria="cx.aria.f_head">Head</button>
+            <button type="button" class="jcam-chip" data-view-focus="face" data-i18n="character_face" data-i18n-title="character_face" title="Face" aria-label="Face" data-i18n-aria="cx.aria.f_face">Face</button>
+            <button type="button" class="jcam-chip" data-view-focus="torso" data-i18n="character_torso" data-i18n-title="character_torso" title="Torso" aria-label="Torso" data-i18n-aria="cx.aria.f_torso">Torso</button>
+            <button type="button" class="jcam-chip" data-view-focus="hands" data-i18n="character_hands" data-i18n-title="character_hands" title="Hands" aria-label="Hands" data-i18n-aria="cx.aria.f_hands">Hands</button>
+            <button type="button" class="jcam-chip" data-view-focus="waist" data-i18n="character_waist" data-i18n-title="character_waist" title="Waist" aria-label="Waist" data-i18n-aria="cx.aria.f_waist">Waist</button>
+            <button type="button" class="jcam-chip" data-view-focus="legs" data-i18n="character_legs" data-i18n-title="character_legs" title="Legs" aria-label="Legs" data-i18n-aria="cx.aria.f_legs">Legs</button>
+            <button type="button" class="jcam-chip" data-view-focus="boots" data-i18n="character_boots" data-i18n-title="character_boots" title="Boots" aria-label="Boots" data-i18n-aria="cx.aria.f_boots">Boots</button>
+            <button type="button" class="jcam-chip" data-view-focus="fullbody" data-i18n="character_full_body" data-i18n-title="character_full_body" title="Full Body" aria-label="Full Body" data-i18n-aria="cx.aria.f_full">Full Body</button>
+        </div>
+    </div>
+
+    <!-- Camera settings menu for character customisation-->
+    <div id="CameraSettings" class="hidden">
+
+        <div id="CamTitle">
+
+            <img src="./img/icons/camera_icon.png" alt="">
+            <h2 data-i18n="camera.title">Camera position</h2>
+
+        </div>
+
+        <img src="img/separator.png" alt="" class="separator">
+
+        <div id="CameraContextSettings" class="ContextSettings CameraList">
+
+        </div>
+
+    </div>
+
+
+    <script src="nui://jrs_core/html/jrs-pad.js"></script>
+</body>
+
+</html>

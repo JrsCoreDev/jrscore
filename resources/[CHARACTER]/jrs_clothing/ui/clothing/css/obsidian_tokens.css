@@ -1,0 +1,118 @@
+/* jrs_clothing "Obsidian" design tokens - load this file FIRST.
+ *
+ * Near-black interiors with the jrs_stores neutral greys. No yellow or
+ * any other warm accent: selection, focus rings, primary buttons and the cart
+ * total all use the light neutral (--ob-accent). Panel / tab / slot art lives in
+ * ../ink-theme/ (black brush-ink frame, grey brush-stroke tabs).
+ */
+:root {
+    /* surfaces */
+    --ob-bg: #0b0a09;
+    --ob-surface: #121110;
+    --ob-surface-2: #1a1918;
+    --ob-grey-1: #292929;
+    --ob-grey-2: #4a4a4a;
+
+    /* hairlines */
+    --ob-line: rgba(255, 255, 255, .08);
+    --ob-line-strong: rgba(255, 255, 255, .16);
+
+    /* text */
+    --ob-text: #f2eee7;
+    --ob-muted: #c4c0b8;
+    --ob-dim: #8d8a84;
+
+    /* the one accent: light neutral */
+    --ob-accent: #d8d2c8;
+    --ob-accent-ink: #141414;
+
+    /* status (kept desaturated and away from yellow) */
+    --ob-ok: #c4c0b8;
+    --ob-warn: #c4c0b8;
+    --ob-danger: #c4c0b8;
+
+    /* shape and type */
+    --ob-radius: 2px;
+    --ob-font-title: Georgia, 'Times New Roman', serif;
+    --ob-font-ui: Arial, Helvetica, sans-serif;
+
+    /* art (relative to the stylesheet that uses them: css/obsidian.css) */
+    --ob-art-panel: url("../ink-theme/fx-panel-plain.png");
+    --ob-art-tab: url("../ink-theme/tab.png");
+    --ob-art-tab-on: url("../ink-theme/tab-active.png");
+    --ob-art-card: url("../ink-theme/card.png");
+    --ob-art-card-on: url("../ink-theme/card-active.png");
+    --ob-art-slot: url("../ink-theme/fx-slot.png");
+    --ob-art-slot-on: url("../ink-theme/fx-slot-active.png");
+
+    /* motion */
+    --ob-dur: 160ms;
+    --ob-ease: cubic-bezier(.2, .7, .2, 1);
+}
+/* ===== SHARED TOKENS (byte-identical in jrs_character, jrs_clothing, jrs_barber) ===== */
+:root {
+    /* colour */
+    --ob-bg: #0b0a09;
+    --ob-surface: #121110;
+    --ob-surface-2: #1a1816;
+    --ob-grey-1: #292929;
+    --ob-grey-2: #4a4a4a;
+    --ob-line: rgba(255, 255, 255, .08);
+    --ob-line-strong: rgba(255, 255, 255, .16);
+    --ob-text: #f2eee7;
+    --ob-muted: #c4c0b8;
+    --ob-dim: #8d8a84;
+    --ob-accent: #d8d2c8;
+    --ob-accent-ink: #141414;
+    --ob-ok: #c4c0b8;
+    --ob-warn: #c4c0b8;
+    --ob-danger: #c4c0b8;
+    --ob-dim-modal: rgba(0, 0, 0, .4);
+    /* art (each resource keeps its own copy in ../ink-theme/) */
+    --ob-art-panel: url("../ink-theme/fx-panel-plain.png");
+    --ob-art-tab: url("../ink-theme/tab.png");
+    --ob-art-tab-on: url("../ink-theme/tab-active.png");
+    --ob-art-card: url("../ink-theme/card.png");
+    --ob-art-card-on: url("../ink-theme/card-active.png");
+    --ob-art-slot: url("../ink-theme/fx-slot.png");
+    --ob-art-slot-on: url("../ink-theme/fx-slot-active.png");
+    /* type */
+    --ob-font-title: Georgia, 'Times New Roman', serif;
+    --ob-font-ui: Arial, Helvetica, sans-serif;
+    --ob-font-ar: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+    --ob-fs-xs: max(14px, calc(14 * var(--ui-u, 1px)));
+    --ob-fs-sm: max(14px, calc(15 * var(--ui-u, 1px)));
+    --ob-fs-md: max(14px, calc(17 * var(--ui-u, 1px)));
+    --ob-fs-lg: max(16px, calc(20 * var(--ui-u, 1px)));
+    --ob-fs-xl: max(18px, calc(26 * var(--ui-u, 1px)));
+    --ob-fs-2xl: max(18px, calc(28 * var(--ui-u, 1px)));
+    --ob-ls-label: .1em;
+    --ob-ls-btn: .06em;
+    --ob-ls-title: .04em;
+    /* spacing scale */
+    --ob-sp-1: calc(4 * var(--ui-u, 1px));
+    --ob-sp-2: calc(8 * var(--ui-u, 1px));
+    --ob-sp-3: calc(12 * var(--ui-u, 1px));
+    --ob-sp-4: calc(16 * var(--ui-u, 1px));
+    --ob-sp-5: calc(24 * var(--ui-u, 1px));
+    --ob-sp-6: calc(32 * var(--ui-u, 1px));
+    --ob-pad-panel-y: calc(30 * var(--ui-u, 1px));
+    --ob-pad-panel-x: calc(22 * var(--ui-u, 1px));
+    --ob-gap-row: calc(8 * var(--ui-u, 1px));
+    /* control heights (34px minimum) */
+    --ob-h-sm: max(34px, calc(34 * var(--ui-u, 1px)));
+    --ob-h-md: max(34px, calc(40 * var(--ui-u, 1px)));
+    --ob-h-lg: max(34px, calc(48 * var(--ui-u, 1px)));
+    --ob-h-row: max(34px, calc(54 * var(--ui-u, 1px)));
+    /* shape */
+    --ob-radius: 2px;
+    --ob-border: 1px solid var(--ob-line-strong);
+    --ob-border-on: 1px solid var(--ob-accent);
+    --ob-focus: 2px solid var(--ob-accent);
+    --ob-sb-w: 6px;
+    /* motion (<= 160ms) */
+    --ob-dur: 120ms;
+    --ob-dur-slow: 160ms;
+    --ob-ease: cubic-bezier(.2, .7, .2, 1);
+}
+/* ===== END SHARED TOKENS ===== */

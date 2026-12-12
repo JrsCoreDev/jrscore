@@ -1,0 +1,2 @@
+-- Copyright (c) JRS. Language functions come from @jrs_core/shared/jrs_lang.lua.
+-- Legacy locale tables are registered as canonical language packs in shared/wagon_locale.lua.
