@@ -6,7 +6,8 @@
 
 - RedM server artifacts with OneSync enabled.
 - MySQL/MariaDB and a UTF-8 database.
-- A Cfx server license key and the bundled framework dependencies.
+- A Cfx server license key, Steam Web API key and the bundled framework dependencies.
+- Steam and Discord running for players, as required by the default Core settings.
 - The asset-pack runtime requirements declared by the appearance resources.
 
 ## Install the latest source
@@ -66,12 +67,12 @@ and standalone integration. Use a database account with the required schema
 privileges during installation. Existing databases need the upgrade procedure,
 not a fresh-schema import as a substitute for migration.
 
-## txAdmin recipe
+## txAdmin installation
 
-[recipe/jrscore.yaml](../recipe/jrscore.yaml) is the existing upstream **v1.2.4-pinned**
-installer. It downloads that release's archives and SQL, rather than the newest
-files on `main`. Use the manual source steps above for this resource collection.
-Do not assume a version-pinned recipe includes later source changes.
+Use the [stable txAdmin recipe](TXADMIN.md) for a new server. It downloads the
+published JrsCoreDev release and prepares the database and configuration from
+your setup values. The [download guide](DOWNLOADS.md) explains release ZIPs
+and the development source.
 
 ## Verify the setup
 

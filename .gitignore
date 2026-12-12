@@ -30,3 +30,6 @@ console.log
 *.flattened-broken
 *.tmp
 /logs/
+__pycache__/
+*.pyc
+/release-assets/

@@ -31,9 +31,9 @@ Config.Onesync = true
 
 Config.Info_print = false
 
--- Require an issued jrs_idcard for every new job assignment (including admins).
+-- Optional: require an issued jrs_idcard for new job assignments (including admins).
 -- Unemployed remains available for firing/quitting. Existing jobs are not removed.
-Config.JobIdentity = { Required = true }
+Config.JobIdentity = { Required = false } -- Enable after installing an ID-card issuing resource.
 -- Character slots every player starts with. This is the default only: a slot
 -- count granted to one player with /addchar is stored in users.chars_override
 -- and is never touched by this value. On boot, every player WITHOUT such an
@@ -3505,4 +3505,3 @@ Config.InputWheel.SubstitutesBySignature.HD = Config.InputWheel.SubstitutesBySig
 end
 
 end
-

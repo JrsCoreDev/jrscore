@@ -1,30 +1,47 @@
 <div align="center">
 
-<img src=".github/assets/jrs-alomary.svg" alt="JRS Core" width="100%">
+<img src=".github/assets/jrs-alomary.svg" alt="jrs_core — RedM framework" width="100%">
 
 # JRS Core
 
-**RedM roleplay resources. One core, one visual style.**
+**Build your RedM server with one connected framework.**
 
-English and Arabic interfaces · Shared character and inventory services · Editable source
+Free source · 14 JRS resources · English + Arabic · Lua / JavaScript
 
-[Install](docs/INSTALLATION.md) · [Browse resources](docs/RESOURCES.md) · [Download ZIP](https://github.com/JrsCoreDev/jrscore/archive/refs/heads/main.zip) · [Issues](https://github.com/JrsCoreDev/jrscore/issues)
+<a href="docs/TXADMIN.md"><img src=".github/assets/install-txadmin.svg" alt="Install with txAdmin" width="180"></a>
+<a href="https://github.com/JrsCoreDev/jrscore/releases/latest/download/jrscore.zip"><img src=".github/assets/download.svg" alt="Download ZIP" width="180"></a>
+<a href="docs/INSTALLATION.md"><img src=".github/assets/documentation.svg" alt="Documentation" width="180"></a>
+<a href="https://github.com/JrsCoreDev/jrscore/issues"><img src=".github/assets/support.svg" alt="Get Support" width="180"></a>
 
 </div>
 
-## About the pack
+## Welcome to JRS Core
 
-Resource collection maintained by **JRS-Alomary** ([JrsCoreDev](https://github.com/JrsCoreDev)), built around [JRS Core](https://github.com/JRS-CORE/jrscore).
+JRS Core brings accounts, characters, inventory, appearance, stores and economy
+into one RedM resource collection. Shared services keep character state, money,
+permissions and language consistent across the pack. Each resource includes an
+English setup guide and its own configuration.
 
-JRS Core brings the framework, character flow, inventory and supporting gameplay
-resources into one repository. Each resource keeps its own configuration,
-manifest and English README so you can understand what it needs before using it.
+Maintained by [JrsCoreDev](https://github.com/JrsCoreDev). Project and component
+attributions are listed in [Credits](CREDITS.md).
 
-- Shared core services for character state, money, permissions, UI and language.
-- English and Arabic interfaces, with RTL layouts where supported.
-- A matching dark image-based interface across the updated stores and menus.
-- Free Editions of the clothing, barber and weapon stores with their scope explained in each README.
-- A consolidated base SQL file for fresh installations; resource-specific schemas remain alongside their scripts.
+## Download and install
+
+| Start here | What you receive |
+| --- | --- |
+| **[Install with txAdmin](docs/TXADMIN.md)** | The versioned pack, database setup and generated server configuration. Recommended for a new server. |
+| **[Download ZIP](https://github.com/JrsCoreDev/jrscore/releases/latest/download/jrscore.zip)** | The latest published pack with resources, SQL, configuration template and English guides. |
+| [Release notes](https://github.com/JrsCoreDev/jrscore/releases/latest) | Version details and the SHA-256 checksum file. |
+| [Latest source](https://github.com/JrsCoreDev/jrscore/archive/refs/heads/main.zip) | The development branch for contributors and manual integration. |
+
+For txAdmin, choose **Remote URL Template** and paste:
+
+```text
+https://raw.githubusercontent.com/JrsCoreDev/jrscore/main/recipe/jrscore.yaml
+```
+
+Follow the [txAdmin guide](docs/TXADMIN.md) for requirements and setup.
+Existing servers should use the [upgrade guide](docs/UPGRADING.md).
 
 ## Included JRS resources
 
@@ -69,38 +86,22 @@ The existing optional `jrs_updater` resource is also retained. Dependencies and
 CFX base resources live alongside the JRS collection; they are not included in
 the count above. Their own notices and licenses are preserved.
 
-## Get started
-
-1. Download the repository or clone `https://github.com/JrsCoreDev/jrscore.git`.
-2. Set up RedM/OneSync and a UTF-8 MySQL/MariaDB database.
-3. For a fresh server, import [sql/jrscore.sql](sql/jrscore.sql), then configure
-   your private server settings and use the documented startup order.
-4. Configure the resources for your server and test character creation,
-   inventory and one purchase before opening to players.
-
-The [installation guide](docs/INSTALLATION.md) explains the full order, database
-setup and the difference between the latest source and the version-pinned
-txAdmin recipe. Existing servers should follow [the upgrade notes](docs/UPGRADING.md).
-
 ## Interface previews
 
 <img src=".github/assets/weapons-en.png" alt="JRS weapon store in English" width="440">
 <img src=".github/assets/lottery-en.png" alt="JRS lottery in English" width="300">
 
-These previews show the interface artwork; the game world is rendered by RedM.
+The previews show interface artwork. The game world is rendered by RedM.
 
-## Documentation and support
+## Documentation and community
 
-- [Installation and startup](docs/INSTALLATION.md)
-- [Resource and configuration directory](docs/RESOURCES.md)
-- [Upgrading and existing data](docs/UPGRADING.md)
-- [Known integration limits](docs/KNOWN_ISSUES.md)
-- [Contributing](CONTRIBUTING.md) · [Credits](CREDITS.md) · [Security](SECURITY.md)
-- [Report an issue](https://github.com/JrsCoreDev/jrscore/issues)
+- [Installation](docs/INSTALLATION.md) · [txAdmin setup](docs/TXADMIN.md) · [Downloads](docs/DOWNLOADS.md)
+- [Resource directory](docs/RESOURCES.md) · [Upgrading](docs/UPGRADING.md) · [Known limits](docs/KNOWN_ISSUES.md)
+- [Report a bug or request a feature](https://github.com/JrsCoreDev/jrscore/issues)
+- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## License
 
-JRS project code is distributed under [GNU GPL v3](LICENSE). Keep the license
-and original component attributions when sharing changes. Third-party libraries
-and assets retain their own notices and rights. JRS Core is an independent
+JRS project code is distributed under [GNU GPL v3](LICENSE). Third-party code
+and artwork retain their original notices and rights. JRS Core is an independent
 project and is not endorsed by Rockstar Games.

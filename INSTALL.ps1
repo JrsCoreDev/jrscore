@@ -86,6 +86,7 @@ Write-Host ''
 Write-Host '[3/3] server.cfg' -ForegroundColor Cyan
 $license = Ask 'Cfx.re license key (https://portal.cfx.re)' 'changeme'
 $slots = Ask 'Max players' '48'
+$steamKey = Ask 'Steam Web API key (https://steamcommunity.com/dev/apikey)' 'none'
 $cfgPath = Join-Path $target 'server.cfg'
 if (Test-Path -LiteralPath $cfgPath) {
     Copy-Item -LiteralPath $cfgPath -Destination ($cfgPath + '.before_jrscore') -Force
@@ -97,6 +98,8 @@ $cfg = Get-Content -LiteralPath (Join-Path $here 'server.cfg') -Raw -Encoding UT
 $cfg = $cfg.Replace('{{serverEndpoints}}', "endpoint_add_tcp `"0.0.0.0:30120`"`nendpoint_add_udp `"0.0.0.0:30120`"")
 $cfg = $cfg.Replace('{{dbConnectionString}}', $conn)
 $cfg = $cfg.Replace('{{maxClients}}', $slots)
+$cfg = $cfg.Replace('{{steam_webApiKey}}', $steamKey)
+$cfg = $cfg.Replace('{{serverName}}', 'JRS Core')
 $cfg = $cfg.Replace('{{svLicense}}', $license)
 $cfg = $cfg.Replace('{{addPrincipalsMaster}}', '# add_principal identifier.fivem:YOUR_ID group.admin')
 $cfg = $cfg.Replace('{{recipeName}}', 'JRS Core').Replace('{{recipeAuthor}}', 'JRS TEAM')

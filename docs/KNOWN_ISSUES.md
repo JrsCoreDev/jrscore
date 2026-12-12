@@ -28,3 +28,9 @@ Static source and documentation checks do not execute RedM natives or a live
 database. Resource-specific tests and acceptance steps are documented alongside
 the source. Check game rendering, appearance, NPC placement and fresh/existing
 database flows in your deployment environment.
+
+## Optional identity-card integration
+
+Job identity checks are disabled in the public defaults because an ID-card
+issuing resource is not bundled. Install and configure an issuer before enabling
+`Config.JobIdentity.Required`. A compatibility table alone cannot issue cards.
