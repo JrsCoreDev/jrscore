@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="title desc">
+  <title id="title">JRS-Alomary — RedM resource collection</title>
+  <desc id="desc">14 JRS resources, English and Arabic, Lua and JavaScript.</desc>
+  <defs>
+    <radialGradient id="paper"><stop stop-color="#20201b"/><stop offset="1" stop-color="#0a0b0a"/></radialGradient>
+    <linearGradient id="ink" x2="1" y2="1"><stop stop-color="#ece6d8"/><stop offset="1" stop-color="#b3ad9f"/></linearGradient>
+  </defs>
+  <path fill="#080908" d="M0 0h1280v400H0z"/>
+  <path fill="url(#paper)" d="M21 21L1257 17l5 366-1241-6z"/>
+  <path d="M52 99V52h1176v47M52 301v47h1176v-47" fill="none" stroke="#9e9785" stroke-width="1" opacity=".45"/>
+  <path d="M85 111h1110M85 289h1110" stroke="#9e9785" opacity=".25"/>
+  <g text-anchor="middle" font-family="Arial, sans-serif" fill="#b5b0a4">
+    <text x="640" y="84" font-size="14" letter-spacing="6">REDM · JRS CORE RESOURCE COLLECTION</text>
+    <text x="640" y="204" fill="url(#ink)" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="88" letter-spacing="5">JRS-ALOMARY</text>
+    <text x="640" y="247" font-size="18" letter-spacing="2">One core. One style. Clear guides.</text>
+    <text x="640" y="324" font-size="13" letter-spacing="3">14 JRS RESOURCES   ·   ENGLISH + ARABIC   ·   LUA / JAVASCRIPT</text>
+  </g>
+  <path d="M640 102l8 8-8 8-8-8zM640 281l8 8-8 8-8-8z" fill="#bdb6a6"/>
+</svg>

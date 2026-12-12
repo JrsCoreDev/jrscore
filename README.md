@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src=".github/assets/banner.png" alt="JRS Core" width="100%">
+<img src=".github/assets/jrs-alomary.svg" alt="JRS Core" width="100%">
 
 # JRS Core
 
