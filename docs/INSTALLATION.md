@@ -11,7 +11,7 @@
 
 ## Install the latest source
 
-1. Download [the main branch ZIP](https://github.com/jrsmatrex/jrscore/archive/refs/heads/main.zip)
+1. Download [the main branch ZIP](https://github.com/JrsCoreDev/jrscore/archive/refs/heads/main.zip)
    or clone the repository. Extract it before copying files.
 2. Copy `resources` into your server data folder. Keep bracketed category
    folders and exact resource names. Use one copy of each resource.

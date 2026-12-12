@@ -8,13 +8,13 @@
 
 English and Arabic interfaces · Shared character and inventory services · Editable source
 
-[Install](docs/INSTALLATION.md) · [Browse resources](docs/RESOURCES.md) · [Download ZIP](https://github.com/jrsmatrex/jrscore/archive/refs/heads/main.zip) · [Issues](https://github.com/jrsmatrex/jrscore/issues)
+[Install](docs/INSTALLATION.md) · [Browse resources](docs/RESOURCES.md) · [Download ZIP](https://github.com/JrsCoreDev/jrscore/archive/refs/heads/main.zip) · [Issues](https://github.com/JrsCoreDev/jrscore/issues)
 
 </div>
 
 ## About the pack
 
-Resource collection maintained by **JRS-Alomary** ([jrsmatrex](https://github.com/jrsmatrex)), built around [JRS Core](https://github.com/JRS-CORE/jrscore).
+Resource collection maintained by **JRS-Alomary** ([JrsCoreDev](https://github.com/JrsCoreDev)), built around [JRS Core](https://github.com/JRS-CORE/jrscore).
 
 JRS Core brings the framework, character flow, inventory and supporting gameplay
 resources into one repository. Each resource keeps its own configuration,
@@ -71,7 +71,7 @@ the count above. Their own notices and licenses are preserved.
 
 ## Get started
 
-1. Download the repository or clone `https://github.com/jrsmatrex/jrscore.git`.
+1. Download the repository or clone `https://github.com/JrsCoreDev/jrscore.git`.
 2. Set up RedM/OneSync and a UTF-8 MySQL/MariaDB database.
 3. For a fresh server, import [sql/jrscore.sql](sql/jrscore.sql), then configure
    your private server settings and use the documented startup order.
@@ -96,7 +96,7 @@ These previews show the interface artwork; the game world is rendered by RedM.
 - [Upgrading and existing data](docs/UPGRADING.md)
 - [Known integration limits](docs/KNOWN_ISSUES.md)
 - [Contributing](CONTRIBUTING.md) · [Credits](CREDITS.md) · [Security](SECURITY.md)
-- [Report an issue](https://github.com/jrsmatrex/jrscore/issues)
+- [Report an issue](https://github.com/JrsCoreDev/jrscore/issues)
 
 ## License
 

@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Documentation
-    url: https://github.com/jrsmatrex/jrscore/blob/main/docs/INSTALLATION.md
+    url: https://github.com/JrsCoreDev/jrscore/blob/main/docs/INSTALLATION.md
     about: Installation, startup order and resource configuration guides.
   - name: Resource directory
-    url: https://github.com/jrsmatrex/jrscore/blob/main/docs/RESOURCES.md
+    url: https://github.com/JrsCoreDev/jrscore/blob/main/docs/RESOURCES.md
     about: Features and setup documentation for each script.

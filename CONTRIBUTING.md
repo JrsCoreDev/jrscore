@@ -9,7 +9,7 @@ Thank you for helping. This page explains how to report problems and how to send
    what happened, and the errors from the F8 console and the server console.
 3. One bug per issue.
 
-Questions about setting up your server belong in the [Issues](https://github.com/jrsmatrex/jrscore/issues), not in issues.
+For setup questions, use [project issues](https://github.com/JrsCoreDev/jrscore/issues) and include the resource, versions and relevant errors.
 
 ## Suggesting a feature
 
