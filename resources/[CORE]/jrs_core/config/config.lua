@@ -46,8 +46,8 @@ Config.Char_Count = 1
 Config.Eagle_Eye = true
 Config.Whitelist = false           -- Enable whitelist checks
 Config.WhitelistDiscord = false    -- Discord & Database whitelist check
-Config.DiscordInvite = "https://discord.gg/juXXDnUfar"
-Config.DiscordWhitelistRole = "1448366257379479674"
+Config.DiscordInvite = "https://discord.gg/cStR7gZJNq"
+Config.DiscordWhitelistRole = ""
 
 -- Connection requirements (kick player if condition not met)
 Config.RequireSteam = true    -- Require Steam to be running

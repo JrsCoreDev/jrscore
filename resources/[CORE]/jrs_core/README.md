@@ -3,7 +3,7 @@
 [Pack overview](../../../README.md) · [Installation](../../../docs/INSTALLATION.md) · [Resource directory](../../../docs/RESOURCES.md)
 
 
-Operations and integration guide for **jrs_core**. Bundled version: `2.6.1`.
+Operations and integration guide for **jrs_core**. Bundled version: `2.6.2`.
 
 Project maintenance, branding and contributions: **jrs_core**. Bundled component notices and licenses are preserved.
 

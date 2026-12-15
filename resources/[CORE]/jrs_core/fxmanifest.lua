@@ -8,7 +8,7 @@ lua54 'yes'
 
 author 'jrs_core'
 description 'JRS unified core: core + native notifications + optional toast + inputs + menu + character services + bounded RPC'
-version '2.6.1'
+version '2.6.2'
 
 -- Compatibility aliases for resources that only declare legacy dependencies.
 provide 'jrs_inputs'

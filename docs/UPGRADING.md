@@ -31,6 +31,14 @@ Published configuration omits personal owner and Discord identifiers. Retain
 your own private configuration locally. This repository does not include a
 production `server.cfg`, database credentials, database backups or player records.
 
+## Version 1.0.2
+
+Replace `jrs_core` with version 2.6.2 while retaining your private configuration.
+This fixes repeated `jrs-pad.js` errors when character or inventory NUI pages
+load the shared controller before an Arabic catalog is available. No SQL
+migration is required for this patch. Restart the server and reconnect clients
+to reload shared NUI assets.
+
 ## Version 1.0.1
 
 Replace the Core and loading-screen files with their new versions and merge

@@ -42,7 +42,7 @@ template keeps commented examples for older artifacts that still support them.
 
 ## What the recipe does
 
-The stable recipe downloads **v1.0.1** from this repository's Releases,
+The stable recipe downloads **v1.0.2** from this repository's Releases,
 extracts the pack, prepares the selected database, copies resources and guides,
 and fills the configuration using txAdmin's setup values. The SQL contains
 51 schemas and 2,069 item definitions, with no player records or balances.

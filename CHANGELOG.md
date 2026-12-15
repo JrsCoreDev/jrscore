@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2
+
+- Fix shared NUI controller startup when the host page has no Arabic catalog.
+- Supply safe Arabic keyboard labels for missing, null or partial catalogs.
+- Pick up translations loaded after the controller script initializes.
+- Preserve English/Arabic rendering and the consumer-ready callback.
+- Update core to 2.6.2, the stable txAdmin recipe and public Discord defaults.
+
 ## 1.0.1
 
 - Clean installation SQL: 51 schemas, 2,069 item definitions, no player data.

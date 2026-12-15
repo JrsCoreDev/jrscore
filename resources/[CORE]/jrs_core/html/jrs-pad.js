@@ -8,6 +8,55 @@
     'use strict';
     if (window.__jrsPad) return;
 
+    // This shared script also runs inside NUI pages belonging to other resources.
+    // Their window may not load the core catalog, or may load it after this file.
+    // Keep controller text usable without changing the host page's global catalog.
+    var PAD_AR_FALLBACKS = {
+        "text_443a0fdff9a1cf86": "تحريك",
+        "text_fdcd3da079f04de6": "اختيار",
+        "text_cb822418a29d2cf8": "رجوع",
+        "text_6b54f21154c33ced": "خيارات",
+        "text_f33151a0043906cd": "كيبورد",
+        "text_6db8986a78da3448": "تبويبات",
+        "text_79c9bacbd8b58daa": "تمرير/3D",
+        "text_abac23de6e129204": "إعدادات الكنترولر (START)",
+        "text_5fd9563e68467077": "الإعدادات",
+        "text_ca72b64b989b6918": "معطل (0%)",
+        "text_4abeeb3620659f3e": "خفيف (30%)",
+        "text_8d24ab807016ad27": "متوسط (50% - افتراضي)",
+        "text_fdfcd32f2198dd70": "قوي (70%)",
+        "text_f3666b30c1b01c3b": "إعدادات يد التحكم والتحكم الكامل",
+        "text_2bc10d97b47479e4": "الحساسية والسرعة",
+        "text_3ecb9037ec16fdbf": "سرعة حركة السهم (Cursor Speed)",
+        "text_f9aafc2c2f857a9c": "سرعة التمرير (Scroll Speed)",
+        "text_b8ec0d55f6e21686": "التباطؤ المغناطيسي فوق الأزرار",
+        "text_da35ae4e0d01edd2": "تخصيص أزرار الأفعال",
+        "text_248ea997b77ae4a0": "زر النقر / الاختيار (Select / Click)",
+        "text_12972794bbc5486d": "زر الرجوع / الإلغاء (Back / Cancel)",
+        "text_e15255b49118e832": "زر الخيارات / كليك يمين (Right Click)",
+        "text_904ef50fe8738125": "زر لوحة المفاتيح الافتراضية",
+        "text_74f2c1ed35e966a3": "حرية المعاينة واختصارات خاصة",
+        "text_a307ef0f7b14b988": "تدوير الأسلحة والمجسمات 3D بالعصا اليمنى (RS 360° Orbit)",
+        "text_b52cc20552cb3d20": "تكبير وتصغير المعاينات 3D بالزناد (LT / RT Zoom)",
+        "text_e7b10dc610f40d4b": "نقر مزدوج سريع بـ A لاستخدام الأغراض فوراً",
+        "text_16706ae3f709feea": "إبقاء شريط توجيهات الكنترولر ظاهراً دائماً",
+        "text_2fbde991b4dd3801": "إطار التحديد الذهبي على الأزرار",
+        "text_45694f9de6c6114f": "استعادة الافتراضي",
+        "text_32b273507e6f4cc7": "حفظ وتطبيق",
+        "text_f1c9d0f818838a2f": "ضصثقفغعهخحج",
+        "text_9cb5633b73ef7271": "شسيبلاتنمكط",
+        "text_f503fa11890851fd": "ئءؤرىةوزظذد",
+        "text_f5cd1a2947219906": "✏ لوحة مفاتيح jrs_core",
+        "text_a0f49047a7ffbc61": "ع"
+};
+
+    function arText(key) {
+        var catalog = globalThis.JRS_AR;
+        var value = catalog && catalog[key];
+        return typeof value === 'string' && value.length ? value : PAD_AR_FALLBACKS[key];
+    }
+
+
     var Z = 2147483646;
     var DEADZONE = 0.12;
     var BTN = ['a', 'b', 'x', 'y', 'up', 'down', 'left', 'right', 'lb', 'rb', 'lt', 'rt', 'start', 'select', 'l3', 'r3'];
@@ -208,13 +257,13 @@
         var ar = isArabic();
         var items = ar
             ? [
-                ['LS', (globalThis.JRS_AR.text_443a0fdff9a1cf86)],
-                [CFG.btnA.toUpperCase(), (globalThis.JRS_AR.text_fdcd3da079f04de6)],
-                [CFG.btnB.toUpperCase(), (globalThis.JRS_AR.text_cb822418a29d2cf8)],
-                [CFG.btnX.toUpperCase(), (globalThis.JRS_AR.text_6b54f21154c33ced)],
-                [CFG.btnY.toUpperCase(), (globalThis.JRS_AR.text_f33151a0043906cd)],
-                ['LB/RB', (globalThis.JRS_AR.text_6db8986a78da3448)],
-                ['RS', (globalThis.JRS_AR.text_79c9bacbd8b58daa)]
+                ['LS', (arText('text_443a0fdff9a1cf86'))],
+                [CFG.btnA.toUpperCase(), (arText('text_fdcd3da079f04de6'))],
+                [CFG.btnB.toUpperCase(), (arText('text_cb822418a29d2cf8'))],
+                [CFG.btnX.toUpperCase(), (arText('text_6b54f21154c33ced'))],
+                [CFG.btnY.toUpperCase(), (arText('text_f33151a0043906cd'))],
+                ['LB/RB', (arText('text_6db8986a78da3448'))],
+                ['RS', (arText('text_79c9bacbd8b58daa'))]
             ]
             : [
                 ['LS', 'Move'],
@@ -232,9 +281,9 @@
         }).join('<span class="jrs-pad-sep"></span>');
 
         html += '<span class="jrs-pad-sep"></span>' +
-            '<span class="jrs-pad-cfg-btn" id="jrsPadOpenCfg" title="' + (ar ? (globalThis.JRS_AR.text_abac23de6e129204) : 'Controller Settings (START)') + '">' +
+            '<span class="jrs-pad-cfg-btn" id="jrsPadOpenCfg" title="' + (ar ? (arText('text_abac23de6e129204')) : 'Controller Settings (START)') + '">' +
             '<span class="jrs-pad-badge" style="min-width:16px;height:16px;font-size:10px">⚙</span>' +
-            '<span>' + (ar ? (globalThis.JRS_AR.text_5fd9563e68467077) : 'Settings') + '</span></span>';
+            '<span>' + (ar ? (arText('text_5fd9563e68467077')) : 'Settings') + '</span></span>';
 
         hintEl.innerHTML = html;
         var cfgBtn = hintEl.querySelector('#jrsPadOpenCfg');
@@ -256,34 +305,34 @@
         settingsEl.dir = ar ? 'rtl' : 'ltr';
 
         var slowdownOpts = [
-            { val: 0, text: ar ? (globalThis.JRS_AR.text_ca72b64b989b6918) : 'Disabled (0%)' },
-            { val: 0.70, text: ar ? (globalThis.JRS_AR.text_4abeeb3620659f3e) : 'Light (30%)' },
-            { val: 0.50, text: ar ? (globalThis.JRS_AR.text_8d24ab807016ad27) : 'Medium (50% - Default)' },
-            { val: 0.30, text: ar ? (globalThis.JRS_AR.text_fdfcd32f2198dd70) : 'Strong (70%)' }
+            { val: 0, text: ar ? (arText('text_ca72b64b989b6918')) : 'Disabled (0%)' },
+            { val: 0.70, text: ar ? (arText('text_4abeeb3620659f3e')) : 'Light (30%)' },
+            { val: 0.50, text: ar ? (arText('text_8d24ab807016ad27')) : 'Medium (50% - Default)' },
+            { val: 0.30, text: ar ? (arText('text_fdfcd32f2198dd70')) : 'Strong (70%)' }
         ];
 
         var btnOpts = ['a', 'b', 'x', 'y', 'lb', 'rb', 'lt', 'rt'];
 
         var html = [
             '<div class="jrs-cfg-head">',
-            '  <div class="jrs-cfg-title"><span>⚙</span><span>' + (ar ? (globalThis.JRS_AR.text_f3666b30c1b01c3b) : 'Controller & Navigation Settings') + '</span></div>',
+            '  <div class="jrs-cfg-title"><span>⚙</span><span>' + (ar ? (arText('text_f3666b30c1b01c3b')) : 'Controller & Navigation Settings') + '</span></div>',
             '  <button class="jrs-cfg-close" id="jrsCfgCloseBtn">×</button>',
             '</div>',
 
             '<div class="jrs-cfg-section">',
-            '  <h4>' + (ar ? (globalThis.JRS_AR.text_2bc10d97b47479e4) : 'Sensitivity & Speed') + '</h4>',
+            '  <h4>' + (ar ? (arText('text_2bc10d97b47479e4')) : 'Sensitivity & Speed') + '</h4>',
             '  <div class="jrs-cfg-row">',
-            '    <label>' + (ar ? (globalThis.JRS_AR.text_3ecb9037ec16fdbf) : 'Cursor Speed') + '</label>',
+            '    <label>' + (ar ? (arText('text_3ecb9037ec16fdbf')) : 'Cursor Speed') + '</label>',
             '    <input type="range" id="cfgSpd" min="0.5" max="2.5" step="0.1" value="' + CFG.speed + '">',
             '    <span class="jrs-cfg-val" id="cfgSpdVal">' + CFG.speed.toFixed(1) + 'x</span>',
             '  </div>',
             '  <div class="jrs-cfg-row">',
-            '    <label>' + (ar ? (globalThis.JRS_AR.text_f9aafc2c2f857a9c) : 'Scroll Speed') + '</label>',
+            '    <label>' + (ar ? (arText('text_f9aafc2c2f857a9c')) : 'Scroll Speed') + '</label>',
             '    <input type="range" id="cfgScr" min="0.5" max="2.5" step="0.1" value="' + CFG.scrollSpeed + '">',
             '    <span class="jrs-cfg-val" id="cfgScrVal">' + CFG.scrollSpeed.toFixed(1) + 'x</span>',
             '  </div>',
             '  <div class="jrs-cfg-row">',
-            '    <label>' + (ar ? (globalThis.JRS_AR.text_b8ec0d55f6e21686) : 'Button Magnetism / Slowdown') + '</label>',
+            '    <label>' + (ar ? (arText('text_b8ec0d55f6e21686')) : 'Button Magnetism / Slowdown') + '</label>',
             '    <select class="jrs-cfg-select" id="cfgSlow">',
             slowdownOpts.map(function (o) {
                 return '<option value="' + o.val + '"' + (Math.abs(CFG.slowdown - o.val) < 0.05 ? ' selected' : '') + '>' + o.text + '</option>';
@@ -293,27 +342,27 @@
             '</div>',
 
             '<div class="jrs-cfg-section">',
-            '  <h4>' + (ar ? (globalThis.JRS_AR.text_da35ae4e0d01edd2) : 'Button Remapping') + '</h4>',
+            '  <h4>' + (ar ? (arText('text_da35ae4e0d01edd2')) : 'Button Remapping') + '</h4>',
             '  <div class="jrs-cfg-row">',
-            '    <label>' + (ar ? (globalThis.JRS_AR.text_248ea997b77ae4a0) : 'Select / Click Button') + '</label>',
+            '    <label>' + (ar ? (arText('text_248ea997b77ae4a0')) : 'Select / Click Button') + '</label>',
             '    <select class="jrs-cfg-select" id="cfgBtnA">',
             btnOpts.map(function (b) { return '<option value="' + b + '"' + (CFG.btnA === b ? ' selected' : '') + '>' + b.toUpperCase() + '</option>'; }).join(''),
             '    </select>',
             '  </div>',
             '  <div class="jrs-cfg-row">',
-            '    <label>' + (ar ? (globalThis.JRS_AR.text_12972794bbc5486d) : 'Back / Cancel Button') + '</label>',
+            '    <label>' + (ar ? (arText('text_12972794bbc5486d')) : 'Back / Cancel Button') + '</label>',
             '    <select class="jrs-cfg-select" id="cfgBtnB">',
             btnOpts.map(function (b) { return '<option value="' + b + '"' + (CFG.btnB === b ? ' selected' : '') + '>' + b.toUpperCase() + '</option>'; }).join(''),
             '    </select>',
             '  </div>',
             '  <div class="jrs-cfg-row">',
-            '    <label>' + (ar ? (globalThis.JRS_AR.text_e15255b49118e832) : 'Right Click / Context Button') + '</label>',
+            '    <label>' + (ar ? (arText('text_e15255b49118e832')) : 'Right Click / Context Button') + '</label>',
             '    <select class="jrs-cfg-select" id="cfgBtnX">',
             btnOpts.map(function (b) { return '<option value="' + b + '"' + (CFG.btnX === b ? ' selected' : '') + '>' + b.toUpperCase() + '</option>'; }).join(''),
             '    </select>',
             '  </div>',
             '  <div class="jrs-cfg-row">',
-            '    <label>' + (ar ? (globalThis.JRS_AR.text_904ef50fe8738125) : 'Virtual Keyboard Button') + '</label>',
+            '    <label>' + (ar ? (arText('text_904ef50fe8738125')) : 'Virtual Keyboard Button') + '</label>',
             '    <select class="jrs-cfg-select" id="cfgBtnY">',
             btnOpts.map(function (b) { return '<option value="' + b + '"' + (CFG.btnY === b ? ' selected' : '') + '>' + b.toUpperCase() + '</option>'; }).join(''),
             '    </select>',
@@ -321,32 +370,32 @@
             '</div>',
 
             '<div class="jrs-cfg-section">',
-            '  <h4>' + (ar ? (globalThis.JRS_AR.text_74f2c1ed35e966a3) : '3D Freedom & Shortcuts') + '</h4>',
+            '  <h4>' + (ar ? (arText('text_74f2c1ed35e966a3')) : '3D Freedom & Shortcuts') + '</h4>',
             '  <label class="jrs-cfg-check">',
             '    <input type="checkbox" id="cfgRot3d"' + (CFG.rotate3d ? ' checked' : '') + '>',
-            '    <span>' + (ar ? (globalThis.JRS_AR.text_a307ef0f7b14b988) : 'Rotate 3D weapons & models with Right Stick (RS)') + '</span>',
+            '    <span>' + (ar ? (arText('text_a307ef0f7b14b988')) : 'Rotate 3D weapons & models with Right Stick (RS)') + '</span>',
             '  </label>',
             '  <label class="jrs-cfg-check">',
             '    <input type="checkbox" id="cfgZoom3d"' + (CFG.zoom3d ? ' checked' : '') + '>',
-            '    <span>' + (ar ? (globalThis.JRS_AR.text_b52cc20552cb3d20) : 'Zoom 3D preview with Triggers (LT/RT)') + '</span>',
+            '    <span>' + (ar ? (arText('text_b52cc20552cb3d20')) : 'Zoom 3D preview with Triggers (LT/RT)') + '</span>',
             '  </label>',
             '  <label class="jrs-cfg-check">',
             '    <input type="checkbox" id="cfgDblClick"' + (CFG.dblClick ? ' checked' : '') + '>',
-            '    <span>' + (ar ? (globalThis.JRS_AR.text_e7b10dc610f40d4b) : 'Quick double-tap A for instant use / equip') + '</span>',
+            '    <span>' + (ar ? (arText('text_e7b10dc610f40d4b')) : 'Quick double-tap A for instant use / equip') + '</span>',
             '  </label>',
             '  <label class="jrs-cfg-check">',
             '    <input type="checkbox" id="cfgAlwaysHint"' + (CFG.alwaysShowHint ? ' checked' : '') + '>',
-            '    <span>' + (ar ? (globalThis.JRS_AR.text_16706ae3f709feea) : 'Always keep bottom controller hint bar visible') + '</span>',
+            '    <span>' + (ar ? (arText('text_16706ae3f709feea')) : 'Always keep bottom controller hint bar visible') + '</span>',
             '  </label>',
             '  <label class="jrs-cfg-check">',
             '    <input type="checkbox" id="cfgRing"' + (CFG.ringEnabled ? ' checked' : '') + '>',
-            '    <span>' + (ar ? (globalThis.JRS_AR.text_2fbde991b4dd3801) : 'Golden button highlight ring') + '</span>',
+            '    <span>' + (ar ? (arText('text_2fbde991b4dd3801')) : 'Golden button highlight ring') + '</span>',
             '  </label>',
             '</div>',
 
             '<div class="jrs-cfg-actions">',
-            '  <button class="jrs-cfg-btn reset" id="jrsCfgResetBtn">' + (ar ? (globalThis.JRS_AR.text_45694f9de6c6114f) : 'Reset Defaults') + '</button>',
-            '  <button class="jrs-cfg-btn save" id="jrsCfgSaveBtn">' + (ar ? (globalThis.JRS_AR.text_32b273507e6f4cc7) : 'Save & Apply') + '</button>',
+            '  <button class="jrs-cfg-btn reset" id="jrsCfgResetBtn">' + (ar ? (arText('text_45694f9de6c6114f')) : 'Reset Defaults') + '</button>',
+            '  <button class="jrs-cfg-btn save" id="jrsCfgSaveBtn">' + (ar ? (arText('text_32b273507e6f4cc7')) : 'Save & Apply') + '</button>',
             '</div>'
         ].join('\n');
 
@@ -1086,7 +1135,7 @@
     // ------------------------------------------------------ on-screen keyboard
     var LAYOUTS = {
         en: ['1234567890', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm'],
-        ar: ['1234567890', (globalThis.JRS_AR.text_f1c9d0f818838a2f), (globalThis.JRS_AR.text_9cb5633b73ef7271), (globalThis.JRS_AR.text_f503fa11890851fd)]
+        ar: function () { return ['1234567890', arText('text_f1c9d0f818838a2f'), arText('text_9cb5633b73ef7271'), arText('text_f503fa11890851fd')]; }
     };
 
     function openKeyboard(target) {
@@ -1109,7 +1158,7 @@
         if (!kb) return;
         var ar = kb.lang === 'ar';
         var dir = ar ? 'rtl' : 'ltr';
-        var rows = LAYOUTS[kb.lang];
+        var rows = kb.lang === 'ar' ? LAYOUTS.ar() : LAYOUTS.en;
         // Focus the target field so selection APIs work
         try { if (document.activeElement !== kb.target) kb.target.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
 
@@ -1117,7 +1166,7 @@
         var fieldName = kb.target.placeholder || kb.target.getAttribute('aria-label') || '';
         var title = fieldName
             ? (ar ? '✏ ' + fieldName : '✏ ' + fieldName)
-            : (ar ? (globalThis.JRS_AR.text_f5cd1a2947219906) : '✏ jrs_core KEYBOARD');
+            : (ar ? (arText('text_f5cd1a2947219906')) : '✏ jrs_core KEYBOARD');
 
         var html = '<div class="jrs-kb-label">' + title + '</div>' +
             '<div class="jrs-kb-preview"></div>';
@@ -1155,7 +1204,7 @@
         html += '<div class="jrs-kb-key jrs-kb-special" data-k="sym" style="min-width:46px;font-size:12px">' +
             (kb.symbols ? 'ABC' : '!@#') + '</div>';
         html += '<div class="jrs-kb-key jrs-kb-special" data-k="lang" style="min-width:46px;font-size:13px">' +
-            (ar ? 'EN' : (globalThis.JRS_AR.text_a0f49047a7ffbc61)) + '</div>';
+            (ar ? 'EN' : (arText('text_a0f49047a7ffbc61'))) + '</div>';
         html += '<div class="jrs-kb-key jrs-kb-special" data-k="." style="min-width:38px">.</div>';
         html += '<div class="jrs-kb-key jrs-kb-wide" data-k="space">␣</div>';
         html += '<div class="jrs-kb-key jrs-kb-special" data-k="back" style="min-width:48px;font-size:18px">⌫</div>';
