@@ -36,11 +36,37 @@ local count = exports.jrs_inventory:getItemCount(source, 'water')
 print(('water count: %s'):format(tostring(count)))
 ```
 
-Main APIs include `addItem`, `addItemSync`, `subItem`, `subItemByID`, `canCarryItem`, `canAcquireItem` and `getUserInventoryItems`. Storage uses `createstorage`, `openstorage` and `updatestorage`. Locks, `InventoryTransaction`, hooks and trade escrow APIs support advanced integrations. Callback and synchronous variants have different contracts; check signatures below.
+Main APIs include `addItem`, `addItemSync`, `subItem`, `subItemByID`, `canCarryItem`, `canAcquireItem` and `getUserInventoryItems`. Storage uses `createstorage`, `openstorage`, `updatestorage`, `cleanstorage` and `deletestorage`. Locks, `InventoryTransaction`, hooks and trade escrow APIs support advanced integrations. Callback and synchronous variants have different contracts; check signatures below.
 
 Validate capacity and operation results. Do not trust an item name or quantity supplied by NUI without validating the gameplay action. Preserve item IDs, weapon serials, storage IDs and table names during branding/language updates. Server-local storage events are distinct from network events. Two operations across separate resources do not automatically form one SQL transaction.
 
 Test a specific item slot, partial stacks, removal, capacity limits, ground drops/pickup, duplicate weapon models, accepted/cancelled trades, a disconnected participant and reconnect persistence.
+
+### Storage cleanup and deletion
+
+Call these operations only from trusted server code. Use the exact persistent storage identifier. The player-relative ID `0` and temporary admin search windows are rejected. Never forward arbitrary client IDs.
+
+- `cleanstorage` empties the storage, including currency and weapons, preserves its identifier and capacity, and refreshes the open view.
+- `deletestorage` removes the storage and its contents and closes the open view. A later `openstorage` or `createstorage` can recreate it.
+- Both operations remove matching unowned weapon records by ID and serial. Legacy records without a valid serial are left untouched.
+
+```lua
+-- Choose one operation.
+local success, reason = exports.jrs_inventory:cleanstorage(storageId)
+-- local success, reason = exports.jrs_inventory:deletestorage(storageId)
+```
+
+Server-local events accept an optional callback. The `jrs_inventory:` prefix also works in place of `jrsCore:`.
+
+```lua
+local function onResult(success, reason)
+    if not success then print(reason) end
+end
+TriggerEvent('jrsCore:cleanstorage', storageId, onResult)
+-- TriggerEvent('jrsCore:deletestorage', storageId, onResult)
+```
+
+Success returns `true, nil`, including cleaning an already empty storage. Failures return `false` with `invalid_request`, `busy`, `storage_not_found`, `duplicate_storage`, `invalid_contents` or `database_failed`. Requires oxmysql with `MySQL.startTransaction`.
 
 ## Manifest requirements and startup order
 
@@ -102,6 +128,8 @@ Names are case-sensitive. The side indicates where to call the export. `...` ind
 | `CanTradeWith` | Client | `target` | [modules/trade/client.lua:114](modules/trade/client.lua#L114) |
 | `check_itemtable` | Server | `…` | [server/jrsInventoryAPI.lua:188](server/jrsInventoryAPI.lua#L188) |
 | `CloseInv` | Server | `source` | [server/jrsInventoryAPI.lua:495](server/jrsInventoryAPI.lua#L495) |
+| `cleanstorage` | Server | `storageId` | [server/storage.lua](server/storage.lua) |
+| `deletestorage` | Server | `storageId` | [server/storage.lua](server/storage.lua) |
 | `createstorage` | Server | `source, id, tosize` | [server/jrsInventoryAPI.lua:504](server/jrsInventoryAPI.lua#L504) |
 | `createWeapon` | Server | `source, weaponName, ammoaux, compaux, context` | [server/jrsInventoryAPI.lua:385](server/jrsInventoryAPI.lua#L385) |
 | `createWeaponOwned` | Server | `target, name, ammo, comps, callback, context` | [server/weapons.lua:328](server/weapons.lua#L328) |

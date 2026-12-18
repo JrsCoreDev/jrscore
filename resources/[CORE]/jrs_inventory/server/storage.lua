@@ -1532,3 +1532,98 @@ end
 
 exports('TakeStorageItems', function(id, list, actorId) return changeStorageItems(id, list, actorId, false) end)
 exports('GiveStorageItems', function(id, list, actorId) return changeStorageItems(id, list, actorId, true) end)
+
+-- Destructive storage operations are server-local only. Keep the same locks as
+-- openstorage and transfers while reading the row and committing the change.
+local function resetStorage(id, remove)
+    if type(id) ~= 'string' and (type(id) ~= 'number' or not math.tointeger(id)) then
+        return false, 'invalid_request'
+    end
+    local key = normalizeStorageId(type(id) == 'number' and math.tointeger(id) or id)
+    if not key or key == '0' or key:find('^%s') or key:find('%s$') or key:find('%c')
+        or key:lower():find('^admin_search:') then
+        return false, 'invalid_request'
+    end
+
+    local caller = GetInvokingResource() or 'server'
+    if not TryLockInventoryResource('storage-open', key, 0) then return false, 'busy' end
+    if not TryLockInventoryResource('storage', key, 0) then
+        UnlockInventoryResource('storage-open', key, 0)
+        return false, 'busy'
+    end
+
+    local reason = 'database_failed'
+    local ok, committed = pcall(function()
+        return MySQL.startTransaction(function(query)
+            local rows = query('SELECT identifier, items FROM jrs_inventory_storage WHERE identifier=? LIMIT 2 FOR UPDATE', {key})
+            if not rows then return false end
+            if rows[2] then reason = 'duplicate_storage' return false end
+            -- A case-insensitive SQL collation may also match a different lock key.
+            if not rows[1] or rows[1].identifier ~= key then
+                reason = 'storage_not_found'
+                return false
+            end
+            local items = rows[1].items
+            if items == nil or items == '' then items = {} end
+            if type(items) == 'string' then
+                local decoded, value = pcall(json.decode, items)
+                if not decoded then reason = 'invalid_contents' return false end
+                items = value
+            end
+            if type(items) ~= 'table' then reason = 'invalid_contents' return false end
+            for _, entry in pairs(items) do
+                if type(entry) == 'table' and (entry.weapon == true or entry.name ~= nil) then
+                    local weaponId = math.tointeger(tonumber(entry.item) or 0)
+                    local serial = NormalizeWeaponSerial(entry.serial_number)
+                    -- Never purge a player-owned weapon or guess a legacy serial.
+                    if weaponId and weaponId > 0 and serial then
+                        query([[DELETE FROM jrs_weaponloadout WHERE id=? AND identifier=''
+                            AND charidentifier=0 AND serial_number=?]], {weaponId, serial})
+                    end
+                end
+            end
+            local sql = remove and 'DELETE FROM jrs_inventory_storage WHERE identifier=?'
+                or "UPDATE jrs_inventory_storage SET items='[]' WHERE identifier=?"
+            local result = query(sql, {key})
+            -- An already empty storage can report zero changed rows.
+            return result ~= nil and result ~= false and (not remove or writeSucceeded(result))
+        end)
+    end)
+    UnlockInventoryResource('storage', key, 0)
+    UnlockInventoryResource('storage-open', key, 0)
+    if not ok or committed ~= true then return false, reason end
+
+    for playerId, list in pairs(openstorages) do
+        for slot, openId in pairs(list) do
+            if tostring(openId) == key then
+                if remove then
+                    list[slot] = nil
+                    TriggerClientEvent('jrs_inventory:CloseInv', tonumber(playerId))
+                else
+                    refreshStorage(playerId, key)
+                end
+                break
+            end
+        end
+    end
+    JRSInventoryLogAction('Storage', remove and 'Storage Deleted' or 'Storage Cleaned', nil,
+        {storage = key, sourceResource = caller})
+    return true, nil
+end
+
+local function registerStorageAction(name, remove)
+    local function run(storageId)
+        return resetStorage(storageId, remove)
+    end
+    JRSInventoryInternalAPI[name] = run
+    exports(name, run)
+    local function handle(storageId, callback)
+        local success, reason = run(storageId)
+        if callback then callback(success, reason) end
+    end
+    AddEventHandler('jrsCore:' .. name, handle)
+    AddEventHandler('jrs_inventory:' .. name, handle)
+end
+
+registerStorageAction('cleanstorage', false)
+registerStorageAction('deletestorage', true)
